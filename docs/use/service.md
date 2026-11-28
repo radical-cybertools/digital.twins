@@ -1,9 +1,11 @@
 # Digital twins as a service: user guide
 
 This guide covers the client side of the `dt` ORBIT plugin: how a twin is
-built, fed, observed and closed through `DTClient`.  Deployment (broker,
-endpoints), the dashboard, endpoint loss (R8) and the data-plane trust
-boundary (R7) are in the [README](../README.md#running-it-as-a-service-the-dt-orbit-plugin).
+built, fed, observed and closed through `DTClient`.  Bringing up a broker and
+endpoints is in [Run the twin on the service](../tutorial/service.md); the
+dashboard, endpoint loss and the data-plane trust boundary have pages of
+their own ([dashboard](dashboard.md), [endpoint loss](../develop/design/endpoint-loss.md),
+[trust boundary](../develop/design/data-plane-trust.md)).
 `test/09-service/` is a complete worked example.
 
 ## Concepts
@@ -62,7 +64,7 @@ dt = rt.get_plugin('broker', 'dt', sid=old_sid)             # reattach
 | `register_user_modules([mod, ...])` | Ship modules that are not installed on the service (call once, before `package`). |
 | `create_twin(twin_id=None, config=None, wait=True, timeout=300)` | Create a twin and return its id. |
 | `wait_ready(twin, timeout=300)` | Wait until a twin created with `wait=False` is `ready`. |
-| `add_task(twin, pkg, input_dtype, output_dtype, is_persistent=False)` | Add a utility task.  Persistent tasks run inline on the service loop (see the README contract notes). |
+| `add_task(twin, pkg, input_dtype, output_dtype, is_persistent=False)` | Add a utility task.  Persistent tasks run inline on the service loop (see [Status and limits](../overview/status-and-limits.md#persistent-components)). |
 | `add_investigator(twin, pkg, input_dtype, output_dtype, ...)` | Add a model investigator.  Further arguments go to its `main_loop`. |
 | `add_agent(twin, pkg, input_dtype, output_dtype, ...)` | Add a science agent.  Further arguments go to its `main_loop`. |
 | `add_input(twin, dtype, channel, codec='json')` | Bind an external channel to an input dtype (see below). |
@@ -72,7 +74,7 @@ dt = rt.get_plugin('broker', 'dt', sid=old_sid)             # reattach
 | `start(twin)` / `stop(twin)` | Run the graph / stop it (terminal). |
 | `get_inference(twin, in_data, output_dtype, timeout=600)` | Run the one non-persistent component that maps this input dtype to `output_dtype` and return its `TypedData`.  This is a single step: it does not traverse the graph or forward the result, and it is read-only: the input is not an observation, so no `ON_INPUT` callback fires and no investigator trains on it.  Feed data through an input channel instead.  The twin must be running. |
 | `describe(twin)` | The graph as a serializable summary. |
-| `twin_list()` / `twin(twin_id)` | State of all twins in the session / of one twin. |
+| `twin_list()` / `twin(twin_id)` | State of all twins in the session / of one twin.  `twin_list` is fetched page by page (the service bounds each page to fit one ORBIT frame, route `twin_list/{sid}?offset=&limit=`, answering `next`); `twin` has its own route (`twin/{sid}/{twin_id}`), so waiting for one twin never lists the others. |
 | `twin_close(twin)` | Stop and remove a twin. |
 | `admin_sessions()` | Every session and twin on the service, with errors. |
 | `unregister_session()` | End the session: stop its twins and shut down its engines. |
@@ -199,7 +201,7 @@ The ZMQ addresses of the service's stream broker are in the admin listing:
 `dt.admin_sessions()['stream_broker']['addresses']`.  They are loopback
 addresses, valid on the service host only, and stay empty until the first
 twin connects.  Clients on other hosts need the ORBIT data plane, which is
-also what production deployments use (see the README).
+also what production deployments use (see [Choosing a data plane](data-plane.md)).
 
 ## Getting results out
 
@@ -260,4 +262,4 @@ shuts down its engines, and `dt.close()` does the same, so do not call
 keeps its engines on the service.  Close single twins with `twin_close`.
 
 After an endpoint loss, call `dt.unregister_session()` and create a new
-session (see the README section on R8).
+session (see [When an endpoint disappears](../develop/design/endpoint-loss.md)).
