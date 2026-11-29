@@ -126,14 +126,27 @@ the twin as it was.  To make data an observation, publish it:
   `runtime.add_input(dtype, channel)` (`ChannelPublisher`), the same
   path a sensor uses.
 
-A publish on a dtype the graph consumes always reaches its consumers,
-whenever they were registered.  A publish on a dtype nobody in the graph
-consumes is for subscribers outside the twin, such as a client or the
-dashboard.  A component may not publish on the dtype it consumes itself:
-it would receive its own message and publish it again, so
-`runtime.stream.publish` refuses it and the twin fails with a clear
-error.  To republish what a component receives, use a dtype of its own,
-for example a result or echo dtype.
+A publish on a dtype the graph consumes reaches its consumers from the
+moment their subscription is live.  A persistent component starts once
+its output's subscription has been made; on the ZMQ data plane the very
+first message can still be lost while that subscription reaches the
+broker.  A consumer added while the twin runs sees what is published
+after it was added.  A publish on a dtype nobody
+in the graph consumes is for subscribers outside the twin, such as a
+client or the dashboard.
+
+`runtime.stream.publish` refuses two publishes the twin would route
+back, and the twin fails with a clear error:
+
+- on the dtype the component consumes: it would receive its own message
+  and publish it again, forever;
+- on the output dtype of a component that is not persistent: its return
+  value already goes there, so every item would arrive twice.
+
+To republish what a component receives, use a dtype of its own, for
+example a result or echo dtype.  Cycles through several components are
+not detected: like cycles through return values, they are a graph
+design.
 
 ## In-situ and ex-situ
 

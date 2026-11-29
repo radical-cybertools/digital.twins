@@ -316,28 +316,53 @@ class _AnnotatedComponent:
 class ComponentStream:
     """The twin's stream client as a component sees it.
 
-    Everything is the twin's own client (`client`), except `publish`, which
-    refuses a component's publish on the dtype it consumes itself: the twin
-    routes every publish on a consumed dtype back into the graph, so that
-    component would receive its own message and publish it again, forever.
-    Republish on a dtype of its own (an echo dtype) instead.
+    Everything is the twin's own client (`client`; attribute reads and
+    writes pass through), except `publish`, which refuses two publishes the
+    twin would route back into the graph:
+
+    - on the dtype the component consumes: it would receive its own
+      message and publish it again, forever;
+    - on the output dtype of a component that is not persistent: its
+      return value already goes there, so every item would arrive twice.
+
+    Republish on a dtype of its own (a result or echo dtype) instead.  A
+    persistent component publishes its output exactly this way, by design.
+    Cycles through several components are not detected; they are a graph
+    design, as they would be through return values.
     """
 
-    def __init__(self, client: PubSubClient, input_dtype: DataType,
-                 component: str):
-        self.client = client
-        self._input_dtype = input_dtype
-        self._component = component
+    _OWN = ("client", "_input_dtype", "_output_dtype", "_persistent",
+            "_component")
+
+    def __init__(self, client: PubSubClient, ant: "_AnnotatedComponent"):
+        object.__setattr__(self, "client", client)
+        object.__setattr__(self, "_input_dtype", ant.input_dtype)
+        object.__setattr__(self, "_output_dtype", ant.output_dtype)
+        object.__setattr__(self, "_persistent", ant.is_persistent)
+        object.__setattr__(self, "_component", type(ant.component).__name__)
 
     def __getattr__(self, name):
+        # only reached for names not set above; never recurse on them
+        if name in ComponentStream._OWN:
+            raise AttributeError(name)
         return getattr(self.client, name)
+
+    def __setattr__(self, name, value):
+        setattr(self.client, name, value)
 
     async def publish(self, dtype: DataType, message, backend_params=None):
         if dtype == self._input_dtype:
             raise ValueError(
                 f"{self._component} consumes {dtype} and publishes on it: it"
                 f" would receive its own message, and loop.  Publish on a"
-                f" dtype of its own (an echo dtype) instead"
+                f" dtype of its own (a result or echo dtype) instead"
+            )
+        if (not self._persistent and dtype == self._output_dtype
+                and dtype != NULL_DTYPE):
+            raise ValueError(
+                f"{self._component} returns {dtype} and publishes on it: each"
+                f" item would arrive twice.  Publish on a dtype of its own"
+                f" (a result or echo dtype) instead"
             )
         await self.client.publish(dtype, message, backend_params)
 
@@ -372,6 +397,7 @@ class RuntimeAPI:
         """
         self._runtime = runtime
         self._ant = ant
+        self._stream: Optional[ComponentStream] = None
         self._internal_add_investigator: Optional[Callable] = None
 
         if isinstance(self._ant.component, SplitTask):
@@ -406,8 +432,9 @@ class RuntimeAPI:
         needs the config instead -- see below.
         """
 
-        return ComponentStream(self._runtime.streamer, self._ant.input_dtype,
-                               type(self._ant.component).__name__)
+        if self._stream is None:
+            self._stream = ComponentStream(self._runtime.streamer, self._ant)
+        return self._stream
 
     @property
     def stream_config(self) -> PubSubConfig:
@@ -776,6 +803,8 @@ class DTRuntime:
         #  - edges: Investigators, Utility Tasks
 
         self.dtype_queues: dict[DataType, asyncio.Queue] = {}
+        # dtype -> the task subscribing the stream to it (`_subscribe_consumed`)
+        self.stream_subscriptions: dict[DataType, asyncio.Task] = {}
 
         # the tasks (edges). Defined by the input data type
         self.components: dict[DataType, list[_AnnotatedComponent]] = defaultdict(list)
@@ -1226,9 +1255,15 @@ class DTRuntime:
         if dtype in (TRUTHY, NULL_DTYPE):
             return None
 
-        return self._to_asyncio_task(
-            self.streamer.subscribe_to_dtype, dtype, self._ensure_dtype_queue(dtype)
-        )
+        if dtype not in self.stream_subscriptions:
+            task = self._to_asyncio_task(
+                self.streamer.subscribe_to_dtype, dtype,
+                self._ensure_dtype_queue(dtype)
+            )
+            if task is not None:
+                self.stream_subscriptions[dtype] = task
+
+        return self.stream_subscriptions.get(dtype)
 
     def add_input(self, dtype: DataType, channel: str,
                   codec: str = CODEC_JSON) -> Optional[asyncio.Task]:
@@ -1624,8 +1659,13 @@ class DTRuntime:
         # run the main loop directly
         if isinstance(ant.component, UtilityTask):
             if ant.is_persistent:
-                # its output reaches the graph through the stream: every
-                # consumed dtype is subscribed where its consumer is added
+                # its output reaches the graph through the stream, subscribed
+                # where its consumer was added: wait for that, so the first
+                # publishes are not lost (shielded: a cancelled producer
+                # must not cancel the twin's subscription)
+                subscription = self.stream_subscriptions.get(ant.output_dtype)
+                if subscription is not None:
+                    await asyncio.shield(subscription)
 
                 # run mainloop as async task
                 rt = self._api(ant)

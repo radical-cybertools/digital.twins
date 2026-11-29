@@ -15,6 +15,7 @@ from radical.doppelganger import (
     DTRuntime,
     DataType,
     RuntimeState,
+    TypedData,
     UtilityTask,
 )
 
@@ -110,4 +111,64 @@ async def test_publishing_on_the_own_input_dtype_fails_the_twin(stream_clients,
         await asyncio.wait_for(failed(), 10.0)
         assert "would receive its own message" in runtime.last_error
     finally:
+        await runtime.stop()
+
+
+class DoubleTalk(UtilityTask):
+    """Not persistent: returns RELAYED and also publishes RELAYED."""
+
+    async def main_loop(self, runtime, in_data):
+        await runtime.stream.publish(RELAYED, in_data.data)
+        return TypedData(RELAYED, in_data.data)
+
+
+async def test_publishing_on_the_own_output_dtype_fails_the_twin(stream_clients,
+                                                                 no_task_leaks):
+    runtime = DTRuntime(None, await stream_clients("delivery-double"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(DoubleTalk(None), TICK, RELAYED)
+    runtime.add_task(Sink(None, []), RELAYED, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        async def failed():
+            while runtime.state is not RuntimeState.FAILED:
+                await asyncio.sleep(0.02)
+
+        await asyncio.wait_for(failed(), 10.0)
+        assert "would arrive twice" in runtime.last_error
+    finally:
+        await runtime.stop()
+
+
+class Configure(UtilityTask):
+    """Sets an attribute through runtime.stream, as a component might."""
+
+    def __init__(self, flow, seen):
+        super().__init__(flow)
+        self.seen = seen
+
+    async def main_loop(self, runtime, in_data):
+        def handler(error):
+            pass
+
+        runtime.stream.on_error = handler
+        self.seen.append((runtime.stream.client.on_error is handler,
+                          runtime.stream is runtime.stream))
+
+
+async def test_the_component_stream_passes_attributes_through(stream_clients):
+    seen: list = []
+
+    client = await stream_clients("delivery-attrs")
+    saved = client.on_error
+    runtime = DTRuntime(None, client)
+    runtime.add_task(Configure(None, seen), TRUTHY, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        await _wait_for(seen, 1)
+        assert seen == [(True, True)]
+    finally:
+        client.on_error = saved
         await runtime.stop()
