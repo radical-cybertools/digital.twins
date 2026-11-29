@@ -27,6 +27,7 @@ The same twin code runs in two places:
 |---|---|
 | build a twin and wrap your own surrogate model | [Install](tutorial/install.md), then [Your first twin](tutorial/first-twin.md) and the rest of *Build a twin* |
 | drive a running service from your code | [Service guide](use/service.md) |
+| deploy and run a service: broker, endpoints, HPC | [Deploying a service](operate/deploy.md) and the rest of *Operate* |
 | understand how the layers fit together | [The stack](overview/stack-map.md) |
 | see what v1 does and does not do | [Status and limits](overview/status-and-limits.md) |
 | work on Doppelganger itself | [Develop](develop/docs.md) |

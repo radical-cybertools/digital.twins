@@ -7,12 +7,12 @@ The site has one section per reader:
 | Overview | everyone | what Doppelganger is, the stack, status and limits |
 | Build a twin | twin authors | install, tutorials from a first twin to the service |
 | Use the service | service users | the client guide, data plane, dashboard, telemetry |
-| Operate | operators | deployment, HPC, runbook, troubleshooting (planned) |
+| Operate | operators | deployment, compatibility, HPC, runbook, troubleshooting, security |
 | Develop | contributors | this page, design records, contributing (planned) |
 
-Pages are written when a reader needs them.  The planned sections get
-pages as deployments and contributors appear; until then their content
-lives in `deploy/`, `test/12-dtaas-live/RUNBOOK.md` and the design pages.
+Pages are written when a reader needs them.  The planned contributing
+pages get written as contributors appear; until then that content lives
+in the design pages.
 
 ## Rules
 
@@ -27,8 +27,10 @@ lives in `deploy/`, `test/12-dtaas-live/RUNBOOK.md` and the design pages.
   a tutorial that is right.
 - **Generated where the code knows better.**  The pre-release install
   pins are rendered from `deploy/install.sh` by
-  `docs/hooks/stack_pins.py`.  Remove the hook and its marker once the
-  stack installs from PyPI.
+  `docs/hooks/stack_pins.py`: as install commands
+  (`<!-- stack-pins -->`, on *Install*) and as a table
+  (`<!-- stack-table -->`, on *Compatibility*).  Remove the hook and its
+  markers once the stack installs from PyPI.
 - **Design records are history.**  Pages under *Design* explain why
   things are as they are; they are not updated to track the code.
 

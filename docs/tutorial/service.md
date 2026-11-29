@@ -138,9 +138,8 @@ scp <broker-host>:.radical/orbit/broker_cert.pem <broker-host>:.radical/orbit/br
 
 An endpoint on an HPC machine is started the same way, on a compute node
 of an allocation, with the same three files.  For NERSC Perlmutter with
-Dragon, `use-cases/dt-complete/deploy/` in
-[radical-collaboration/amsc](https://github.com/radical-collaboration/amsc)
-has tested scripts and the constraints they encode.
+Dragon, see [HPC: Perlmutter](../operate/hpc-perlmutter.md); a
+multi-host deployment is in [Deploying a service](../operate/deploy.md).
 
 Every host must run the same `radical.doppelganger`, Python minor and
 cloudpickle versions; the service refuses a mismatch on the first call.
