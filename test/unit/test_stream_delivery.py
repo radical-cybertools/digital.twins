@@ -1,5 +1,6 @@
 """A stream publish on a dtype the graph consumes reaches its consumers,
-whoever publishes it and whenever the consumer was registered.
+whoever publishes it and whenever the consumer was registered: through the
+stream for a dtype a persistent component produces, in-process otherwise.
 
 Before, the twin subscribed to a dtype only where a persistent component
 produced it, and only if that dtype already had a consumer: a publish from
@@ -76,7 +77,10 @@ async def test_a_component_publish_reaches_its_consumer(stream_clients, no_task_
 
     try:
         await _wait_for(received, 5)
-        assert received[:5] == sorted(received[:5])
+        # delivered in-process: every relayed tick arrives, in order
+        assert received[:5] == list(range(received[0], received[0] + 5))
+        # only the persistent producer's dtype is subscribed on the stream
+        assert set(runtime.stream_subscriptions) == {TICK}
     finally:
         await runtime.stop()
 
@@ -110,33 +114,6 @@ async def test_publishing_on_the_own_input_dtype_fails_the_twin(stream_clients,
 
         await asyncio.wait_for(failed(), 10.0)
         assert "would receive its own message" in runtime.last_error
-    finally:
-        await runtime.stop()
-
-
-class DoubleTalk(UtilityTask):
-    """Not persistent: returns RELAYED and also publishes RELAYED."""
-
-    async def main_loop(self, runtime, in_data):
-        await runtime.stream.publish(RELAYED, in_data.data)
-        return TypedData(RELAYED, in_data.data)
-
-
-async def test_publishing_on_the_own_output_dtype_fails_the_twin(stream_clients,
-                                                                 no_task_leaks):
-    runtime = DTRuntime(None, await stream_clients("delivery-double"))
-    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
-    runtime.add_task(DoubleTalk(None), TICK, RELAYED)
-    runtime.add_task(Sink(None, []), RELAYED, NULL_DTYPE)
-    runtime.start()
-
-    try:
-        async def failed():
-            while runtime.state is not RuntimeState.FAILED:
-                await asyncio.sleep(0.02)
-
-        await asyncio.wait_for(failed(), 10.0)
-        assert "would arrive twice" in runtime.last_error
     finally:
         await runtime.stop()
 
