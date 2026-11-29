@@ -40,6 +40,43 @@ theme:
 hooks:
   - docs/hooks/stack_pins.py
 
+plugins:
+  - search
+  - autorefs:
+      resolve_closest: true
+  # The API reference.  griffe reads `src/` statically: Read the Docs
+  # installs only docs/requirements.txt, never the package.
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          inventories:
+            - https://docs.python.org/3/objects.inv
+            - https://radicalorbit.readthedocs.io/en/latest/objects.inv
+            - https://radical-cybertools.github.io/rhapsody/objects.inv
+            - https://radical-cybertools.github.io/radical.asyncflow/objects.inv
+          options:
+            docstring_style: google
+            # the docstrings are mixed style and mostly untyped: the
+            # signatures carry the types, so griffe need not ask for them
+            docstring_options:
+              warn_missing_types: false
+              warn_unknown_params: false
+            docstring_section_style: list
+            filters: ["!^_"]
+            heading_level: 2
+            inherited_members: false
+            members_order: source
+            merge_init_into_class: true
+            separate_signature: true
+            show_root_heading: true
+            show_root_full_path: false
+            show_signature_annotations: true
+            show_source: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            signature_crossrefs: true
+
 # the hook is build machinery, not a page
 exclude_docs: |
   hooks/
@@ -76,9 +113,18 @@ nav:
       - Run the twin on the service: tutorial/service.md
   - Use the service:
       - Service guide: use/service.md
+      - Sessions: use/sessions.md
       - Choosing a data plane: use/data-plane.md
       - Watching it run: use/dashboard.md
       - Engine telemetry: use/telemetry.md
+  - Reference:
+      - Client API: reference/client.md
+      - Runtime: reference/runtime.md
+      - Components: reference/components.md
+      - Online learning: reference/learn.md
+      - Streaming: reference/streaming.md
+      - Environment variables: reference/env-vars.md
+      - Wire contract: reference/wire-contract.md
   - Develop:
       - Documentation layout: develop/docs.md
       - Design:

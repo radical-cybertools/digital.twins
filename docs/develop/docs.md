@@ -6,7 +6,8 @@ The site has one section per reader:
 |---|---|---|
 | Overview | everyone | what Doppelganger is, the stack, status and limits |
 | Build a twin | twin authors | install, tutorials from a first twin to the service |
-| Use the service | service users | the client guide, data plane, dashboard, telemetry |
+| Use the service | service users | the client guide, sessions, data plane, dashboard, telemetry |
+| Reference | everyone | the API reference, environment variables, the wire contract |
 | Operate | operators | deployment, HPC, runbook, troubleshooting (planned) |
 | Develop | contributors | this page, design records, contributing (planned) |
 
@@ -28,7 +29,12 @@ lives in `deploy/`, `test/12-dtaas-live/RUNBOOK.md` and the design pages.
 - **Generated where the code knows better.**  The pre-release install
   pins are rendered from `deploy/install.sh` by
   `docs/hooks/stack_pins.py`.  Remove the hook and its marker once the
-  stack installs from PyPI.
+  stack installs from PyPI.  The API reference is rendered from the
+  docstrings by mkdocstrings, which reads `src/` without importing it:
+  document an API in its docstring, not on a page.  The
+  [environment variables](../reference/env-vars.md) page is written by
+  hand, and `test/unit/test_docs_env_vars.py` fails when the code reads a
+  `DT_*` variable it does not list.
 - **Design records are history.**  Pages under *Design* explain why
   things are as they are; they are not updated to track the code.
 

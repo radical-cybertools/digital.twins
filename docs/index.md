@@ -26,7 +26,8 @@ The same twin code runs in two places:
 | You want to | Read |
 |---|---|
 | build a twin and wrap your own surrogate model | [Install](tutorial/install.md), then [Your first twin](tutorial/first-twin.md) and the rest of *Build a twin* |
-| drive a running service from your code | [Service guide](use/service.md) |
+| drive a running service from your code | [Service guide](use/service.md), then [Sessions](use/sessions.md) |
+| look up a class, a call or a setting | [Client API](reference/client.md), [Environment variables](reference/env-vars.md), [Wire contract](reference/wire-contract.md) |
 | understand how the layers fit together | [The stack](overview/stack-map.md) |
 | see what v1 does and does not do | [Status and limits](overview/status-and-limits.md) |
 | work on Doppelganger itself | [Develop](develop/docs.md) |
