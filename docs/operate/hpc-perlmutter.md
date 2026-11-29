@@ -39,13 +39,21 @@ one at a laptop and one at Perlmutter.
 
 The session config chooses the backend, not the endpoint: a role
 without `backends` gets `concurrent`, even on an endpoint started with
-`RADICAL_ORBIT_RHAPSODY_BACKEND=dragon_v3`.  To run a role on Dragon,
-say so:
+`RADICAL_ORBIT_RHAPSODY_BACKEND` set to a Dragon backend.  To run a
+role on Dragon, name the Dragon backend in the role's `backends`.  The
+names depend on the rhapsody version; list the ones the endpoint's
+rhapsody registers with:
+
+```sh
+<venv>/bin/python -c "import rhapsody; print(sorted(rhapsody.discover_backends()))"
+```
+
+With `<dragon-backend>` for that name:
 
 ```python
 SESSION_CONFIG = {
     'engines': {
-        'inference': {'endpoint_name': 'hpc', 'backends': ['dragon_v3']},
+        'inference': {'endpoint_name': 'hpc', 'backends': ['<dragon-backend>']},
         'learning':  {'endpoint_name': 'hpc', 'backends': ['concurrent']},
     },
 }
@@ -54,8 +62,7 @@ SESSION_CONFIG = {
 This is the configuration the `dt-complete` use case in
 [radical-collaboration/amsc](https://github.com/radical-collaboration/amsc)
 ran with: inference on Dragon and the learner on `concurrent`, both on
-one Perlmutter endpoint.  `dragon_v3` is the Dragon backend's name at
-the pinned rhapsody commit.
+one Perlmutter endpoint.
 
 ## The learning endpoint on HPC
 
@@ -66,7 +73,7 @@ the allocation:
 SESSION_CONFIG = {
     'engines': {
         'inference': {'endpoint_name': '<local-endpoint>', 'backends': ['concurrent']},
-        'learning':  {'endpoint_name': 'hpc', 'backends': ['dragon_v3']},
+        'learning':  {'endpoint_name': 'hpc', 'backends': ['<dragon-backend>']},
     },
 }
 ```

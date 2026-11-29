@@ -34,9 +34,13 @@ NOTES = {
                 " backend; `[telemetry]` is required",
     "ORBIT": "",
     "ROSE": "PyPI's `rose` is an unrelated package",
-    "REF": "what `install.sh` deploys: the package under its pre-rename"
-           " name",
 }
+
+# the line that installs the package itself:
+#   "$VENV/bin/pip" install --quiet "digitaltwin[service,learn] @ git+$REPO@$REF"
+PACKAGE_LINE = re.compile(
+    r'pip"? install [^\n]*"([A-Za-z0-9._-]+)\[[^\]]*\] @ git\+\$REPO@\$REF"')
+CURRENT_NAME = "radical.doppelganger"
 
 
 def kind(pin: str) -> str:
@@ -47,13 +51,15 @@ def kind(pin: str) -> str:
     return ""
 
 
+def read_var(text: str, var: str) -> str:
+    match = re.search(rf'^{var}="([^"]+)"', text, re.MULTILINE)
+    if not match:
+        raise ValueError(f"{INSTALLER}: no {var}= pin found")
+    return match.group(1)
+
+
 def read_pins(text: str) -> dict:
-    pins = {}
-    for var in [*PINS, "REF"]:
-        match = re.search(rf'^{var}="([^"]+)"', text, re.MULTILINE)
-        if not match:
-            raise ValueError(f"{INSTALLER}: no {var}= pin found")
-        pins[var] = match.group(1)
+    pins = {var: read_var(text, var) for var in PINS}
 
     # PYTHON="${DT_PYTHON:-python3.12}" -> python3.12
     pins["PYTHON"] = re.sub(r"^\$\{[A-Z_]+:-(.*)\}$", r"\1", pins["PYTHON"])
@@ -74,10 +80,24 @@ def render(pins: dict) -> str:
     )
 
 
-def render_table(pins: dict) -> str:
+def read_package(text: str) -> tuple:
+    """(name, repo, ref) of the package the installer deploys."""
+
+    match = PACKAGE_LINE.search(text)
+    if not match:
+        raise ValueError(f"{INSTALLER}: no package install line found")
+
+    return match.group(1), read_var(text, "REPO"), read_var(text, "REF")
+
+
+def render_table(pins: dict, package: tuple) -> str:
+    name, repo, ref = package
+    note = ("" if name == CURRENT_NAME
+            else f"the package under its pre-rename name; the docs"
+                 f" install {CURRENT_NAME} instead")
+
     rows = [(PINS[var], pins[var], NOTES[var]) for var in PINS]
-    rows.append(("digitaltwin", f"git+…digital.twins@{pins['REF'][:8]}",
-                 NOTES["REF"]))
+    rows.append((name, f"git+{repo}@{ref[:8]}", note))
 
     lines = ["| Component | Pin | Note |", "|---|---|---|"]
     for name, pin, note in rows:
@@ -91,7 +111,12 @@ def on_page_markdown(markdown, page, **kwargs):
     if MARKER not in markdown and TABLE_MARKER not in markdown:
         return markdown
 
-    pins = read_pins(INSTALLER.read_text())
+    text = INSTALLER.read_text()
+    pins = read_pins(text)
 
-    return (markdown.replace(MARKER, render(pins))
-                    .replace(TABLE_MARKER, render_table(pins)))
+    markdown = markdown.replace(MARKER, render(pins))
+    if TABLE_MARKER in markdown:
+        markdown = markdown.replace(TABLE_MARKER,
+                                    render_table(pins, read_package(text)))
+
+    return markdown

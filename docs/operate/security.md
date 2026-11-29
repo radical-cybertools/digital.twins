@@ -33,7 +33,9 @@ and the plugin opens no stream port at all.  `admin_sessions()` reports
 `{'backend': 'orbit'}` under `stream_broker` when that is the case.
 
 With `zmq`, anyone who can reach the stream ports can inject payloads
-that run code in every subscriber.  Keep them on loopback; binding them
+that run code in every subscriber.  Loopback keeps out other machines
+only: on a broker host with other users, any local user can reach the
+ports.  Use `DT_STREAM_BACKEND=orbit` on such a host.  Binding the ports
 elsewhere (`DT_STREAM_PUB_ADDR`, `DT_STREAM_SUB_ADDR`) needs a private
 or firewalled network.  [Data-plane trust](../develop/design/data-plane-trust.md)
 records the reasoning.

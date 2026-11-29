@@ -90,17 +90,27 @@ client instead.
 When an endpoint goes away (a crash, a network cut, an allocation that
 reached its walltime), the plugin marks every twin with an engine on
 it `failed`, with `engine endpoint lost: <endpoint>` in `last_error`.
-Twins on other endpoints keep running.  v1 does not heal the session;
-[When an endpoint disappears](../develop/design/endpoint-loss.md)
-explains why.  To recover:
+Twins on other endpoints keep running.  v1 does not heal a failed
+twin; [When an endpoint disappears](../develop/design/endpoint-loss.md)
+explains why.  The failed twins' state, including learned models, is
+gone unless the twin saved it itself.
 
-1. Restart the endpoint, under the same name or a new one.
-2. Reattach to the session and `unregister_session()`.  Closing only
-   the failed twins is not enough: the session refuses the lost engine
-   from then on.
-3. The client creates a new session and its twins again.  The failed
-   twins' state, including learned models, is gone unless the twin
-   saved it itself.
+What else is lost depends on which engine the endpoint carried.  The
+broker log says which case it is:
+
+- **`inference`, or the session's default engine.**  Every twin is bound
+  to it, so all of them fail, and no new twin can start in the session.
+  The log reads `[dt] session <sid> lost endpoint(s) <endpoints> -- it
+  must be recreated`.  Restart the endpoint, reattach to the session
+  and `unregister_session()`, then the client creates a new session and
+  its twins again.
+- **Any other engine** (`learning`, when it is not the default, or a
+  named engine).  Only the twins placed on it fail.  The log reads
+  `... -- twins placed there fail, the session stays usable`.  Close
+  the failed twins with `twin_close`; new twins that do not use the lost
+  engine still start.  The session refuses the lost engine from then
+  on, even after the endpoint returns, so to use that role again,
+  recreate the session as above.
 
 A session config that names a dispatcher pool instead of an endpoint
 survives the loss of single endpoints (see

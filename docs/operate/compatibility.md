@@ -14,8 +14,8 @@ package, use the commands on
 [Install](../tutorial/install.md#until-the-stack-is-released).
 
 An endpoint that runs Dragon also needs rhapsody's `dragon` extra, which
-the installer does not add.  At the pinned rhapsody commit the extra
-requires `dragonhpc==0.14.0`.  See [HPC: Perlmutter](hpc-perlmutter.md).
+the installer does not add; the extra at the pinned rhapsody commit
+decides the `dragonhpc` version.  See [HPC: Perlmutter](hpc-perlmutter.md).
 
 The first PyPI releases replace this page: once the stack installs from
 PyPI, the package's own dependency ranges state what is compatible.
