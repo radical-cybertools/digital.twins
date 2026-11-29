@@ -27,6 +27,7 @@ class MySensor(UtilityTask):
                 print(f"Sensor val: {val} - {i}")
                 await ps.publish(val)
                 await asyncio.sleep(1)
+            await ps.close()
 
         self.task = test
 

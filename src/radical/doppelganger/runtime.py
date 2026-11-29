@@ -9,6 +9,7 @@ in-situ flow via a system of queues.
 """
 
 import asyncio
+import contextlib
 import logging
 from collections import defaultdict
 from contextvars import ContextVar
@@ -45,6 +46,10 @@ logger = logging.getLogger(__name__)
 
 # bounded wait for in-flight tasks to settle on stop()
 STOP_TIMEOUT = 10.0
+
+# per-dtype bound on stream publishes waiting for the graph (drop-oldest),
+# the same as the ORBIT data plane's inbox
+PUBLISH_QUEUE_SIZE = 1024
 
 # How many recently submitted task uids a twin remembers.  This is an
 # observation surface, not a ledger: `twin_list` carries it so an observer
@@ -321,11 +326,12 @@ class ComponentStream:
     writes are refused, since that client is the twin's, shared by all its
     components.  `publish` has one path:
 
-    - on a dtype the graph consumes, the message is delivered to its
-      consumers in-process, at once: nothing lost, nothing unpickled, and
-      the consumer receives the published object itself, not a copy;
-    - every publish also goes to the twin's stream, for subscribers
-      outside the twin (a client, the dashboard).  The twin does not
+    - every publish goes to the twin's stream first, for subscribers
+      outside the twin (a client, the dashboard);
+    - then, on a dtype the graph consumes, it is delivered to the
+      consumers in-process: nothing unpickled, the published object
+      itself (not a copy), conflated like the stream (bounded per dtype,
+      oldest dropped when consumers fall behind).  The twin does not
       subscribe to its own dtype topics: a producer in another process
       feeds the graph through a channel the twin binds (`add_input`).
 
@@ -348,6 +354,11 @@ class ComponentStream:
         # only reached for names not set above; never recurse on them
         if name in ComponentStream._OWN:
             raise AttributeError(name)
+        if name in ComponentStream._REFUSED:
+            raise AttributeError(
+                f"runtime.stream is the twin's shared client: {name}() is the"
+                f" twin's to call"
+            )
         return getattr(self.client, name)
 
     def __setattr__(self, name, value):
@@ -355,14 +366,21 @@ class ComponentStream:
             f"runtime.stream is the twin's shared client: {name!r} cannot be set"
         )
 
+    # the client's own (un)subscription and lifetime belong to the twin
+    _REFUSED = ("close", "subscribe_to_dtype", "subscribe_to_channel",
+                "unsubscribe_dtype", "unsubscribe_channel")
+
     async def publish(self, dtype: DataType, message, backend_params=None):
         if isinstance(dtype, (JoinDataType, WindowDataType)):
             raise ValueError(
                 f"{dtype} is made inside the twin; it cannot be published"
             )
-        if dtype != self._input_dtype:
-            self._runtime._put_to_dtype_queue(TypedData(dtype, message))
+        # the stream first: outside watchers get the value as published,
+        # before a consumer can touch it, and a publish the stream refuses
+        # (a payload over the frame cap) delivers nothing anywhere
         await self.client.publish(dtype, message, backend_params)
+        if dtype != self._input_dtype:
+            self._runtime._publish_to_graph(TypedData(dtype, message))
 
 
 class RuntimeAPI:
@@ -418,15 +436,16 @@ class RuntimeAPI:
         """The twin's namespaced, connected stream client.
 
         A publish on a dtype the graph consumes is an observation: it is
-        delivered to the consumers in-process.  Every publish also goes to
+        delivered to the consumers in-process. Every publish also goes to
         the stream, for subscribers outside the twin (a client, the
-        dashboard).  The returned object is a `ComponentStream` wrapping
-        the twin's `PubSubClient` (its `client`), not the client itself.  Components never build their own transport
-        clients and never see addresses.
+        dashboard). The returned object is a `ComponentStream` wrapping
+        the twin's `PubSubClient` (its `client`), not the client itself.
+        Components never build their own transport clients and never see
+        addresses.
 
-        This is the in-process convenience: the same endpoint `stream_config`
-        describes, already open.  Code which does not run on the host loop
-        needs the config instead -- see below.
+        This is the in-process convenience: the same endpoint
+        `stream_config` describes, already open. Code which does not run
+        on the host loop needs the config instead -- see below.
         """
 
         if self._stream is None:
@@ -800,6 +819,8 @@ class DTRuntime:
         #  - edges: Investigators, Utility Tasks
 
         self.dtype_queues: dict[DataType, asyncio.Queue] = {}
+        # stream publishes dropped by `_publish_to_graph`'s conflation
+        self.publish_dropped = 0
 
         # the tasks (edges). Defined by the input data type
         self.components: dict[DataType, list[_AnnotatedComponent]] = defaultdict(list)
@@ -1846,6 +1867,28 @@ class DTRuntime:
 
         await asyncio.gather(*[self._run_component(c, input_data)
                                for c in components])
+
+    def _publish_to_graph(self, t_data: TypedData) -> None:
+        """Deliver a component's stream publish to the graph, in-process.
+
+        Conflated like the stream it replaces: bounded per dtype at
+        `PUBLISH_QUEUE_SIZE`, dropping the oldest when the consumers fall
+        behind, so a fast producer costs samples, never memory.
+        """
+
+        if t_data.dtype == NULL_DTYPE or not self._has_taker(t_data.dtype):
+            return
+
+        queue = self._ensure_dtype_queue(t_data.dtype)
+        if queue.qsize() >= PUBLISH_QUEUE_SIZE:
+            with contextlib.suppress(asyncio.QueueEmpty):
+                queue.get_nowait()
+            self.publish_dropped += 1
+            if self.publish_dropped % PUBLISH_QUEUE_SIZE == 1:
+                logger.warning("%s: consumers fall behind its publishes on"
+                               " %s: %d dropped", self.streamer.namespace,
+                               t_data.dtype, self.publish_dropped)
+        queue.put_nowait(t_data)
 
     def _put_to_dtype_queue(self, t_data: TypedData) -> None:
         """Enqueue a :class:`TypedData` instance for later consumption.

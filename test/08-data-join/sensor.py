@@ -27,6 +27,7 @@ class NumberSensor(UtilityTask):
             for i in range(35):
                 await pclient.publish(i)
                 await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 
@@ -47,6 +48,7 @@ class LetterSensor(UtilityTask):
             for i in range(26):
                 await pclient.publish(alphabet[i])
                 await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 

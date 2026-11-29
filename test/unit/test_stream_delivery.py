@@ -217,3 +217,68 @@ async def test_the_component_stream_refuses_attribute_writes(stream_clients):
     finally:
         client.on_error = saved
         await runtime.stop()
+
+
+class Burst(UtilityTask):
+    """Persistent: publishes 3000 values at once on TICK."""
+
+    async def main_loop(self, runtime, in_data):
+        for value in range(3000):
+            await runtime.stream.publish(TICK, value)
+
+
+class Slow(UtilityTask):
+    def __init__(self, flow, received):
+        super().__init__(flow)
+        self.received = received
+
+    async def main_loop(self, runtime, in_data):
+        self.received.append(in_data.data)
+        await asyncio.sleep(0.01)
+
+
+async def test_a_fast_producer_is_conflated(stream_clients, no_task_leaks,
+                                            monkeypatch):
+    import radical.doppelganger.runtime as rt
+    monkeypatch.setattr(rt, "PUBLISH_QUEUE_SIZE", 100)
+    received: list = []
+
+    runtime = DTRuntime(None, await stream_clients("delivery-burst"))
+    runtime.add_task(Burst(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(Slow(None, received), TICK, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        await _wait_for(received, 50)
+        # bounded, oldest dropped: the queue never holds more than the bound
+        assert runtime.dtype_queues[TICK].qsize() <= 100
+        assert runtime.publish_dropped > 0
+    finally:
+        await runtime.stop()
+
+
+class Closer(UtilityTask):
+    def __init__(self, flow, seen):
+        super().__init__(flow)
+        self.seen = seen
+
+    async def main_loop(self, runtime, in_data):
+        try:
+            await runtime.stream.close()
+            self.seen.append("closed")
+        except AttributeError:
+            self.seen.append("refused")
+
+
+async def test_a_component_cannot_close_the_twins_client(stream_clients):
+    seen: list = []
+
+    runtime = DTRuntime(None, await stream_clients("delivery-close"))
+    runtime.add_task(Closer(None, seen), TRUTHY, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        await _wait_for(seen, 1)
+        assert seen == ["refused"]
+    finally:
+        await runtime.stop()

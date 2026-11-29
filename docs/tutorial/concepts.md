@@ -128,13 +128,18 @@ the twin as it was.  To make data an observation, publish it:
 
 `runtime.stream.publish(dtype, value)` has one path:
 
-- on a dtype the graph consumes, the value is delivered to its consumers
-  in-process, at once, whenever they were registered.  Nothing is lost,
-  and the consumer receives the published object itself, not a copy: do
-  not change it after publishing;
-- every publish also goes to the twin's stream, for subscribers outside
-  the twin such as a client or the dashboard.  A publish on a dtype
-  nobody in the graph consumes reaches only them.
+- it goes to the twin's stream first, for subscribers outside the twin
+  such as a client or the dashboard;
+- then, on a dtype the graph consumes, it is delivered in-process to the
+  consumers registered at that moment.  A consumer added later sees only
+  what is published after it.  The consumer receives the published
+  object itself, not a copy: do not change it after publishing.  Like
+  the stream, delivery is conflated: when consumers fall behind, the
+  oldest waiting values of that dtype are dropped (beyond 1024), so a
+  fast producer costs samples, never memory.
+
+A publish on a dtype nobody in the graph consumes reaches only outside
+subscribers.
 
 The twin does not subscribe to its own dtype topics.  Code that runs
 outside the twin's process, such as a function task on an endpoint,

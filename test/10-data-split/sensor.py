@@ -30,6 +30,7 @@ class NumberSensor(UtilityTask):
 
                 await pclient.publish(100 - i)
                 await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 

@@ -26,6 +26,7 @@ class MySensor(UtilityTask):
                 await asyncio.sleep(1)
                 print(f"Sensor val: {i}")
                 await pclient.publish(i)
+            await pclient.close()
 
         self.task = task
 
