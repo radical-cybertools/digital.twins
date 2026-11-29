@@ -48,3 +48,7 @@ pip install -r docs/requirements.txt
 mkdocs serve            # live preview on http://127.0.0.1:8000
 mkdocs build --strict   # what CI and Read the Docs run
 ```
+
+The strict build downloads the API cross-reference inventories listed in
+`mkdocs.yml` (ORBIT, rhapsody, asyncflow, Python): it fails when one of
+those sites is down, whatever the change under review.

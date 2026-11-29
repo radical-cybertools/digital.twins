@@ -1,7 +1,8 @@
 # Environment variables
 
 Every environment variable Doppelganger reads, and the ORBIT variables
-these docs tell you to set.  An empty value counts as unset.
+these docs tell you to set.  An empty string counts as unset.  A value of only whitespace does not:
+`DT_STREAM_BACKEND` then raises as an unknown backend.
 `test/unit/test_docs_env_vars.py` fails when `src/` names a `DT_*`
 variable as a string literal that this page does not list.
 
@@ -13,7 +14,7 @@ variable as a string literal that this page does not list.
 | `DT_STREAM_PUB_ADDR` | the `dt` plugin's embedded ZMQ broker; `PubSubConfig.resolve()` | broker: `tcp://127.0.0.1:*` (a random port); clients: `tcp://127.0.0.1:5000` | The ZMQ broker's publish address.  An explicit argument wins.  Ignored on the `orbit` data plane. |
 | `DT_STREAM_SUB_ADDR` | as `DT_STREAM_PUB_ADDR` | broker: `tcp://127.0.0.1:*`; clients: `tcp://127.0.0.1:5001` | The ZMQ broker's subscribe address. |
 | `DT_ORBIT_BROKER_URL` | the `dt` plugin, once at broker start | unset: ORBIT resolves it (`RADICAL_ORBIT_BROKER_URL`) | The broker URL the plugin's sessions connect back to: their execution engines and, on the `orbit` data plane, the twins' streams. |
-| `DT_DEFAULT_ENGINE` | the `dt` plugin, when a session is created | `inference` | The engine that tasks without a routing label run on, for every session that does not set `default_engine` itself.  `inference` or `learning` only.  See [Session configuration](../use/service.md#session-configuration). |
+| `DT_DEFAULT_ENGINE` | the `dt` plugin, when a session is created | `inference` | The engine that tasks without a routing label run on, for every session that does not set `default_engine` itself.  `inference` or `learning` only.  Any other value fails every `register_session` whose config sets no `default_engine`, reattaches included, with a 400: `'default_engine' must be one of ('inference', 'learning'), got '<value>'`.  See [Session configuration](../use/service.md#session-configuration). |
 
 Binding the ZMQ broker to anything but loopback is a trust decision: read
 [Status and limits](../overview/status-and-limits.md#trust) first.

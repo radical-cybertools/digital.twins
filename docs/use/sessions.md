@@ -25,7 +25,10 @@ for twin in dt.twin_list():
   holds it can reattach; the client that created the session is not
   special.  Treat a sid like the broker token.
 - The engine configuration applies when a session is created.  On a
-  reattach, `config` is ignored.
+  reattach, `config` is checked but not applied: a malformed `telemetry`
+  or an invalid `default_engine` still refuses the call with a 400, and
+  so does an invalid `DT_DEFAULT_ENGINE` on the broker when `config`
+  sets no `default_engine` of its own.
 - Twins keep running while no client is attached.  A twin that failed
   meanwhile shows `failed` and its `last_error` in `twin_list`.
 - Stopping the client's `EndpointRuntime` does not end the session.

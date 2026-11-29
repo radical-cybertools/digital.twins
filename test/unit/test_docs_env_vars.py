@@ -22,7 +22,7 @@ LITERAL = re.compile(r"""["'](DT_[A-Z0-9_]+)["']""")
 def _variables_in_src() -> set[str]:
     names: set[str] = set()
     for path in SRC.rglob("*.py"):
-        names.update(LITERAL.findall(path.read_text()))
+        names.update(LITERAL.findall(path.read_text(encoding="utf-8")))
     return names
 
 
@@ -33,7 +33,7 @@ def test_the_scan_finds_the_known_variables():
 
 
 def test_every_variable_is_documented():
-    page = PAGE.read_text()
+    page = PAGE.read_text(encoding="utf-8")
     missing = sorted(v for v in _variables_in_src() if f"`{v}`" not in page)
 
     assert not missing, f"add to {PAGE.relative_to(ROOT)}: {', '.join(missing)}"
