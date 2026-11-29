@@ -10,8 +10,8 @@ The site has one section per reader:
 | Operate | operators | deployment, HPC, runbook, troubleshooting (planned) |
 | Develop | contributors | contributing, architecture, this page, design records |
 
-Pages are written when a reader needs them.  The planned section gets
-pages as deployments appear; until then its content lives in `deploy/`,
+Pages are written when a reader needs them.  Operate gets pages as
+deployments appear; until then its content lives in `deploy/`,
 `test/12-dtaas-live/RUNBOOK.md` and the design pages.  The demos in
 `test/NN-*/` and `test/demo/` will move to `examples/` (planned).
 

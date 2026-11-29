@@ -21,8 +21,10 @@ code:
   on Rhapsody's `OrbitExecutionBackend`, which forwards each task over
   ORBIT.  The endpoint that receives it hosts ORBIT's rhapsody plugin,
   which runs a second Rhapsody with a real backend: a thread pool,
-  Dragon on HPC, or another.  Locally there is only one Rhapsody, the
-  thread pool in your process.
+  Dragon on HPC, or another.  A role configured with a `pool` instead
+  of an endpoint goes through ORBIT's `task_dispatcher` plugin on the
+  broker, whose pilots pick the executing endpoints.  Locally there is
+  only one Rhapsody, the thread pool in your process.
 - **ORBIT plays several roles.**  It carries tasks from the service to
   endpoints, hosts the `dt` plugin on its broker, and, with
   `DT_STREAM_BACKEND=orbit`, carries the twins' streams as well.
@@ -70,8 +72,11 @@ twin's engine (`flow`) and its namespaced stream client (`streamer`).
 `components[dtype]` lists the components registered for that input
 type, each wrapped in an `_AnnotatedComponent` with its output type, its
 persistence flag, its callbacks and, for an investigator, its published
-model.  Every `add_*` call appends to this table; there is no separate
-graph object or resolver.  `describe()` serialises it.
+model.  The other `add_*` calls fill their own tables: `inputs` for
+bound channels, `barriers` per data type, and `join_components` (whose
+joins are also listed in `components`, once per member type).  There is
+no separate graph object or resolver.  `describe()` serialises the
+components, inputs and barriers.
 
 **Component kinds.**  `UtilityTask` (with its subclass `SplitTask`),
 `ModelInvestigator` and `SciAgent` are the public kinds.  Joins are an
@@ -233,7 +238,10 @@ its own.
 
 **Endpoint loss.**  The plugin watches the ORBIT topology.  When an
 endpoint behind an engine disappears, every twin bound to that engine
-goes `failed`, and the session refuses that engine afterwards.  See
+goes `failed`, and the session refuses that engine afterwards.  A
+pool-backed role opts out: it is recorded as `pool:<name>`, not as an
+endpoint, and losing one of the pool's endpoints requeues its tasks in
+the dispatcher instead of failing the twin.  See
 [When an endpoint disappears](design/endpoint-loss.md).
 
 **The dashboard.**  `service/ui/` holds a static page and its scripts,

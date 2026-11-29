@@ -73,7 +73,7 @@ them:
 
 | Path | Holds |
 |---|---|
-| `test/NN-*/` | one demo per graph pattern, see [Concepts › More graph patterns](../tutorial/concepts.md#more-graph-patterns) |
+| `test/00-start-stop/` … `test/08-data-join/`, `test/10-data-split/`, `test/11-shared-sim/` | one demo per graph pattern, see [Concepts › More graph patterns](../tutorial/concepts.md#more-graph-patterns) |
 | `test/09-service/`, `test/10-learner/` | twins on the service, the second with ex-situ learning |
 | `test/12-dtaas-live/` | a kit for a live deployment: twin, learner, client script and an operator `RUNBOOK.md` |
 | `test/demo/` | presentation demos: inference only, ex-situ learning, MNIST active learning (one and several streams), agents with several investigators or several agents |
@@ -86,8 +86,10 @@ Where the demos go next is noted in
 ## Documentation
 
 [Documentation layout](docs.md#build) has the build commands and the
-rules for writing pages.  One trap: `.gitignore` excludes `build/`, so a docs directory of that name
-is silently left out of a commit.  Check a new page builds from a clean
+rules for writing pages.  One trap: `.gitignore` excludes `build/`, `lib/`, `*.png`, `*.pkl` and
+`CLAUDE.md`, so a docs directory or file matching them is silently left
+out of a commit.  A new image under `docs/` needs `git add -f`, or an
+exception in `.gitignore`.  Check a new page builds from a clean
 export, not just from your working tree.
 
 ## CI
