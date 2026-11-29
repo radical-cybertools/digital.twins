@@ -9,7 +9,7 @@ import asyncio
 
 from digitaltwin.components import ModelInvestigator, TypedData, UtilityTask
 
-from dtypes import INFERENCE_DTYPE, SENSOR_DTYPE
+from dtypes import INFERENCE_DTYPE, RESULT_DTYPE, SENSOR_DTYPE
 
 # slow enough to talk over, long enough to outlast the whole narration
 TICK = 2.5
@@ -76,4 +76,4 @@ class EchoSink(UtilityTask):
 
     async def main_loop(self, runtime, in_data):
         print(f"    [twin] inference -> {in_data.data}", flush=True)
-        await runtime.stream.publish(INFERENCE_DTYPE, in_data.data)
+        await runtime.stream.publish(RESULT_DTYPE, in_data.data)

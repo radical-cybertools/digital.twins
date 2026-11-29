@@ -313,6 +313,35 @@ class _AnnotatedComponent:
     skip_logged: bool = False
 
 
+class ComponentStream:
+    """The twin's stream client as a component sees it.
+
+    Everything is the twin's own client (`client`), except `publish`, which
+    refuses a component's publish on the dtype it consumes itself: the twin
+    routes every publish on a consumed dtype back into the graph, so that
+    component would receive its own message and publish it again, forever.
+    Republish on a dtype of its own (an echo dtype) instead.
+    """
+
+    def __init__(self, client: PubSubClient, input_dtype: DataType,
+                 component: str):
+        self.client = client
+        self._input_dtype = input_dtype
+        self._component = component
+
+    def __getattr__(self, name):
+        return getattr(self.client, name)
+
+    async def publish(self, dtype: DataType, message, backend_params=None):
+        if dtype == self._input_dtype:
+            raise ValueError(
+                f"{self._component} consumes {dtype} and publishes on it: it"
+                f" would receive its own message, and loop.  Publish on a"
+                f" dtype of its own (an echo dtype) instead"
+            )
+        await self.client.publish(dtype, message, backend_params)
+
+
 class RuntimeAPI:
     """External API that components can use to interact with the Digital-Twin
     runtime. What a twin component sees of its runtime.
@@ -361,19 +390,24 @@ class RuntimeAPI:
             raise ValueError("Unknown component type!")
 
     @property
-    def stream(self) -> PubSubClient:
+    def stream(self) -> "ComponentStream":
         """The twin's namespaced, connected stream client.
 
-        Persistent components publish their output through it (the runtime
-        subscribes to that dtype and feeds the graph with it).  Components
-        never build their own transport clients and never see addresses.
+        A publish on a dtype the graph consumes is an observation: the twin
+        subscribes to every consumed dtype and routes what arrives to its
+        consumers, whoever published it.  A publish on any other dtype is
+        for subscribers outside the twin (a client, the dashboard).  A
+        component may not publish on the dtype it consumes itself (see
+        `ComponentStream`).  Components never build their own transport
+        clients and never see addresses.
 
         This is the in-process convenience: the same endpoint `stream_config`
         describes, already open.  Code which does not run on the host loop
         needs the config instead -- see below.
         """
 
-        return self._runtime.streamer
+        return ComponentStream(self._runtime.streamer, self._ant.input_dtype,
+                               type(self._ant.component).__name__)
 
     @property
     def stream_config(self) -> PubSubConfig:
@@ -1180,6 +1214,22 @@ class DTRuntime:
 
         return self.dtype_queues[dtype]
 
+    def _subscribe_consumed(self, dtype: DataType) -> Optional[asyncio.Task]:
+        """Route every stream publish on `dtype` into the graph.
+
+        Called wherever a consumer of `dtype` is registered, so a publish
+        reaches the graph whoever made it -- a persistent sensor, any other
+        component, a process outside -- and whenever the consumer was
+        registered.  Idempotent: the stream client subscribes a dtype once.
+        """
+
+        if dtype in (TRUTHY, NULL_DTYPE):
+            return None
+
+        return self._to_asyncio_task(
+            self.streamer.subscribe_to_dtype, dtype, self._ensure_dtype_queue(dtype)
+        )
+
     def add_input(self, dtype: DataType, channel: str,
                   codec: str = CODEC_JSON) -> Optional[asyncio.Task]:
         """Open the graph at its input edge: bind an external channel.
@@ -1261,6 +1311,7 @@ class DTRuntime:
 
         # Add component to edge dict
         self.components[input_dtype].append(ant_comp)
+        self._subscribe_consumed(input_dtype)
 
         # is input_dtype TRUTHY? If so, run it!
         if input_dtype == TRUTHY:
@@ -1316,6 +1367,7 @@ class DTRuntime:
 
         ant_comp = _AnnotatedComponent(component, input_dtype, output_dtype, False)
         self.components[input_dtype].append(ant_comp)
+        self._subscribe_consumed(input_dtype)
 
         return self._api(ant_comp)
 
@@ -1429,6 +1481,7 @@ class DTRuntime:
         # follows.
         for dtype in barrier.dtypes:
             self.barriers[dtype].append(barrier)
+            self._subscribe_consumed(dtype)
             if len(self.barriers[dtype]) > 1:
                 # NOT the first barrier
                 self._to_asyncio_task(
@@ -1482,6 +1535,7 @@ class DTRuntime:
             # component handles its own output
             ant_comp = _AnnotatedComponent(cmp, dtype, join_dtype)
             self.components[dtype].append(ant_comp)
+            self._subscribe_consumed(dtype)
 
         # start main loop
         self._to_asyncio_task(self.join_components[join_dtype].main_loop)
@@ -1507,6 +1561,7 @@ class DTRuntime:
         ant_comp = _AnnotatedComponent(task, input_dtype, NULL_DTYPE, False)
         ant_comp.split_outputs = tuple(output_dtypes)  # type: ignore
         self.components[input_dtype].append(ant_comp)
+        self._subscribe_consumed(input_dtype)
 
     async def _run_component(
         self,
@@ -1569,16 +1624,8 @@ class DTRuntime:
         # run the main loop directly
         if isinstance(ant.component, UtilityTask):
             if ant.is_persistent:
-                # is persistent, so subscribe to its output
-                if (
-                    ant.output_dtype in self.components
-                    or ant.output_dtype in self.barriers
-                ):
-                    logger.info("Subscribe to dtype: %s", ant.output_dtype)
-                    await self.streamer.subscribe_to_dtype(
-                        ant.output_dtype, self._ensure_dtype_queue(ant.output_dtype)
-                    )
-                # else: output is null.
+                # its output reaches the graph through the stream: every
+                # consumed dtype is subscribed where its consumer is added
 
                 # run mainloop as async task
                 rt = self._api(ant)

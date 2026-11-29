@@ -120,16 +120,20 @@ A query is a read.  It fires none of the component's callbacks
 nothing and is counted nowhere; asking the same question twice leaves
 the twin as it was.  To make data an observation, publish it:
 
+- from inside the twin, from any component:
+  `runtime.stream.publish(dtype, value)`;
 - from outside the twin, to a channel the twin binds with
   `runtime.add_input(dtype, channel)` (`ChannelPublisher`), the same
-  path a sensor uses;
-- from a persistent component, through `runtime.stream.publish(dtype,
-  value)` on its output dtype.
+  path a sensor uses.
 
-A component that is not persistent cannot publish observations on
-another dtype through `runtime.stream`: the twin subscribes to a dtype's
-stream only where a persistent component produces it.  Bind a channel
-and publish to it instead.
+A publish on a dtype the graph consumes always reaches its consumers,
+whenever they were registered.  A publish on a dtype nobody in the graph
+consumes is for subscribers outside the twin, such as a client or the
+dashboard.  A component may not publish on the dtype it consumes itself:
+it would receive its own message and publish it again, so
+`runtime.stream.publish` refuses it and the twin fails with a clear
+error.  To republish what a component receives, use a dtype of its own,
+for example a result or echo dtype.
 
 ## In-situ and ex-situ
 

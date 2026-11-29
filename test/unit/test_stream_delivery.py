@@ -1,0 +1,113 @@
+"""A stream publish on a dtype the graph consumes reaches its consumers,
+whoever publishes it and whenever the consumer was registered.
+
+Before, the twin subscribed to a dtype only where a persistent component
+produced it, and only if that dtype already had a consumer: a publish from
+any other component, or one whose consumer came later, was dropped without
+a word.
+"""
+
+import asyncio
+
+from radical.doppelganger import (
+    NULL_DTYPE,
+    TRUTHY,
+    DTRuntime,
+    DataType,
+    RuntimeState,
+    UtilityTask,
+)
+
+TICK = DataType("tick")
+RELAYED = DataType("relayed")
+
+
+class Ticker(UtilityTask):
+    """Persistent source: 0, 1, 2, ... on TICK."""
+
+    async def main_loop(self, runtime, in_data):
+        value = 0
+        while True:
+            await runtime.stream.publish(TICK, value)
+            value += 1
+            await asyncio.sleep(0.02)
+
+
+class Relay(UtilityTask):
+    """Not persistent: republishes each TICK on RELAYED through the stream."""
+
+    async def main_loop(self, runtime, in_data):
+        await runtime.stream.publish(RELAYED, in_data.data)
+
+
+class Echo(UtilityTask):
+    """Not persistent: republishes its own input dtype -- a loop."""
+
+    async def main_loop(self, runtime, in_data):
+        await runtime.stream.publish(TICK, in_data.data)
+
+
+class Sink(UtilityTask):
+    def __init__(self, flow, received):
+        super().__init__(flow)
+        self.received = received
+
+    async def main_loop(self, runtime, in_data):
+        self.received.append(in_data.data)
+
+
+async def _wait_for(items, count, timeout=10.0):
+    async def wait():
+        while len(items) < count:
+            await asyncio.sleep(0.02)
+
+    await asyncio.wait_for(wait(), timeout)
+
+
+async def test_a_component_publish_reaches_its_consumer(stream_clients, no_task_leaks):
+    received: list = []
+
+    runtime = DTRuntime(None, await stream_clients("delivery-relay"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(Relay(None), TICK, NULL_DTYPE)
+    runtime.add_task(Sink(None, received), RELAYED, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        await _wait_for(received, 5)
+        assert received[:5] == sorted(received[:5])
+    finally:
+        await runtime.stop()
+
+
+async def test_a_consumer_added_while_running_receives(stream_clients, no_task_leaks):
+    received: list = []
+
+    runtime = DTRuntime(None, await stream_clients("delivery-late"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.start()
+
+    try:
+        await asyncio.sleep(0.2)  # the producer runs with no consumer yet
+        runtime.add_task(Sink(None, received), TICK, NULL_DTYPE)
+        await _wait_for(received, 5)
+    finally:
+        await runtime.stop()
+
+
+async def test_publishing_on_the_own_input_dtype_fails_the_twin(stream_clients,
+                                                                no_task_leaks):
+    runtime = DTRuntime(None, await stream_clients("delivery-echo"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(Echo(None), TICK, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        async def failed():
+            while runtime.state is not RuntimeState.FAILED:
+                await asyncio.sleep(0.02)
+
+        await asyncio.wait_for(failed(), 10.0)
+        assert "would receive its own message" in runtime.last_error
+    finally:
+        await runtime.stop()

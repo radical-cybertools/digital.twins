@@ -69,8 +69,6 @@ async def setup(stream_clients):
 
     # the graph opens at its input edge: bind the external sensor's channel
     runtime.add_input(INPUT_SENSOR_DTYPE, INPUT_CHANNEL)
-    # the agent feeds the flip agent its observations on this channel
-    runtime.add_input(FLIP_AGENT_IN, FLIP_CHANNEL)
 
     # persistent utility tasks: driven by TRUTHY, publish on their own dtype
     runtime.add_task(persist_sensor, TRUTHY, PERSIST_SENSOR_DTYPE, is_persistent=True)
