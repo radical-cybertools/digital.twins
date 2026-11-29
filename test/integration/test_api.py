@@ -74,6 +74,8 @@ def setup(dt, twin):
 
     # the graph opens at its input edge: bind the external sensor's channel
     dt.add_input(twin, INPUT_SENSOR_DTYPE, INPUT_CHANNEL)
+    # the agent feeds the flip agent its observations on this channel
+    dt.add_input(twin, FLIP_AGENT_IN, FLIP_CHANNEL)
 
     # persistent utility tasks: driven by TRUTHY, publish on their own dtype
     dt.add_task(twin, persist_sensor, TRUTHY, PERSIST_SENSOR_DTYPE, is_persistent=True)

@@ -69,6 +69,8 @@ async def setup(stream_clients):
 
     # the graph opens at its input edge: bind the external sensor's channel
     runtime.add_input(INPUT_SENSOR_DTYPE, INPUT_CHANNEL)
+    # the agent feeds the flip agent its observations on this channel
+    runtime.add_input(FLIP_AGENT_IN, FLIP_CHANNEL)
 
     # persistent utility tasks: driven by TRUTHY, publish on their own dtype
     runtime.add_task(persist_sensor, TRUTHY, PERSIST_SENSOR_DTYPE, is_persistent=True)
@@ -225,6 +227,7 @@ async def test_run(stream_clients, no_task_leaks, input_sensor_task):
     # check output from join.
     assert len(out_monitor.output) == N_ITERS
     i_counter = 0
+    flip_seen = 0
     for entry in out_monitor.output:
         i_entry = entry.data[0]
         a_entry = entry.data[1]
@@ -278,9 +281,18 @@ async def test_run(stream_clients, no_task_leaks, input_sensor_task):
         assert flip["fcount"] == flip["fcount_out"]
         assert flip["fcount"] == flip["out_count"]
         assert flip["version"] == flip["fcount"]
-        assert flip["version"] == a_entry.data["fcount"]
+
+        # The agent publishes one code per model update and then queries
+        # the flip agent.  A query is a read, so only the published codes
+        # are the flip agent's observations, and they arrive through the
+        # stream: its counters can lag the agent's, never lead them.
+        assert flip["version"] <= a_entry.data["fcount"]
+        flip_seen = max(flip_seen, flip["version"])
 
     assert len(out_monitor.output) == N_ITERS
+
+    # ... and they do arrive: the flip agent learned from the published codes
+    assert flip_seen > 0
 
     # check barriers
     print("Barrier check ===")

@@ -77,8 +77,8 @@ which works because `run_local.py` registers it with
 The five numbered steps are all a local twin needs: a stream broker, an
 execution engine, a runtime, the graph, and something that uses it.
 `runtime.get_inference` sends one input to the surrogate and returns
-the answer to the caller.  The learner also trains on these probes,
-which is harmless here: it labels every input with the simulation.
+the answer to the caller.  A query is a read: the learner does not
+train on these probes, only on the sensor's readings.
 
 [Concepts](concepts.md) explains each of these parts.
 [Your own surrogate](surrogate.md) replaces the model with yours.

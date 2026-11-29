@@ -1,5 +1,7 @@
-"""A query is not an observation: `get_inference` answers, but fires no
-ON_INPUT, so it trains nothing.  Streamed inputs still do."""
+"""A query is a read: `get_inference` answers, but fires no callback --
+neither ON_INPUT nor ON_FILTERED_INPUT, ON_FILTERED_OUTPUT or ON_OUTPUT --
+so it trains nothing and is counted nowhere.  Streamed inputs fire all
+of them."""
 
 import asyncio
 
@@ -17,6 +19,12 @@ from radical.doppelganger import (
     UtilityTask,
 )
 
+def _value(data: TypedData):
+    """An input's value, or an answer's (twice the input)."""
+
+    return data.data["value"] if isinstance(data.data, dict) else data.data
+
+
 X = DataType("ro-in")
 Y = DataType("ro-out")
 CHANNEL = "sensors/read-only"
@@ -31,11 +39,15 @@ class Inv(ModelInvestigator):
         async def infer(in_data, k=1.0):
             return TypedData(Y, k * in_data.data["value"])
 
-        async def observe(in_data):
-            self.seen.append(("investigator", in_data.data["value"]))
+        def record(event):
+            async def cb(data):
+                self.seen.append((event, _value(data)))
+            return cb
 
         runtime.set_inference_task(infer)
-        runtime.subscribe_to_topic(RuntimeAPI.ON_INPUT, observe)
+        for event in (RuntimeAPI.ON_INPUT, RuntimeAPI.ON_FILTERED_INPUT,
+                      RuntimeAPI.ON_FILTERED_OUTPUT, RuntimeAPI.ON_OUTPUT):
+            runtime.subscribe_to_topic(event, record(f"investigator {event}"))
         runtime.publish_new_model({"k": 2.0}, {})
 
 
@@ -47,9 +59,13 @@ class Agent(SciAgent):
 
     async def main_loop(self, runtime):
         async def observe(in_data):
-            self.seen.append(("agent", in_data.data["value"]))
+            self.seen.append(("agent ON_INPUT", _value(in_data)))
+
+        async def output(answer):
+            self.seen.append(("agent ON_OUTPUT", _value(answer)))
 
         runtime.subscribe_to_topic(RuntimeAPI.ON_INPUT, observe, inline=True)
+        runtime.subscribe_to_topic(RuntimeAPI.ON_OUTPUT, output)
         runtime.start_investigator(self.inv)
 
         async def select(in_data, i_id=0):
@@ -100,8 +116,24 @@ async def test_queries_feed_no_investigator(broker, stream_clients, no_task_leak
             assert answer.data == 2.0 * value
         await asyncio.sleep(0.3)  # an ON_INPUT task would have run by now
 
-        assert sorted(v for who, v in seen if who == "agent") == [1, 2, 3]
-        assert sorted(v for who, v in seen if who == "investigator") == [1, 2, 3]
+        # every event saw the three observations, and nothing of the queries
+        events = sorted({who for who, _ in seen})
+        assert events == sorted([
+            "agent ON_INPUT", "agent ON_OUTPUT",
+            f"investigator {RuntimeAPI.ON_INPUT}",
+            f"investigator {RuntimeAPI.ON_FILTERED_INPUT}",
+            f"investigator {RuntimeAPI.ON_FILTERED_OUTPUT}",
+            f"investigator {RuntimeAPI.ON_OUTPUT}",
+        ])
+        inputs = {1, 2, 3}
+        answers = {2.0, 4.0, 6.0}
+        for who in events:
+            values = sorted(v for w, v in seen if w == who)
+            expected = answers if who.endswith(("ON_OUTPUT", "ON_FILTER_OUTPUT")) else inputs
+            # the child investigator's ON_OUTPUT is fired with the input
+            if who == f"investigator {RuntimeAPI.ON_OUTPUT}":
+                expected = inputs
+            assert values == sorted(expected), (who, values)
     finally:
         await publisher.close()
         await runtime.stop()

@@ -15,6 +15,9 @@ RAND_SENSOR_DTYPE = DataType("rand_sensor")
 
 # input channel and dtype
 INPUT_CHANNEL = "test_input"
+
+# where the agent publishes the codes the flip agent observes
+FLIP_CHANNEL = "test_flip"
 INPUT_SENSOR_DTYPE = DataType("input_sensor_dtype")
 
 

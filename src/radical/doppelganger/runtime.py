@@ -396,8 +396,7 @@ class RuntimeAPI:
 
         Supported events:
             * :pyattr:`ON_INPUT` - send every observation the agent receives:
-              inputs routed to it through the graph.  A query
-              (`get_inference`) is not an observation and fires nothing.
+              inputs routed to it through the graph.
             * :pyattr:`ON_OUTPUT` - send all output emitted by the agent.
             * :pyattr:`ON_MODEL_PUBLISH` - for agents when an investigator
               publishes a model.
@@ -405,6 +404,10 @@ class RuntimeAPI:
               investigators.
             * :pyattr:`ON_FILTERED_OUTPUT` - invoke only for selected
               investigators.
+
+        All of them describe graph traffic, i.e. observations.  A query
+        (`get_inference`) is a read: it is answered and fires none of them.
+        To make data an observation, publish it to the twin's stream.
 
         By default every call runs as a task of its own, concurrently with
         the inference.  ``inline=True`` (``ON_INPUT`` only) awaits the
@@ -1522,9 +1525,11 @@ class DTRuntime:
             in_data: Input :class:`TypedData` instance.
             skip_queue_out: Flag indicating whether to skip enqueuing the
                 output for the consumer.
-            observe: Whether *in_data* is an observation: fire the
-                component's and its investigators' ON_INPUT callbacks.  A
-                query (`get_inference`) is not, so it trains nothing.
+            observe: Whether *in_data* is an observation.  Only an
+                observation fires callbacks: ON_INPUT, ON_FILTERED_INPUT,
+                ON_FILTERED_OUTPUT and ON_OUTPUT, on the component and its
+                investigators.  A query (`get_inference`) is a read: it is
+                answered and fires none of them.
 
         Returns:
             Final ``TypedData`` produced, or ``None`` for special cases (e.g.
@@ -1690,27 +1695,32 @@ class DTRuntime:
                 model_kwargs = i_select.model_kwargs
 
             # now, run the inference of the provided investigator
-            for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_INPUT]:
-                logger.info("Fire ON_FILTERED_INPUT on %s", cb)
-                self._to_asyncio_task(cb, in_data)
+            if observe:
+                for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_INPUT]:
+                    logger.info("Fire ON_FILTERED_INPUT on %s", cb)
+                    self._to_asyncio_task(cb, in_data)
 
             await i_select.has_published_model.wait()
             answer = await self._infer(i_select, in_data, model_kwargs)
 
-            for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_OUTPUT]:
-                self._to_asyncio_task(cb, answer)
+            if observe:
+                for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_OUTPUT]:
+                    self._to_asyncio_task(cb, answer)
 
         if ant.output_dtype == NULL_DTYPE:
             return
         assert isinstance(answer, TypedData) and answer.dtype is not NULL_DTYPE
 
-        for cb in ant.subscriptions[RuntimeAPI.ON_OUTPUT]:
-            self._to_asyncio_task(cb, answer)
+        # a query is a read: its answer goes to the caller, and no callback
+        # sees it (nor its input, above)
+        if observe:
+            for cb in ant.subscriptions[RuntimeAPI.ON_OUTPUT]:
+                self._to_asyncio_task(cb, answer)
 
-        # alert child investigators
-        for investigator in ant.investigators.values():
-            for cb in investigator.subscriptions[RuntimeAPI.ON_OUTPUT]:
-                self._to_asyncio_task(cb, in_data)
+            # alert child investigators
+            for investigator in ant.investigators.values():
+                for cb in investigator.subscriptions[RuntimeAPI.ON_OUTPUT]:
+                    self._to_asyncio_task(cb, in_data)
 
         if not skip_queue_out:
             self._put_to_dtype_queue(answer)
@@ -1843,11 +1853,14 @@ class DTRuntime:
 
             # is input queue available?
             t_data = await self.dtype_queues[dtype].get()
-            if len(self.barriers[dtype]) > 0:
+            # `.get`, not `[]`: `barriers` is a defaultdict, and a lookup
+            # here would add an empty entry that `describe` then reports
+            barriers = self.barriers.get(dtype)
+            if barriers:
                 logger.info("Dequeue and place to barrier (%s): %s",
-                            self.barriers[dtype][0], t_data.dtype)
+                            barriers[0], t_data.dtype)
                 barrier_creation.set()
-                await self.barriers[dtype][0].put(t_data)
+                await barriers[0].put(t_data)
             else:
                 # process!
                 logger.info("Dequeue: %s", t_data.dtype)

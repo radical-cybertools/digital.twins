@@ -12,12 +12,13 @@ import random
 import string
 import time
 
-from radical.doppelganger import SplitTask
+from radical.doppelganger import ChannelPublisher, SplitTask
 from radical.asyncflow import WorkflowEngine
 from radical.doppelganger.components import ModelInvestigator, SciAgent, TypedData
 from radical.doppelganger.runtime import RuntimeAPI
 
 from dtypes import (
+    FLIP_CHANNEL,
     FLIP_AGENT_IN,
     FLIP_AGENT_OUT,
     INVESTIGATOR_OUT_DTYPE,
@@ -156,6 +157,7 @@ class AgentTest(SciAgent):
         self.model_up = {}
 
         self.update = asyncio.Event()
+        self._flip_feed = None
 
         async def model_select(in_data: TypedData, i_id, model_kwargs={}):
             return i_id, model_kwargs  # default to latest model
@@ -179,6 +181,16 @@ class AgentTest(SciAgent):
         # is overwritten by the model publish cb... UP is called last (default model)
         runtime.update_model_selector(i_id=self.inv_upper.get_id())
 
+        # opened on first use, not here: the main loop runs as soon as the
+        # agent is registered, before the twin starts (or without it ever
+        # starting, as in test_setup)
+        try:
+            await self._loop(runtime)
+        finally:
+            if self._flip_feed is not None:
+                await self._flip_feed.close()
+
+    async def _loop(self, runtime: RuntimeAPI):
         toggle = False
         while True:
             await self.update.wait()
@@ -192,6 +204,16 @@ class AgentTest(SciAgent):
                 inv = self.inv_lower.get_id()
                 marg = self.model_low
                 code = "LOWER"
+
+            # A query is a read and fires no callback on the flip agent, so
+            # the code is first published as an observation, on the channel
+            # the twin binds to FLIP_AGENT_IN: that is what the flip
+            # investigator counts and publishes models from.  The query then
+            # reads the answer.
+            if self._flip_feed is None:
+                self._flip_feed = await ChannelPublisher.open(
+                    FLIP_CHANNEL, config=runtime.stream_config)
+            await self._flip_feed.publish(code)
 
             # will call switchcase on code
             val = await runtime.get_inference(

@@ -113,9 +113,23 @@ producers you trust as much as the service itself.
 one input to the component that serves `READING → PREDICTION` and
 returns its answer to the caller.  It is how a client queries a twin.
 The answer goes only to the caller; components downstream do not see
-it.  The input is an input like any other for the serving component:
-its `ON_INPUT` subscribers see it, so a streaming learner adds it to its
-next window.  Keep held-out evaluation data out of `get_inference`.
+it.
+
+A query is a read.  It fires none of the component's callbacks
+(`ON_INPUT`, `ON_OUTPUT` and their filtered variants), so it trains
+nothing and is counted nowhere; asking the same question twice leaves
+the twin as it was.  To make data an observation, publish it:
+
+- from outside the twin, to a channel the twin binds with
+  `runtime.add_input(dtype, channel)` (`ChannelPublisher`), the same
+  path a sensor uses;
+- from a persistent component, through `runtime.stream.publish(dtype,
+  value)` on its output dtype.
+
+A component that is not persistent cannot publish observations on
+another dtype through `runtime.stream`: the twin subscribes to a dtype's
+stream only where a persistent component produces it.  Bind a channel
+and publish to it instead.
 
 ## In-situ and ex-situ
 
