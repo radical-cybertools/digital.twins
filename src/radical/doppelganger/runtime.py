@@ -317,33 +317,32 @@ class _AnnotatedComponent:
 class ComponentStream:
     """The twin's stream client as a component sees it.
 
-    Everything is the twin's own client (`client`; attribute reads and
-    writes pass through), except `publish`:
+    Attribute reads pass through to the twin's own client (`client`);
+    writes are refused, since that client is the twin's, shared by all its
+    components.  `publish` has one path:
 
-    - A publish on a dtype the graph consumes reaches its consumers.  A
-      dtype a persistent component produces is subscribed on the stream
-      (that is also how producers with their own `stream_config` client
-      reach the graph), so the stream delivers it.  Any other consumed
-      dtype is delivered in-process, at once: no subscription, nothing
-      lost, nothing unpickled from the network.
-    - Every publish also goes to the stream, for subscribers outside the
-      twin (a client, the dashboard).
-    - A publish on the dtype the component consumes itself is refused: it
-      would receive its own message and publish it again, forever.
+    - on a dtype the graph consumes, the message is delivered to its
+      consumers in-process, at once: nothing lost, nothing unpickled, and
+      the consumer receives the published object itself, not a copy;
+    - every publish also goes to the twin's stream, for subscribers
+      outside the twin (a client, the dashboard).  The twin does not
+      subscribe to its own dtype topics: a producer in another process
+      feeds the graph through a channel the twin binds (`add_input`).
 
-    A component that returns a dtype *and* publishes it delivers each item
-    twice; cycles through several components are not detected either --
-    both are graph designs.  Code with its own `stream_config` client is
-    not guarded.
+    A publish on the dtype the component consumes itself goes to the
+    stream only: delivered in-process it would come back to the component
+    and loop.  A publish on a join or barrier-window dtype is refused:
+    those are made inside the twin only.  A component that returns a dtype
+    and also publishes it delivers each item twice, and a cycle through
+    several components keeps running -- both are graph designs.
     """
 
-    _OWN = ("client", "_runtime", "_input_dtype", "_component")
+    _OWN = ("client", "_runtime", "_input_dtype")
 
     def __init__(self, runtime: "DTRuntime", ant: "_AnnotatedComponent"):
         object.__setattr__(self, "client", runtime.streamer)
         object.__setattr__(self, "_runtime", runtime)
         object.__setattr__(self, "_input_dtype", ant.input_dtype)
-        object.__setattr__(self, "_component", type(ant.component).__name__)
 
     def __getattr__(self, name):
         # only reached for names not set above; never recurse on them
@@ -352,17 +351,16 @@ class ComponentStream:
         return getattr(self.client, name)
 
     def __setattr__(self, name, value):
-        setattr(self.client, name, value)
+        raise AttributeError(
+            f"runtime.stream is the twin's shared client: {name!r} cannot be set"
+        )
 
     async def publish(self, dtype: DataType, message, backend_params=None):
-        if dtype == self._input_dtype:
+        if isinstance(dtype, (JoinDataType, WindowDataType)):
             raise ValueError(
-                f"{self._component} consumes {dtype} and publishes on it: it"
-                f" would receive its own message, and loop.  Publish on a"
-                f" dtype of its own (a result or echo dtype) instead"
+                f"{dtype} is made inside the twin; it cannot be published"
             )
-        # not subscribed on the stream: the stream would not bring it back
-        if dtype not in self._runtime.stream_subscriptions:
+        if dtype != self._input_dtype:
             self._runtime._put_to_dtype_queue(TypedData(dtype, message))
         await self.client.publish(dtype, message, backend_params)
 
@@ -419,12 +417,11 @@ class RuntimeAPI:
     def stream(self) -> "ComponentStream":
         """The twin's namespaced, connected stream client.
 
-        A publish on a dtype the graph consumes is an observation and
-        reaches its consumers, whoever published it; every publish also
-        goes to the stream, for subscribers outside the twin (a client, the
-        dashboard).  A component may not publish on the dtype it consumes
-        itself.  The returned object is a `ComponentStream` wrapping the
-        twin's `PubSubClient` (its `client`), not the client itself.  Components never build their own transport
+        A publish on a dtype the graph consumes is an observation: it is
+        delivered to the consumers in-process.  Every publish also goes to
+        the stream, for subscribers outside the twin (a client, the
+        dashboard).  The returned object is a `ComponentStream` wrapping
+        the twin's `PubSubClient` (its `client`), not the client itself.  Components never build their own transport
         clients and never see addresses.
 
         This is the in-process convenience: the same endpoint `stream_config`
@@ -803,10 +800,6 @@ class DTRuntime:
         #  - edges: Investigators, Utility Tasks
 
         self.dtype_queues: dict[DataType, asyncio.Queue] = {}
-        # dtypes persistent components produce, and the tasks subscribing
-        # the stream to those the graph consumes (`_subscribe_produced`)
-        self.persistent_outputs: set[DataType] = set()
-        self.stream_subscriptions: dict[DataType, asyncio.Task] = {}
 
         # the tasks (edges). Defined by the input data type
         self.components: dict[DataType, list[_AnnotatedComponent]] = defaultdict(list)
@@ -1245,38 +1238,6 @@ class DTRuntime:
 
         return self.dtype_queues[dtype]
 
-    def _subscribe_produced(self, dtype: DataType) -> Optional[asyncio.Task]:
-        """Subscribe the stream to `dtype` if a persistent component produces
-        it and the graph consumes it.
-
-        Called on both sides -- when a persistent producer is added and when
-        a consumer is -- so the order of registration does not matter.  Only
-        these dtypes are subscribed: a persistent producer may publish from
-        its own `stream_config` client, which only the stream can bring in.
-        Everything else `ComponentStream.publish` delivers in-process.
-        Idempotent: the stream client subscribes a dtype once.
-        """
-
-        if dtype in (TRUTHY, NULL_DTYPE) or dtype not in self.persistent_outputs:
-            return None
-        if not (dtype in self.components or dtype in self.barriers):
-            return None
-
-        # a join's and a barrier window's dtypes are made inside the twin
-        # only; a publish on them could only inject malformed data
-        if isinstance(dtype, (JoinDataType, WindowDataType)):
-            return None
-
-        if dtype not in self.stream_subscriptions:
-            task = self._to_asyncio_task(
-                self.streamer.subscribe_to_dtype, dtype,
-                self._ensure_dtype_queue(dtype)
-            )
-            if task is not None:
-                self.stream_subscriptions[dtype] = task
-
-        return self.stream_subscriptions.get(dtype)
-
     def add_input(self, dtype: DataType, channel: str,
                   codec: str = CODEC_JSON) -> Optional[asyncio.Task]:
         """Open the graph at its input edge: bind an external channel.
@@ -1358,10 +1319,6 @@ class DTRuntime:
 
         # Add component to edge dict
         self.components[input_dtype].append(ant_comp)
-        self._subscribe_produced(input_dtype)
-        if is_persistent and output_dtype != NULL_DTYPE:
-            self.persistent_outputs.add(output_dtype)
-            self._subscribe_produced(output_dtype)
 
         # is input_dtype TRUTHY? If so, run it!
         if input_dtype == TRUTHY:
@@ -1417,7 +1374,6 @@ class DTRuntime:
 
         ant_comp = _AnnotatedComponent(component, input_dtype, output_dtype, False)
         self.components[input_dtype].append(ant_comp)
-        self._subscribe_produced(input_dtype)
 
         return self._api(ant_comp)
 
@@ -1531,7 +1487,6 @@ class DTRuntime:
         # follows.
         for dtype in barrier.dtypes:
             self.barriers[dtype].append(barrier)
-            self._subscribe_produced(dtype)
             if len(self.barriers[dtype]) > 1:
                 # NOT the first barrier
                 self._to_asyncio_task(
@@ -1585,7 +1540,6 @@ class DTRuntime:
             # component handles its own output
             ant_comp = _AnnotatedComponent(cmp, dtype, join_dtype)
             self.components[dtype].append(ant_comp)
-            self._subscribe_produced(dtype)
 
         # start main loop
         self._to_asyncio_task(self.join_components[join_dtype].main_loop)
@@ -1611,7 +1565,6 @@ class DTRuntime:
         ant_comp = _AnnotatedComponent(task, input_dtype, NULL_DTYPE, False)
         ant_comp.split_outputs = tuple(output_dtypes)  # type: ignore
         self.components[input_dtype].append(ant_comp)
-        self._subscribe_produced(input_dtype)
 
     async def _run_component(
         self,
@@ -1674,13 +1627,8 @@ class DTRuntime:
         # run the main loop directly
         if isinstance(ant.component, UtilityTask):
             if ant.is_persistent:
-                # its output reaches the graph through the stream, subscribed
-                # once both it and a consumer were added: wait for that, so
-                # the first publishes are not lost (shielded: a cancelled
-                # producer must not cancel the twin's subscription)
-                subscription = self.stream_subscriptions.get(ant.output_dtype)
-                if subscription is not None:
-                    await asyncio.shield(subscription)
+                # its output reaches the graph through `runtime.stream`,
+                # delivered in-process (see `ComponentStream`)
 
                 # run mainloop as async task
                 rt = self._api(ant)

@@ -491,9 +491,6 @@ class _FakeStream:
     namespace = "twin"
     on_error = None
 
-    async def subscribe_to_dtype(self, dtype, queue):
-        """The runtime subscribes every consumed dtype; nothing arrives."""
-
 
 def _twin_with(flow):
     twin = TwinInstance("t1")

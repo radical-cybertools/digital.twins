@@ -215,6 +215,9 @@ and publishes nothing by itself.  There are two ways to see results:
    subscribes to that twin's namespace.  A `function_task` runs on the
    endpoint, where the live stream is out of reach: pass it
    `runtime.stream_config` and open a client there with `connect()`.
+   Such a client's publishes go to the stream only: the twin does not
+   subscribe to its own dtype topics, so to feed the twin's graph from a
+   `function_task`, publish to a channel the twin binds with `add_input`.
    Delivery is at most once, so a value published before the subscription
    lands is lost, and a read needs a timeout:
 

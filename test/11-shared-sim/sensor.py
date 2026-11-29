@@ -3,7 +3,7 @@ import os
 import sys
 
 from radical.asyncflow import WorkflowEngine
-from radical.doppelganger.streaming import ZMQ_PS_Client, PubSubClient
+from radical.doppelganger.streaming import CODEC_CLOUDPICKLE, ChannelPublisher, ZMQ_PS_Client, PubSubClient
 from radical.doppelganger.components import UtilityTask
 from dtypes import *
 import random
@@ -20,12 +20,12 @@ class MySensor(UtilityTask):
 
         @self.flow.function_task
         async def task(cfg):
-            pclient = await cfg.connect()
+            pclient = await ChannelPublisher.open(SENSOR_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
 
             for i in range(30):
                 await asyncio.sleep(1)
                 print(f"Sensor val: {i}")
-                await pclient.publish(SENSOR_DTYPE, i)
+                await pclient.publish(i)
 
         self.task = task
 

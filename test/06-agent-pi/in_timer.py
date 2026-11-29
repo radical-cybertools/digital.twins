@@ -21,7 +21,8 @@ class Timer(UtilityTask):
 
     async def main_loop(self, runtime: RuntimeAPI, in_data):
         counter = 0
-        ps = await runtime.stream_config.connect()
+        # the twin's own client: what is published here reaches the graph
+        ps = runtime.stream
         while True:
             await ps.publish(TIMER_TRIGGER_DTYPE, counter)
             await asyncio.sleep(1)

@@ -126,32 +126,30 @@ the twin as it was.  To make data an observation, publish it:
   `runtime.add_input(dtype, channel)` (`ChannelPublisher`), the same
   path a sensor uses.
 
-A publish on a dtype the graph consumes reaches its consumers:
+`runtime.stream.publish(dtype, value)` has one path:
 
-- a dtype a persistent component produces travels through the twin's
-  stream, which is subscribed to it as soon as both the producer and a
-  consumer are registered.  A producer whose consumer came first waits
-  for that subscription before it starts; on the ZMQ data plane the very
-  first message can still be lost while the subscription reaches the
-  broker.  A consumer added later sees what is published once its
-  subscription is live;
-- any other consumed dtype is delivered in-process, at once.  Nothing is
-  lost, and the message is the published object itself, not a copy:
-  do not change it after publishing.
+- on a dtype the graph consumes, the value is delivered to its consumers
+  in-process, at once, whenever they were registered.  Nothing is lost,
+  and the consumer receives the published object itself, not a copy: do
+  not change it after publishing;
+- every publish also goes to the twin's stream, for subscribers outside
+  the twin such as a client or the dashboard.  A publish on a dtype
+  nobody in the graph consumes reaches only them.
 
-Every publish also goes to the stream, for subscribers outside the twin
-such as a client or the dashboard.  A publish on a dtype nobody in the
-graph consumes reaches only them.
+The twin does not subscribe to its own dtype topics.  Code that runs
+outside the twin's process, such as a function task on an endpoint,
+feeds the graph through a channel the twin binds:
+`runtime.add_input(dtype, channel)` in the twin, `ChannelPublisher` in
+the producer.  A client it opens from `runtime.stream_config` reaches
+outside watchers only.
 
-`runtime.stream.publish` refuses a publish on the dtype the component
-consumes itself: it would receive its own message and publish it again,
-forever, so the twin fails with a clear error.  To republish what a
-component receives, use a dtype of its own, for example a result or echo
-dtype.  Two things are not detected, because they are graph designs: a
-component that returns a dtype and also publishes it delivers each item
-twice, and a cycle through several components keeps running.  Code that
-opens its own client from `runtime.stream_config` (for example a
-function task) is not guarded.
+A component that republishes the dtype it consumes itself, for example
+to echo readings to the dashboard, reaches the stream only: delivered
+in-process it would come back to the component and loop.  A publish on
+a join or barrier-window dtype is refused, since those are made inside
+the twin.  Two things are not detected, because they are graph designs:
+a component that returns a dtype and also publishes it delivers each item
+twice, and a cycle through several components keeps running.
 
 ## In-situ and ex-situ
 
