@@ -17,6 +17,13 @@ the same parts.
     on [Install](../tutorial/install.md).  The script moves to the new
     name with the first release.
 
+    The `install.sh` build also lacks features of the current `devel`
+    that these pages describe: `DT_DEFAULT_ENGINE`, named engines
+    (and with them the `engine '<name>' is not configured` error), the
+    non-fatal loss of a secondary engine (every endpoint loss there
+    requires a new session), and the compact `admin_sessions()` listing
+    for many twins.  The pages mark these *devel only*.
+
 ## The hosts
 
 | Host | Runs | Credentials in `~/.radical/orbit/` | Listens on |
@@ -30,9 +37,8 @@ Every host runs the same versions: the same `radical.doppelganger` (or
 `digitaltwin`) commit, Python minor and cloudpickle minor.  The service
 checks the versions on every call and refuses a mismatch; see
 [Status and limits › Versions](../overview/status-and-limits.md#versions).
-The package version string does not change between commits, so the
-check does not catch two hosts on different commits.  Install every
-host from the same commit.
+The check does not see commits, so install every host from the same
+commit (see [Status and limits › Versions](../overview/status-and-limits.md#versions)).
 
 ## Install: `deploy/install.sh`
 
@@ -113,7 +119,7 @@ Other variables the broker reads:
 
 | Variable | Effect |
 |---|---|
-| `DT_DEFAULT_ENGINE` | the engine role for tasks without a role label, for the whole deployment (see [Service guide › Session configuration](../use/service.md#session-configuration)) |
+| `DT_DEFAULT_ENGINE` | *devel only.*  The engine role for tasks without a role label, for the whole deployment (see [Service guide › Session configuration](../use/service.md#session-configuration)) |
 | `DT_ORBIT_BROKER_URL` | the broker URL the session engines and the `orbit` data plane use, if it must differ from `RADICAL_ORBIT_BROKER_URL` |
 | `DT_STREAM_PUB_ADDR`, `DT_STREAM_SUB_ADDR` | bind addresses of the `zmq` data plane; loopback unless set |
 

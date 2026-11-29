@@ -23,8 +23,8 @@ The service compares the client's version stamp on every call (see
 |---|---|---|
 | `` client runs the pre-rename package `digitaltwin` <version>, service runs radical.doppelganger <version> -- install the same radical.doppelganger on both sides `` | the client was built with `deploy/install.sh` or an old checkout, the service with the renamed package | build both from the same install (see [Deploying a service](deploy.md)) |
 | `client did not report its digitaltwin version` | a renamed client is talking to a service that still runs `digitaltwin`, for example one built with `deploy/install.sh` | the same |
-| `<python or cloudpickle> version skew: client <x>, service <y> -- cloudpickled payloads are not portable across those` | different Python or cloudpickle minor on client and service, for example a 3.13 development venv against a 3.12 service | rebuild the client venv with the service's Python minor and pins |
-| a confusing unpickle error, an `AttributeError` or a missing name inside the service, with no skew error | hosts on different commits of the package: the version string does not change between commits, so the check passes | install every host from the same commit |
+| `<python, cloudpickle or radical.doppelganger> version skew: client <x>, service <y> -- cloudpickled payloads are not portable across those` | a different Python or cloudpickle minor on client and service, for example a 3.13 development venv against a 3.12 service, or a different `radical.doppelganger` version | rebuild the client venv with the service's Python minor and pins |
+| a confusing unpickle error, an `AttributeError` or a missing name inside the service, with no skew error | hosts on different commits of the package, which the check does not see (see [Status and limits › Versions](../overview/status-and-limits.md#versions)) | install every host from the same commit |
 
 ## Twins and tasks
 
@@ -36,7 +36,7 @@ The service compares the client's version stamp on every call (see
 | every in-situ prediction takes about 250 ms longer than it should | the endpoint batches task notifications | start the endpoint with `RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0`; `deploy/run-endpoint.sh` does |
 | `last_error` is `engine endpoint lost: <endpoint>` | the endpoint behind one of the twin's engines went away | see [Operating a service › After an endpoint loss](runbook.md#after-an-endpoint-loss) |
 | a new twin fails with `engine '<name>' endpoint was lost (<endpoint>); recreate the session` | the session lost that engine earlier and refuses it | `unregister_session()` and create a new session |
-| a graph verb fails with `engine '<name>' is not configured for session <sid> (configured: ...)` | a component was placed on an engine the session config does not name | add the engine to the session config, or place the component elsewhere |
+| a graph verb fails with `engine '<name>' is not configured for session <sid> (configured: ...)` (devel only) | a component was placed on an engine the session config does not name | add the engine to the session config, or place the component elsewhere |
 | `create_twin` times out with the twin still `initializing` | the engine's endpoint is not registered, or its backend does not come up (Dragon on HPC: see [HPC: Perlmutter](hpc-perlmutter.md)) | check the endpoint's log for `registered as '<name>'` and the session's `endpoints` in `admin_sessions()` |
 | a task fails with `return_value too large` | a task returned more than the endpoint accepts | see [Status and limits › Sizes](../overview/status-and-limits.md#sizes) |
 | `<what> is <n> MiB encoded, over the <m> MiB the ORBIT frame cap leaves for it ...` | a shipped component, argument or payload exceeds the frame cap | the same |

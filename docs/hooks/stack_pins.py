@@ -39,7 +39,7 @@ NOTES = {
 # the line that installs the package itself:
 #   "$VENV/bin/pip" install --quiet "digitaltwin[service,learn] @ git+$REPO@$REF"
 PACKAGE_LINE = re.compile(
-    r'pip"? install [^\n]*"([A-Za-z0-9._-]+)\[[^\]]*\] @ git\+\$REPO@\$REF"')
+    r'pip"? install [^\n]*"([A-Za-z0-9._-]+)(\[[^\]]*\]) @ git\+\$REPO@\$REF"')
 CURRENT_NAME = "radical.doppelganger"
 
 
@@ -81,23 +81,24 @@ def render(pins: dict) -> str:
 
 
 def read_package(text: str) -> tuple:
-    """(name, repo, ref) of the package the installer deploys."""
+    """(name, extras, repo, ref) of the package the installer deploys."""
 
     match = PACKAGE_LINE.search(text)
     if not match:
         raise ValueError(f"{INSTALLER}: no package install line found")
 
-    return match.group(1), read_var(text, "REPO"), read_var(text, "REF")
+    return (match.group(1), match.group(2),
+            read_var(text, "REPO"), read_var(text, "REF"))
 
 
 def render_table(pins: dict, package: tuple) -> str:
-    name, repo, ref = package
+    name, extras, repo, ref = package
     note = ("" if name == CURRENT_NAME
             else f"the package under its pre-rename name; the docs"
                  f" install {CURRENT_NAME} instead")
 
     rows = [(PINS[var], pins[var], NOTES[var]) for var in PINS]
-    rows.append((name, f"git+{repo}@{ref[:8]}", note))
+    rows.append((name, f"{name}{extras} @ git+{repo}@{ref}", note))
 
     lines = ["| Component | Pin | Note |", "|---|---|---|"]
     for name, pin, note in rows:

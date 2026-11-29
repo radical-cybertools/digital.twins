@@ -16,7 +16,8 @@ after clients and lost endpoints.  Deployment itself is in
    be registered by then.
 
 Stop in the reverse order.  Stopping the broker ends every session and
-twin it hosts; nothing is persisted across a broker restart.
+twin it hosts (see
+[Status and limits › Lifecycle](../overview/status-and-limits.md#lifecycle)).
 
 ## Health checks
 
@@ -43,12 +44,14 @@ dt.unregister_session()                 # end the inspection session
 ```
 
 A session with many twins reports counts per state instead of the full
-list (`twin_states`, `twins_total`), to stay within one ORBIT frame.
+list (`twin_states`, `twins_total`), to stay within one ORBIT frame
+(*devel only*; the `install.sh` build always lists every twin).
 The [Service guide](../use/service.md) documents the fields.
 
 What to look for:
 
-- every twin you expect is `running`, and none is `failed`.  A failed
+- every twin you expect is `ready` or `running`, or `stopped` on
+  purpose, and none is `failed`.  A failed
   twin's `last_error` names the cause.
 - `endpoints` shows the endpoint you meant for each role.  `learning:
   None` means the role is not configured and aliases `inference`.
@@ -96,7 +99,9 @@ explains why.  The failed twins' state, including learned models, is
 gone unless the twin saved it itself.
 
 What else is lost depends on which engine the endpoint carried.  The
-broker log says which case it is:
+broker log says which case it is.  A service built with `install.sh`
+logs `-- it must be recreated` for every loss: recreate the session in
+every case there.  On `devel`:
 
 - **`inference`, or the session's default engine.**  Every twin is bound
   to it, so all of them fail, and no new twin can start in the session.

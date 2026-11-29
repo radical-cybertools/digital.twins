@@ -45,7 +45,7 @@ names depend on the rhapsody version; list the ones the endpoint's
 rhapsody registers with:
 
 ```sh
-<venv>/bin/python -c "import rhapsody; print(sorted(rhapsody.discover_backends()))"
+<venv>/bin/python -c "import rhapsody; print(sorted(n for n, ok in rhapsody.discover_backends().items() if ok))"
 ```
 
 With `<dragon-backend>` for that name:
