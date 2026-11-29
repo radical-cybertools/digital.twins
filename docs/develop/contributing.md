@@ -19,9 +19,11 @@ pip install ".[test,service,learn]" pytest-timeout
 ```
 
 Install with `pip install .`, not `pip install -e .`.  The package uses a
-`src/` layout, so the tests import the **installed** package, never the
-working tree.  Reinstall after every change, or the tests pass against
-the old code:
+`src/` layout, so the tests import the **installed** package, not the
+working tree.  The one exception: the integration suite starts its
+broker and endpoints with `src/` first on `PYTHONPATH`, so those run the
+working tree while the test process runs the installed copy.  Reinstall
+after every change, or the tests run old code, or a mix of old and new:
 
 ```sh
 pip install ".[test,service,learn]"
@@ -91,20 +93,13 @@ export, not just from your working tree.
 ## CI
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to
-`devel` and `main`.  Four jobs:
+`devel` and `main`.  It has four jobs: `unit`, `integration` (after
+generating a fresh cert, key and token), `api`, each running the suite
+of that name, and `docs`, the strict site build.  The workflow file is
+the reference for Python versions, timeouts and flags.
 
-| Job | Python | Runs |
-|---|---|---|
-| `unit` | 3.13 | `pytest test/unit` |
-| `integration` | 3.13 | `pytest test/integration`, after generating a fresh cert, key and token |
-| `api` | 3.13 | `pytest test/api_test` |
-| `docs` | 3.12 | `mkdocs build --strict` |
-
-The test jobs install the dependency pins inline, then the checkout with
-`.[test,service,learn]`, and run with `--timeout=120` and
-`--continue-on-collection-errors`.  These pins duplicate
-`deploy/install.sh`, with one difference: `ci.yml` floors ORBIT
-(`radical.orbit>=0.7`) where `install.sh` pins `radical.orbit==0.7.0`.
+The test jobs install the dependency pins inline, and those duplicate
+`deploy/install.sh` (they may floor what the installer pins exactly).
 When `install.sh` changes a pin, change `ci.yml` too.
 
 ## Branches and pull requests
