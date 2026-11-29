@@ -33,8 +33,11 @@ lives in `deploy/`, `test/12-dtaas-live/RUNBOOK.md` and the design pages.
   docstrings by mkdocstrings, which reads `src/` without importing it:
   document an API in its docstring, not on a page.  The
   [environment variables](../reference/env-vars.md) page is written by
-  hand, and `test/unit/test_docs_env_vars.py` fails when the code reads a
-  `DT_*` variable it does not list.
+  hand.  `test/unit/test_docs_env_vars.py` fails when a `DT_*` name
+  that `src/` spells as a whole string literal (`"DT_X"`, as every
+  variable is read today) is missing from it.  A name built by an
+  f-string or a concatenation escapes the check: spell variable names
+  out.
 - **Design records are history.**  Pages under *Design* explain why
   things are as they are; they are not updated to track the code.
 

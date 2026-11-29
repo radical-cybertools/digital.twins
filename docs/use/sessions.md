@@ -104,9 +104,13 @@ every twin that uses an engine on that endpoint: the twin goes `failed`
 with `last_error` naming the endpoint.  The session itself stays, and
 it is not healed when the endpoint comes back.
 
-- Losing the endpoint of `inference` or of the session's default engine
-  fails every twin, and no new twin can start.  Unregister the session
-  and create a new one.
+- Every twin is bound to the session's default engine (`inference`
+  unless `default_engine` says otherwise), so losing its endpoint fails
+  every twin.
+- Losing the endpoint of `inference`, when it is not the default, fails
+  the twins bound to it, those with components placed there.
+- After losing the default engine or `inference`, no new twin can start.
+  Unregister the session and create a new one.
 - Losing the endpoint of another engine fails only the twins placed on
   it.  The session refuses that engine afterwards; twins that do not use
   it still start.

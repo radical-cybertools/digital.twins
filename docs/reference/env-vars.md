@@ -2,8 +2,8 @@
 
 Every environment variable Doppelganger reads, and the ORBIT variables
 these docs tell you to set.  An empty value counts as unset.
-`test/unit/test_docs_env_vars.py` fails when the code reads a `DT_*`
-variable this page does not list.
+`test/unit/test_docs_env_vars.py` fails when `src/` names a `DT_*`
+variable as a string literal that this page does not list.
 
 ## Doppelganger
 

@@ -49,7 +49,9 @@ Every graph verb is one `twin_call`:
 
 The service unpickles a payload only after it has found the session live
 and checked the version stamp: an unknown or ended session is a 404, a
-session that is closing a 410, and neither payload is decoded.
+session that is closing a 410, and neither payload is decoded.  The twin
+is looked up after decoding: on a live session, a payload for an unknown
+twin id is unpickled first and then answered with a 404.
 Unpickling runs code, which is why one deployment is one trust domain (see
 [Status and limits](../overview/status-and-limits.md#trust)).
 

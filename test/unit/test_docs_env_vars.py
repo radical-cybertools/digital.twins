@@ -2,7 +2,8 @@
 
 Every `DT_*` variable named as a string literal in `src/` -- an `ENV_*`
 constant or an `os.environ` key -- must appear on
-`docs/reference/env-vars.md`.
+`docs/reference/env-vars.md`.  A name built by an f-string or a
+concatenation is not seen: spell variable names out.
 """
 
 import re
