@@ -254,12 +254,7 @@ also how orphaned sessions are found.
 ## Sessions and cleanup
 
 Sessions are persistent: they survive the client's process and any network
-loss, and nothing ends them on a timer.  Reattach with the `sid` to continue.
-
-Ending a session is explicit.  `dt.unregister_session()` stops its twins and
-shuts down its engines, and `dt.close()` does the same, so do not call
-`close()` on a client you mean to reattach to.  A session you never end
-keeps its engines on the service.  Close single twins with `twin_close`.
-
-After an endpoint loss, call `dt.unregister_session()` and create a new
-session (see [When an endpoint disappears](../develop/design/endpoint-loss.md)).
+loss, and nothing ends them on a timer.  Reattach with the `sid` to
+continue, and end a session explicitly with `dt.unregister_session()`.
+[Sessions](sessions.md) covers reattaching, finding orphaned sessions,
+closing twins and sessions, and what a lost endpoint does to a session.
