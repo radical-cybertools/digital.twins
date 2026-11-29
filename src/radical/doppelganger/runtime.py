@@ -35,6 +35,7 @@ from .components import (
     SplitTask,
     TypedData,
     UtilityTask,
+    WindowDataType,
     _TwinComponent,
 )
 from .streaming import CODEC_JSON, PubSubClient, PubSubConfig, check_codec
@@ -322,22 +323,27 @@ class ComponentStream:
 
     - on the dtype the component consumes: it would receive its own
       message and publish it again, forever;
-    - on the output dtype of a component that is not persistent: its
+    - on an output dtype of a component that is not persistent (its
+      output dtype, or a split's outputs), when the graph consumes it: its
       return value already goes there, so every item would arrive twice.
 
     Republish on a dtype of its own (a result or echo dtype) instead.  A
     persistent component publishes its output exactly this way, by design.
     Cycles through several components are not detected; they are a graph
-    design, as they would be through return values.
+    design, as they would be through return values.  Code that opens its
+    own client from `stream_config` is not guarded.
     """
 
-    _OWN = ("client", "_input_dtype", "_output_dtype", "_persistent",
+    _OWN = ("client", "_runtime", "_input_dtype", "_outputs", "_persistent",
             "_component")
 
-    def __init__(self, client: PubSubClient, ant: "_AnnotatedComponent"):
-        object.__setattr__(self, "client", client)
+    def __init__(self, runtime: "DTRuntime", ant: "_AnnotatedComponent"):
+        outputs = {ant.output_dtype, *getattr(ant, "split_outputs", ())}
+        outputs.discard(NULL_DTYPE)
+        object.__setattr__(self, "client", runtime.streamer)
+        object.__setattr__(self, "_runtime", runtime)
         object.__setattr__(self, "_input_dtype", ant.input_dtype)
-        object.__setattr__(self, "_output_dtype", ant.output_dtype)
+        object.__setattr__(self, "_outputs", outputs)
         object.__setattr__(self, "_persistent", ant.is_persistent)
         object.__setattr__(self, "_component", type(ant.component).__name__)
 
@@ -357,8 +363,8 @@ class ComponentStream:
                 f" would receive its own message, and loop.  Publish on a"
                 f" dtype of its own (a result or echo dtype) instead"
             )
-        if (not self._persistent and dtype == self._output_dtype
-                and dtype != NULL_DTYPE):
+        if (not self._persistent and dtype in self._outputs
+                and dtype in self._runtime.stream_subscriptions):
             raise ValueError(
                 f"{self._component} returns {dtype} and publishes on it: each"
                 f" item would arrive twice.  Publish on a dtype of its own"
@@ -433,7 +439,7 @@ class RuntimeAPI:
         """
 
         if self._stream is None:
-            self._stream = ComponentStream(self._runtime.streamer, self._ant)
+            self._stream = ComponentStream(self._runtime, self._ant)
         return self._stream
 
     @property
@@ -1253,6 +1259,11 @@ class DTRuntime:
         """
 
         if dtype in (TRUTHY, NULL_DTYPE):
+            return None
+
+        # a join's and a barrier window's dtypes are made inside the twin
+        # only; a publish on them could only inject malformed data
+        if isinstance(dtype, (JoinDataType, WindowDataType)):
             return None
 
         if dtype not in self.stream_subscriptions:

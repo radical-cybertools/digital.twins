@@ -12,8 +12,8 @@ still gets both endpoint lanes, and the ex-situ one is labelled
 `aliases task`.
 
 The sensors lane is observed, not declared: every `dt_stream` topic names
-a twin and a dtype, and only a twin's own persistent components publish,
-so one tile per `(twin, dtype)` *is* the set of sensors.  It sits outside
+a twin and a dtype, and only a twin's own components publish on it, so
+one tile per `(twin, dtype)` *is* the set of sensors and echoed results.  It sits outside
 the broker frame because that is where a reader looks for where data
 comes from, and it says `in the plugin host`, because in v1 that is where
 those components run.

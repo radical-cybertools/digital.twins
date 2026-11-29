@@ -141,6 +141,35 @@ async def test_publishing_on_the_own_output_dtype_fails_the_twin(stream_clients,
         await runtime.stop()
 
 
+class Notifier(UtilityTask):
+    """Not persistent: declares RELAYED, returns nothing, publishes RELAYED
+    for outside watchers.  Nothing in the graph consumes RELAYED."""
+
+    def __init__(self, flow, done):
+        super().__init__(flow)
+        self.done = done
+
+    async def main_loop(self, runtime, in_data):
+        await runtime.stream.publish(RELAYED, in_data.data)
+        self.done.append(in_data.data)
+
+
+async def test_publishing_an_unconsumed_output_dtype_is_fine(stream_clients,
+                                                             no_task_leaks):
+    done: list = []
+
+    runtime = DTRuntime(None, await stream_clients("delivery-notify"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(Notifier(None, done), TICK, RELAYED)
+    runtime.start()
+
+    try:
+        await _wait_for(done, 5)
+        assert runtime.state is RuntimeState.RUNNING
+    finally:
+        await runtime.stop()
+
+
 class Configure(UtilityTask):
     """Sets an attribute through runtime.stream, as a component might."""
 
