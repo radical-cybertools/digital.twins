@@ -66,21 +66,25 @@ joins and splits.  `test/api_test/README.md` maps them to the demos.
 
 ## Demos
 
-`test/NN-*/` and `test/demo/` hold one runnable demo per graph pattern
-(see [Concepts › More graph patterns](../tutorial/concepts.md#more-graph-patterns)).
-They are not tests and CI does not run them.  They will move to
-`examples/` (planned).
+The rest of `test/` is runnable scripts, not tests; CI does not run
+them:
+
+| Path | Holds |
+|---|---|
+| `test/NN-*/` | one demo per graph pattern, see [Concepts › More graph patterns](../tutorial/concepts.md#more-graph-patterns) |
+| `test/09-service/`, `test/10-learner/` | twins on the service, the second with ex-situ learning |
+| `test/12-dtaas-live/` | a kit for a live deployment: twin, learner, client script and an operator `RUNBOOK.md` |
+| `test/demo/` | presentation demos: inference only, ex-situ learning, MNIST active learning (one and several streams), agents with several investigators or several agents |
+| `test/rose_example/`, `test/rose_agent/`, `test/rose_streaming/` | ROSE learners wired into a twin by hand: in one investigator, in two under an agent, and as a streaming learner |
+| `test/local_broker.py` | the standalone ZMQ stream broker the demos connect to |
+
+Where the demos go next is noted in
+[Documentation layout](docs.md).
 
 ## Documentation
 
-```sh
-pip install -r docs/requirements.txt
-mkdocs serve            # live preview on http://127.0.0.1:8000
-mkdocs build --strict   # what CI and Read the Docs run
-```
-
-[Documentation layout](docs.md) has the rules for writing pages.  One
-trap: `.gitignore` excludes `build/`, so a docs directory of that name
+[Documentation layout](docs.md#build) has the build commands and the
+rules for writing pages.  One trap: `.gitignore` excludes `build/`, so a docs directory of that name
 is silently left out of a commit.  Check a new page builds from a clean
 export, not just from your working tree.
 
@@ -98,8 +102,10 @@ export, not just from your working tree.
 
 The test jobs install the dependency pins inline, then the checkout with
 `.[test,service,learn]`, and run with `--timeout=120` and
-`--continue-on-collection-errors`.  When `deploy/install.sh` changes a
-pin, change it in `ci.yml` too.
+`--continue-on-collection-errors`.  These pins duplicate
+`deploy/install.sh`, with one difference: `ci.yml` floors ORBIT
+(`radical.orbit>=0.7`) where `install.sh` pins `radical.orbit==0.7.0`.
+When `install.sh` changes a pin, change `ci.yml` too.
 
 ## Branches and pull requests
 

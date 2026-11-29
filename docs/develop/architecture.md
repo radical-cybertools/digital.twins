@@ -125,9 +125,11 @@ arguments share one result, held in a per-label `LRUCache`.
 
 **Lifecycle.**  `RuntimeState` is `ready → running → stopped | failed`.
 `start()` releases the consumers; both end states are terminal.  A
-failure anywhere (an inline callback, a stalled stream through
-`streamer.on_error`) goes through `fail()` and the same teardown as
-`stop()`.
+failure inside the twin (an inline callback that raises, a stalled
+stream reported through `streamer.on_error`) goes to `_record_error`,
+which sets `failed` and runs the same teardown as `stop()`.  `fail()` is
+the entry for failures the host sees from outside, such as the service
+marking a twin whose endpoint was lost.
 
 **Task ownership.**  The dashboard needs to know which twin submitted
 which task.  The runtime stamps context variables (`_OWNER`,
@@ -187,12 +189,13 @@ hosted on the broker (`--plugins default,dt`).
 | `ui/` | the dashboard page and its scripts, served by the plugin |
 
 **Routes.**  `register_session`, `twin_create`, `twin_list`,
-`twin_close`, `twin_call` and `admin/sessions`, plus the dashboard
-under `ui`.  `twin_call` carries exactly one graph verb (the `VERBS`
+`twin/{sid}/{twin_id}` (one twin's state), `twin_close`, `twin_call` and
+`admin/sessions`, plus `unregister_session` from ORBIT's plugin base and
+the dashboard under `ui`.  `twin_call` carries exactly one graph verb (the `VERBS`
 tuple in `session.py`), so the client's `add_task`, `start` or
 `get_inference` is one call each.  Every call is short except
-`get_inference`.  There are no notifications: observers poll
-`twin_list`.
+`get_inference`.  The plugin sends no notifications of its
+own: clients poll `twin_list` or `twin`.
 
 **Sessions.**  The plugin forces every session `persistent` and treats
 the session id as a bearer capability, so a client that reconnects
@@ -209,8 +212,11 @@ runtime's own states once the twin is `ready`.  `twin_create` returns at
 once; the engine build and stream connection run in the background.
 
 **Shipping components.**  The client sends classes, not instances:
-`DTClient.package(cls, *args)` wraps a class and its constructor
-arguments in a `Package`.  The service instantiates it with the
+`DTClient.package(cls, *args, **kwargs)` wraps a class and its
+constructor arguments in a `Package`.  Classes pickle by reference, so a
+component defined outside an installed package (in a script's own
+directory, say) must be registered with `register_user_modules([module])`
+to travel by value.  The service instantiates it with the
 session's engine as `flow`, and adds `learn_backend` when the class is a
 `StreamingLearnerInvestigator`.  Everything on the wire is cloudpickled,
 so client and service must agree on versions: `wire.version_stamp()`
@@ -221,7 +227,9 @@ ships its spec and the service builds its own.
 **Streams on the service.**  With `zmq`, the plugin runs one embedded
 stream broker for all sessions, supervised and respawned on the same
 ports.  With `orbit`, it runs none: the twins of a session share one
-ORBIT participant (`streaming_orbit.open_shared_participant`).
+ORBIT participant (`streaming_orbit.open_shared_participant`), unless
+the session config sets `shared_stream: false`, which gives each twin
+its own.
 
 **Endpoint loss.**  The plugin watches the ORBIT topology.  When an
 endpoint behind an engine disappears, every twin bound to that engine
@@ -231,7 +239,10 @@ goes `failed`, and the session refuses that engine afterwards.  See
 **The dashboard.**  `service/ui/` holds a static page and its scripts,
 shipped as package data.  The plugin serves them under `{namespace}/ui`,
 and the ORBIT Explorer loads `dt_explorer.js` as the plugin's UI module.
-The page reads only `twin_list` and `admin/sessions`.  For using it see
+The page polls `admin/sessions` once a second and follows the ORBIT
+gateway's SSE feed (`/events`, authorised once through `/auth`) for task status and,
+under the ORBIT data plane, stream traffic; it does not call
+`twin_list`.  For using it see
 [Watching it run](../use/dashboard.md); for how it derives what it draws,
 [Dashboard internals](design/dashboard.md).
 
