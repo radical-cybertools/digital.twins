@@ -375,6 +375,9 @@ class ComponentStream:
             raise ValueError(
                 f"{dtype} is made inside the twin; it cannot be published"
             )
+        if dtype in (TRUTHY, NULL_DTYPE):
+            # TRUTHY starts every source of the twin; NULL is no data
+            raise ValueError(f"{dtype} is the runtime's; it cannot be published")
         # the stream first: outside watchers get the value as published,
         # before a consumer can touch it, and a publish the stream refuses
         # (a payload over the frame cap) delivers nothing anywhere
@@ -819,8 +822,8 @@ class DTRuntime:
         #  - edges: Investigators, Utility Tasks
 
         self.dtype_queues: dict[DataType, asyncio.Queue] = {}
-        # stream publishes dropped by `_publish_to_graph`'s conflation
-        self.publish_dropped = 0
+        # per dtype: stream publishes dropped by `_publish_to_graph`
+        self.publish_dropped: dict[DataType, int] = {}
 
         # the tasks (edges). Defined by the input data type
         self.components: dict[DataType, list[_AnnotatedComponent]] = defaultdict(list)
@@ -1873,7 +1876,9 @@ class DTRuntime:
 
         Conflated like the stream it replaces: bounded per dtype at
         `PUBLISH_QUEUE_SIZE`, dropping the oldest when the consumers fall
-        behind, so a fast producer costs samples, never memory.
+        behind, so a fast producer costs samples, never memory.  The queue is
+        shared with the dtype's channel input and returned answers, so a
+        drop can take one of those too; `publish_dropped` counts per dtype.
         """
 
         if t_data.dtype == NULL_DTYPE or not self._has_taker(t_data.dtype):
@@ -1883,11 +1888,12 @@ class DTRuntime:
         if queue.qsize() >= PUBLISH_QUEUE_SIZE:
             with contextlib.suppress(asyncio.QueueEmpty):
                 queue.get_nowait()
-            self.publish_dropped += 1
-            if self.publish_dropped % PUBLISH_QUEUE_SIZE == 1:
-                logger.warning("%s: consumers fall behind its publishes on"
+            dropped = self.publish_dropped.get(t_data.dtype, 0) + 1
+            self.publish_dropped[t_data.dtype] = dropped
+            if dropped == 1 or dropped % 1024 == 0:
+                logger.warning("%s: consumers fall behind the publishes on"
                                " %s: %d dropped", self.streamer.namespace,
-                               t_data.dtype, self.publish_dropped)
+                               t_data.dtype, dropped)
         queue.put_nowait(t_data)
 
     def _put_to_dtype_queue(self, t_data: TypedData) -> None:

@@ -21,12 +21,14 @@ class MySensor(UtilityTask):
         @self.flow.function_task
         async def task(cfg):
             pclient = await ChannelPublisher.open(SENSOR_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
+            try:
 
-            for i in range(30):
-                await asyncio.sleep(1)
-                print(f"Sensor val: {i}")
-                await pclient.publish(i)
-            await pclient.close()
+                for i in range(30):
+                    await asyncio.sleep(1)
+                    print(f"Sensor val: {i}")
+                    await pclient.publish(i)
+            finally:
+                await pclient.close()
 
         self.task = task
 

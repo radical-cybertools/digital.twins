@@ -1827,8 +1827,9 @@
   // ---- SENSORS lane: the twins' own publishers, as observed ------------
   //
   // Every entry here was seen on the data plane: a `dt_stream` topic names
-  // the twin and the dtype, and only a twin's persistent components ever
-  // publish.  Nothing is declared and nothing is guessed.
+  // the twin and the dtype, and only a twin's own components (and clients
+  // opened from its stream_config) publish there.  Nothing is declared and
+  // nothing is guessed.
   //
   // The lane sits outside the broker frame because that is where a reader
   // looks for where data comes *from* -- but in v1 these components run

@@ -2,8 +2,8 @@
 
 A second `PubSubBackend` behind the M0 seam.  Nothing above the seam
 changes: `PubSubClient` still hands topics down and gets decoded messages
-back, and a persistent component still publishes through
-`RuntimeAPI.stream`.  What changes is where the bytes travel.
+back, and components still publish through `RuntimeAPI.stream`.  What
+changes is where the bytes travel.
 
 Why this exists
 ---------------

@@ -22,15 +22,17 @@ class NumberSensor(UtilityTask):
         @self.flow.function_task
         async def task(cfg):
             pclient = await ChannelPublisher.open(NUMBER_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
+            try:
 
-            for i in range(5):
-                # val = random.random()
-                await pclient.publish(i)
-                await asyncio.sleep(1)
+                for i in range(5):
+                    # val = random.random()
+                    await pclient.publish(i)
+                    await asyncio.sleep(1)
 
-                await pclient.publish(100 - i)
-                await asyncio.sleep(1)
-            await pclient.close()
+                    await pclient.publish(100 - i)
+                    await asyncio.sleep(1)
+            finally:
+                await pclient.close()
 
         self.task = task
 

@@ -252,7 +252,7 @@ async def test_a_fast_producer_is_conflated(stream_clients, no_task_leaks,
         await _wait_for(received, 50)
         # bounded, oldest dropped: the queue never holds more than the bound
         assert runtime.dtype_queues[TICK].qsize() <= 100
-        assert runtime.publish_dropped > 0
+        assert runtime.publish_dropped[TICK] > 0
     finally:
         await runtime.stop()
 
@@ -280,5 +280,29 @@ async def test_a_component_cannot_close_the_twins_client(stream_clients):
     try:
         await _wait_for(seen, 1)
         assert seen == ["refused"]
+    finally:
+        await runtime.stop()
+
+
+class Restarter(UtilityTask):
+    """Not persistent: publishes TRUTHY, which would restart every source."""
+
+    async def main_loop(self, runtime, in_data):
+        await runtime.stream.publish(TRUTHY, True)
+
+
+async def test_truthy_cannot_be_published(stream_clients, no_task_leaks):
+    runtime = DTRuntime(None, await stream_clients("delivery-truthy"))
+    runtime.add_task(Ticker(None), TRUTHY, TICK, is_persistent=True)
+    runtime.add_task(Restarter(None), TICK, NULL_DTYPE)
+    runtime.start()
+
+    try:
+        async def failed():
+            while runtime.state is not RuntimeState.FAILED:
+                await asyncio.sleep(0.02)
+
+        await asyncio.wait_for(failed(), 10.0)
+        assert "cannot be published" in runtime.last_error
     finally:
         await runtime.stop()
