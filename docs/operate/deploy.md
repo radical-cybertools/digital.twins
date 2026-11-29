@@ -35,10 +35,9 @@ the same parts.
 The broker is the only host that must be reachable from the others.
 Every host runs the same versions: the same `radical.doppelganger` (or
 `digitaltwin`) commit, Python minor and cloudpickle minor.  The service
-checks the versions on every call and refuses a mismatch; see
-[Status and limits › Versions](../overview/status-and-limits.md#versions).
-The check does not see commits, so install every host from the same
-commit (see [Status and limits › Versions](../overview/status-and-limits.md#versions)).
+checks the versions on every call and refuses a mismatch, but it does
+not see commits, so install every host from the same commit (see
+[Status and limits › Versions](../overview/status-and-limits.md#versions)).
 
 ## Install: `deploy/install.sh`
 
@@ -98,12 +97,14 @@ has the minimal commands.  For a deployment:
 ## Start the broker: `deploy/run-broker.sh`
 
 ```sh
-./deploy/run-broker.sh [venv-dir] [broker args...]
+./deploy/run-broker.sh [venv-dir]
+./deploy/run-broker.sh <venv-dir> [broker args...]
 ```
 
 The script sets two variables, unless they are already set, and then
-runs `radical-orbit-broker.py --plugins default,dt` from the venv,
-passing any further arguments on:
+runs `radical-orbit-broker.py --plugins default,dt` from the venv
+(`./ve.demo` by default).  Arguments after the venv directory go to the
+broker, so passing them requires naming the venv:
 
 | Variable | Set to | Why |
 |---|---|---|

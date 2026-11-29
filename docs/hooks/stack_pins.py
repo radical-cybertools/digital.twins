@@ -20,6 +20,13 @@ INSTALLER = Path(__file__).resolve().parents[2] / "deploy" / "install.sh"
 MARKER = "<!-- stack-pins -->"
 TABLE_MARKER = "<!-- stack-table -->"
 
+
+def marker_re(marker: str) -> re.Pattern:
+    """A marker counts only on a line of its own: a page that mentions
+    one in running text or a code span keeps the mention."""
+
+    return re.compile(rf"^{re.escape(marker)}$", re.MULTILINE)
+
 # installer variable -> what the docs call it
 PINS = {"PYTHON": "Python", "ASYNCFLOW": "radical.asyncflow",
         "RHAPSODY": "rhapsody", "ORBIT": "radical.orbit", "ROSE": "ROSE"}
@@ -39,7 +46,7 @@ NOTES = {
 # the line that installs the package itself:
 #   "$VENV/bin/pip" install --quiet "digitaltwin[service,learn] @ git+$REPO@$REF"
 PACKAGE_LINE = re.compile(
-    r'pip"? install [^\n]*"([A-Za-z0-9._-]+)(\[[^\]]*\]) @ git\+\$REPO@\$REF"')
+    r'pip"? install [^\n]*"([A-Za-z0-9._-]+)(\[[^\]]*\])? @ git\+\$REPO@\$REF"')
 CURRENT_NAME = "radical.doppelganger"
 
 
@@ -87,7 +94,7 @@ def read_package(text: str) -> tuple:
     if not match:
         raise ValueError(f"{INSTALLER}: no package install line found")
 
-    return (match.group(1), match.group(2),
+    return (match.group(1), match.group(2) or "",
             read_var(text, "REPO"), read_var(text, "REF"))
 
 
@@ -101,23 +108,26 @@ def render_table(pins: dict, package: tuple) -> str:
     rows.append((name, f"{name}{extras} @ git+{repo}@{ref}", note))
 
     lines = ["| Component | Pin | Note |", "|---|---|---|"]
-    for name, pin, note in rows:
-        note = "; ".join(n for n in (kind(pin), note) if n)
-        lines.append(f"| {name} | `{pin}` | {note} |")
+    for component, pin, why in rows:
+        cell = "; ".join(n for n in (kind(pin), why) if n)
+        lines.append(f"| {component} | `{pin}` | {cell} |")
 
     return "\n".join(lines) + "\n"
 
 
 def on_page_markdown(markdown, page, **kwargs):
-    if MARKER not in markdown and TABLE_MARKER not in markdown:
+    pins_re, table_re = marker_re(MARKER), marker_re(TABLE_MARKER)
+
+    if not (pins_re.search(markdown) or table_re.search(markdown)):
         return markdown
 
     text = INSTALLER.read_text()
     pins = read_pins(text)
 
-    markdown = markdown.replace(MARKER, render(pins))
-    if TABLE_MARKER in markdown:
-        markdown = markdown.replace(TABLE_MARKER,
-                                    render_table(pins, read_package(text)))
+    # a function replacement: the rendered text is not a regex template
+    markdown = pins_re.sub(lambda _: render(pins), markdown)
+    if table_re.search(markdown):
+        table = render_table(pins, read_package(text))
+        markdown = table_re.sub(lambda _: table, markdown)
 
     return markdown
