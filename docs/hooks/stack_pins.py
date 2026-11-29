@@ -23,9 +23,20 @@ TABLE_MARKER = "<!-- stack-table -->"
 
 def marker_re(marker: str) -> re.Pattern:
     """A marker counts only on a line of its own: a page that mentions
-    one in running text or a code span keeps the mention."""
+    one in a code span keeps the mention."""
 
-    return re.compile(rf"^{re.escape(marker)}$", re.MULTILINE)
+    return re.compile(rf"^[ \t]*{re.escape(marker)}[ \t]*$", re.MULTILINE)
+
+
+def check_placed(markdown: str, marker: str, page) -> None:
+    """Refuse a marker that is neither on its own line nor quoted in a
+    code span: it would silently render nothing."""
+
+    stray = (markdown.count(marker)
+             - len(marker_re(marker).findall(markdown))
+             - markdown.count(f"`{marker}`"))
+    if stray:
+        raise ValueError(f"{page}: {marker} must stand on a line of its own")
 
 # installer variable -> what the docs call it
 PINS = {"PYTHON": "Python", "ASYNCFLOW": "radical.asyncflow",
@@ -117,6 +128,9 @@ def render_table(pins: dict, package: tuple) -> str:
 
 def on_page_markdown(markdown, page, **kwargs):
     pins_re, table_re = marker_re(MARKER), marker_re(TABLE_MARKER)
+
+    for marker in (MARKER, TABLE_MARKER):
+        check_placed(markdown, marker, getattr(page, "file", page))
 
     if not (pins_re.search(markdown) or table_re.search(markdown)):
         return markdown

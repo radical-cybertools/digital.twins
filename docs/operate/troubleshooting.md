@@ -12,7 +12,7 @@ the code produces it; `<...>` marks the parts that vary.
 | `TLS verification failed for <url> (pinned cert: <path>): ...` | the pinned certificate is not the broker's, typically one the host generated for itself | copy `broker_cert.pem` from the broker host, or point `RADICAL_ORBIT_BROKER_CERT` at it |
 | `registration rejected by broker at <url>: invalid credential ...` | the token differs from the broker's | copy `broker.token` from the broker host |
 | the dashboard gets 401, or shows no live data | the token cookie is missing: the page was opened before the broker's own page | open `https://<broker-host>:8000/`, accept the certificate, enter the token, then reload the dashboard |
-| the dashboard shows twin cards but no stream pulses | the broker runs `DT_STREAM_BACKEND=zmq`, which the dashboard cannot see, or an ORBIT without the SSE bytes fix (radical.orbit#113) | run the broker with `DT_STREAM_BACKEND=orbit`; install the pinned ORBIT |
+| the dashboard shows twin cards but no stream pulses | the broker runs without `DT_STREAM_BACKEND=orbit` (`zmq` is the default), and the dashboard cannot see `zmq` streams; or an ORBIT without the SSE bytes fix (radical.orbit#113) | run the broker with `DT_STREAM_BACKEND=orbit`; install the pinned ORBIT |
 
 ## Version skew
 

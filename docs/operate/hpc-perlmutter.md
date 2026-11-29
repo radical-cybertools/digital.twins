@@ -103,11 +103,19 @@ token.  Then, inside an allocation:
 salloc -N 1 -C cpu -q interactive -t 02:00:00 -A <account>
 export RADICAL_ORBIT_BROKER_URL=wss://<broker-host>:8000
 export RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0
-<venv>/bin/radical-orbit-endpoint-wrapper.sh -n hpc
+export PATH=<venv>/bin:$PATH
+export SLURM_EXPORT_ENV=ALL
+<venv>/bin/dragon <venv>/bin/radical-orbit-endpoint.py -n hpc
 ```
 
-The wrapper launches the endpoint through `dragon` and sets `PATH` and
-`SLURM_EXPORT_ENV` (see the machine guide).  When the endpoint logs
+This launches `dragon` by hand, which is what the pinned radical.orbit
+0.7.0 needs: its `radical-orbit-endpoint-wrapper.sh` carries paths
+fixed when the package was built, so it can point at a venv that does
+not exist on the machine.  From ORBIT 0.8.0 (at the time of writing
+from source only, on `devel`) the wrapper resolves its venv at run time,
+and `<venv>/bin/radical-orbit-endpoint-wrapper.sh -n hpc` replaces the
+last three lines.  The machine guide explains both, and how to stop the
+endpoint cleanly on each.  When the endpoint logs
 `registered as 'hpc'`, sessions can use it.  The tested deployment
 connected from the compute node to the broker directly; if compute
 nodes cannot reach your broker, the machine guide describes ORBIT's

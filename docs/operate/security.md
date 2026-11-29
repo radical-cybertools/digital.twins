@@ -19,7 +19,7 @@ separation between sessions.
 | Port | Opened by | Protected by |
 |---|---|---|
 | 8000 (TLS; change with the broker's port option) | the ORBIT broker: endpoint and client connections, the HTTP gateway, the dashboard | the token, and the certificate that clients pin |
-| two ports, loopback only by default | the `dt` plugin's ZMQ stream broker, only with `DT_STREAM_BACKEND=zmq` | nothing |
+| two ports, loopback only by default | the `dt` plugin's ZMQ stream broker, unless `DT_STREAM_BACKEND=orbit` (`zmq` is the default) | nothing |
 
 Endpoints and clients connect out to the broker and open no port for
 Doppelganger.  The broker key stays on the broker host, readable only

@@ -36,8 +36,8 @@ dt = rt.get_plugin('broker', 'dt')      # a session of its own, with no twins
 report = dt.admin_sessions()
 
 for s in report['sessions']:
-    print(s['sid'], s['owner'], s['idle'], s['endpoints'],
-          [(t['twin_id'], t['state'], t['last_error']) for t in s['twins']])
+    print(s['sid'], s['owner'], s['idle'], s.get('endpoints'),
+          [(t['twin_id'], t['state'], t['last_error']) for t in s.get('twins', [])])
 print(report['stream_broker'])          # {'backend': 'orbit'} on a shared deployment
 
 dt.unregister_session()                 # end the inspection session
