@@ -56,7 +56,7 @@ one.
 | Knob | Where | Effect |
 |---|---|---|
 | `batch_size` | `super().__init__(..., batch_size=)` | inputs per window: larger windows give better fits and fewer updates |
-| `max_wait` | `super().__init__(..., max_wait=)` | seconds before a partial window is learned anyway |
+| `max_wait` | `super().__init__(..., max_wait=)` | seconds before a partial window is learned anyway; `None` (the example) learns full windows only |
 | `conflate` | `super().__init__(..., conflate=True)` | the default: a stream faster than the learner drops its backlog instead of queuing it |
 | threshold, operator | `as_stop_criterion(...)` | when a model is good enough to serve |
 
