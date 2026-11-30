@@ -120,16 +120,41 @@ A query is a read.  It fires none of the component's callbacks
 nothing and is counted nowhere; asking the same question twice leaves
 the twin as it was.  To make data an observation, publish it:
 
+- from inside the twin, from any component:
+  `runtime.stream.publish(dtype, value)`;
 - from outside the twin, to a channel the twin binds with
   `runtime.add_input(dtype, channel)` (`ChannelPublisher`), the same
-  path a sensor uses;
-- from a persistent component, through `runtime.stream.publish(dtype,
-  value)` on its output dtype.
+  path a sensor uses.
 
-A component that is not persistent cannot publish observations on
-another dtype through `runtime.stream`: the twin subscribes to a dtype's
-stream only where a persistent component produces it.  Bind a channel
-and publish to it instead.
+`runtime.stream.publish(dtype, value)` has one path:
+
+- it goes to the twin's stream first, for subscribers outside the twin
+  such as a client or the dashboard;
+- then, on a dtype the graph consumes, it is delivered in-process to the
+  consumers registered at that moment.  A consumer added later sees only
+  what is published after it.  The consumer receives the published
+  object itself, not a copy: do not change it after publishing.  Like
+  the stream, delivery is conflated: when consumers fall behind, the
+  oldest waiting values of that dtype are dropped (beyond 1024), so a
+  fast producer costs samples, never memory.
+
+A publish on a dtype nobody in the graph consumes reaches only outside
+subscribers.
+
+The twin does not subscribe to its own dtype topics.  Code that runs
+outside the twin's process, such as a function task on an endpoint,
+feeds the graph through a channel the twin binds:
+`runtime.add_input(dtype, channel)` in the twin, `ChannelPublisher` in
+the producer.  A client it opens from `runtime.stream_config` reaches
+outside watchers only.
+
+A component that republishes the dtype it consumes itself, for example
+to echo readings to the dashboard, reaches the stream only: delivered
+in-process it would come back to the component and loop.  A publish on
+a join or barrier-window dtype is refused, since those are made inside
+the twin.  Two things are not detected, because they are graph designs:
+a component that returns a dtype and also publishes it delivers each item
+twice, and a cycle through several components keeps running.
 
 ## In-situ and ex-situ
 

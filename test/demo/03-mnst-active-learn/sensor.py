@@ -29,7 +29,8 @@ class Camera(UtilityTask):
         self.flow = flow
 
     async def main_loop(self, runtime, in_data):
-        ps = await runtime.stream_config.connect()
+        # the twin's own client: what is published here reaches the graph
+        ps = runtime.stream
 
         f = open("sensor.out", "w")
         f.write("SENSOR MEASUREMENTS ========================= \n")

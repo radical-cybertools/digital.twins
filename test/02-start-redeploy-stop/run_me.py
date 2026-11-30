@@ -4,6 +4,7 @@ from radical.asyncflow import WorkflowEngine
 from rhapsody.backends import ConcurrentExecutionBackend
 
 from radical.doppelganger.runtime import DTRuntime
+from radical.doppelganger import CODEC_CLOUDPICKLE
 from radical.doppelganger.streaming import connect_stream_client
 from radical.doppelganger.components import TRUTHY, NULL_DTYPE
 
@@ -41,6 +42,7 @@ async def main():
     data_sink = MySink(flow)
 
     runtime.add_task(sensor, TRUTHY, SENSOR_DTYPE, is_persistent=True)
+    runtime.add_input(SENSOR_DTYPE, SENSOR_CHANNEL, CODEC_CLOUDPICKLE)
     runtime.add_investigator(model, SENSOR_DTYPE, INFERENCE_DTYPE)
     runtime.add_task(data_sink, INFERENCE_DTYPE, NULL_DTYPE)
 

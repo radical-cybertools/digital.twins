@@ -23,7 +23,8 @@ class MySensor(UtilityTask):
         self.output_dt = output_dt
 
     async def main_loop(self, runtime, in_data):
-        ps = await runtime.stream_config.connect()
+        # the twin's own client: what is published here reaches the graph
+        ps = runtime.stream
         for i in range(60):
             print(f"Publish {self.output_dt}. Val: {i}")
             await ps.publish(self.output_dt, i)

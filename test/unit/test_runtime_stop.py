@@ -147,10 +147,11 @@ async def test_stop_cancels_tasks_and_tears_down_the_stream(
     runtime.add_task(Forever(NO_FLOW), TRUTHY, TICK, is_persistent=True)
     runtime.start()
 
-    # the persistent component subscribed the runtime to its output dtype
+    # the persistent component runs; its output reaches the barrier
+    # in-process, so the twin subscribes to none of its own dtype topics
     await asyncio.sleep(0.3)
     assert runtime.running_tasks
-    assert TICK in client.subscriptions
+    assert not client.subscriptions
 
     await runtime.stop()
 
@@ -254,10 +255,10 @@ async def test_component_failure_tears_the_twin_down(stream_clients, no_task_lea
     runtime.add_task(BoomOnCue(NO_FLOW, cue), TRUTHY, NULL_DTYPE)
     runtime.start()
 
-    # the twin is up: tasks running, subscribed to its own output dtype
+    # the twin is up: tasks running, subscribed to none of its own topics
     await asyncio.sleep(0.3)
     assert runtime.running_tasks
-    assert TICK in client.subscriptions
+    assert not client.subscriptions
 
     cue.set()
     await torn_down(runtime)

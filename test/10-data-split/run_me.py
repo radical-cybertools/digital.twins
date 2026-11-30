@@ -4,6 +4,7 @@ from radical.asyncflow import WorkflowEngine
 from rhapsody.backends import ConcurrentExecutionBackend
 
 from radical.doppelganger.runtime import DTRuntime
+from radical.doppelganger import CODEC_CLOUDPICKLE
 from radical.doppelganger.streaming import PubSubClient, ZMQ_PS_Client, connect_stream_client
 from radical.doppelganger.components import TRUTHY, NULL_DTYPE
 
@@ -44,6 +45,7 @@ async def main():
     data_sink = MySink(flow)
 
     runtime.add_task(numbers, TRUTHY, NUMBER_SENSOR_DTYPE, is_persistent=True)
+    runtime.add_input(NUMBER_SENSOR_DTYPE, NUMBER_CHANNEL, CODEC_CLOUDPICKLE)
 
     runtime.add_data_split_task(
         split, NUMBER_SENSOR_DTYPE, [HIGH_NUMBER_DTYPE, LOW_NUMBER_DTYPE]

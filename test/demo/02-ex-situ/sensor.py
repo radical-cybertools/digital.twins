@@ -26,7 +26,9 @@ class MySensor(UtilityTask):
         f = open("sensor.out", "w")
         f.write("SENSOR MEASUREMENTS ========================= \n")
 
-        ps = await runtime.stream_config.connect()
+        # the twin's own client: what is published here reaches the graph
+
+        ps = runtime.stream
 
         for i in range(30):
             f.write(f"[{datetime.datetime.now()}] Publish: {i} \n")

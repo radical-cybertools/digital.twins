@@ -5,7 +5,7 @@ import time
 
 from radical.asyncflow import WorkflowEngine
 from radical.doppelganger.runtime import RuntimeAPI
-from radical.doppelganger.streaming import ZMQ_PS_Client, PubSubClient
+from radical.doppelganger.streaming import CODEC_CLOUDPICKLE, ChannelPublisher, ZMQ_PS_Client, PubSubClient
 from radical.doppelganger.components import UtilityTask
 from dtypes import *
 import random
@@ -22,11 +22,12 @@ class NumberSensor(UtilityTask):
 
         @self.flow.function_task
         async def task(cfg):
-            pclient = await cfg.connect()
+            pclient = await ChannelPublisher.open(NUMBER_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
 
             for i in range(35):
-                await pclient.publish(NUMBER_SENSOR_DTYPE, i)
+                await pclient.publish(i)
                 await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 
@@ -41,12 +42,13 @@ class LetterSensor(UtilityTask):
 
         @self.flow.function_task
         async def task(cfg):
-            pclient = await cfg.connect()
+            pclient = await ChannelPublisher.open(LETTER_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
 
             alphabet = "abcdefghijklmnopqrstuvwxyz"
             for i in range(26):
-                await pclient.publish(LETTER_SENSOR_DTYPE, alphabet[i])
+                await pclient.publish(alphabet[i])
                 await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 

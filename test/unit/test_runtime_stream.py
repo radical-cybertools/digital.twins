@@ -95,7 +95,7 @@ async def test_components_see_the_stream_config(stream_clients):
     runtime.start()
 
     await asyncio.sleep(0.1)
-    assert seen == [(client.config, client)]
+    assert [(config, stream.client) for config, stream in seen] == [(client.config, client)]
     assert runtime.stream_config == client.config
 
     await runtime.stop()
