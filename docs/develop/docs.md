@@ -8,11 +8,12 @@ The site has one section per reader:
 | Build a twin | twin authors | install, tutorials from a first twin to the service |
 | Use the service | service users | the client guide, data plane, dashboard, telemetry |
 | Operate | operators | deployment, HPC, runbook, troubleshooting (planned) |
-| Develop | contributors | this page, design records, contributing (planned) |
+| Develop | contributors | contributing, architecture, this page, design records |
 
-Pages are written when a reader needs them.  The planned sections get
-pages as deployments and contributors appear; until then their content
-lives in `deploy/`, `test/12-dtaas-live/RUNBOOK.md` and the design pages.
+Pages are written when a reader needs them.  Operate gets pages as
+deployments appear; until then its content lives in `deploy/`,
+`test/12-dtaas-live/RUNBOOK.md` and the design pages.  The demos in
+`test/NN-*/` and `test/demo/` will move to `examples/` (planned).
 
 ## Rules
 
