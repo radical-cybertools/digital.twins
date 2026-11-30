@@ -18,7 +18,9 @@ the one place that lists what v1 does not do; other pages link here.
   `DT_STREAM_BACKEND=orbit`, which puts the streams inside the token
   domain.  Binding the ZMQ broker to anything but loopback
   (`DT_STREAM_PUB_ADDR`, `DT_STREAM_SUB_ADDR`) needs a deliberate decision
-  and a private or firewalled network.  See
+  and a private or firewalled network.  Loopback keeps out other
+  machines only: any local user of the service host can reach the
+  ports, so a service host with other users needs `orbit` too.  See
   [Choosing a data plane](../use/data-plane.md) and
   [Data-plane trust](../develop/design/data-plane-trust.md).
 - **External channels decode with the codec their binding names.**
@@ -33,6 +35,10 @@ the one place that lists what v1 does not do; other pages link here.
   pickle the framework by reference.  Every call carries these versions
   and the service refuses a mismatch with an error naming both sides.
   Install every host from the same pins (see [Install](../tutorial/install.md)).
+- **The version check does not see commits.**  The package's version
+  string does not change between commits, so two hosts on different
+  commits pass the check and fail later, in unpickling.  Install every
+  host from the same commit.
 - **Not on PyPI yet.**  The first releases of this package and of
   radical.orbit follow this documentation; rhapsody, radical.asyncflow and
   ROSE follow after.  Until then the install uses pinned git commits.
@@ -83,6 +89,8 @@ the one place that lists what v1 does not do; other pages link here.
 
 - **`stop` is terminal.**  A stopped twin cannot be restarted; create a
   new one.
+- **Nothing survives a broker restart.**  Sessions and twins live in the
+  broker process; stopping it ends them all.
 - **Sessions are immortal until unregistered.**  A session and its twins
   survive the client.  Reattach with the session id, find orphans with
   `admin_sessions()`, and end a session with `unregister_session()`.
