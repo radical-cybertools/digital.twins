@@ -95,9 +95,8 @@ when nothing consumes that type.  `_run_component` then does what the
 kind requires:
 
 - a utility task runs its `main_loop` once per input;
-- a persistent utility task starts its `main_loop` detached, and the
-  runtime subscribes to its output type on the stream, because a
-  persistent component publishes rather than returns;
+- a persistent utility task starts its `main_loop` detached; it
+  publishes rather than returns, through `runtime.stream`;
 - an investigator waits for its first published model, then calls its
   inference task with the model as keyword arguments;
 - an agent calls its model selection task, which names one of its
@@ -166,8 +165,12 @@ falling back.  [Choosing a data plane](../use/data-plane.md) says when to
 use which, and [Data-plane trust](design/data-plane-trust.md) why both
 exist.
 
-**Dtype topics and channels.**  A dtype topic is internal to one twin
-and carries its components' traffic, encoded with cloudpickle.  A
+**Publishing, dtype topics and channels.**  `RuntimeAPI.stream` is a
+`ComponentStream`: a component's publish goes to the twin's dtype topic,
+for outside watchers, and on a dtype the graph consumes it is also
+delivered to the consumers in-process, conflated per dtype.  The twin
+does not subscribe to its own dtype topics, so a topic carries a twin's
+traffic out, encoded with cloudpickle, never back in.  A
 *channel* is external: a name used verbatim on the wire, outside the
 `dt/` prefix, which any number of twins can bind with `add_input`.  The
 producers on a channel are not twin components; they publish with
