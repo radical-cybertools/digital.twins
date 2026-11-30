@@ -27,19 +27,14 @@ with its state and `last_error`.  It also reports the data plane in
 `stream_broker`.  Any client can call it:
 
 ```python
+from pprint import pprint
 from radical.orbit import EndpointRuntime
 
 rt = EndpointRuntime()
 rt.start(wait=True)
 
 dt = rt.get_plugin('broker', 'dt')      # a session of its own, with no twins
-report = dt.admin_sessions()
-
-for s in report['sessions']:
-    print(s['sid'], s['owner'], s['idle'], s.get('endpoints'),
-          [(t['twin_id'], t['state'], t['last_error']) for t in s.get('twins', [])])
-print(report['stream_broker'])          # {'backend': 'orbit'} on a shared deployment
-
+pprint(dt.admin_sessions())             # every session, its twins and their states
 dt.unregister_session()                 # end the inspection session
 ```
 

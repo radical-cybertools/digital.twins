@@ -41,11 +41,15 @@ The session config chooses the backend, not the endpoint: a role
 without `backends` gets `concurrent`, even on an endpoint started with
 `RADICAL_ORBIT_RHAPSODY_BACKEND` set to a Dragon backend.  To run a
 role on Dragon, name the Dragon backend in the role's `backends`.  The
-names depend on the rhapsody version; list the ones the endpoint's
-rhapsody registers with:
+names depend on the rhapsody version; list the usable ones with the
+endpoint venv's Python:
 
-```sh
-<venv>/bin/python -c "import rhapsody; print(sorted(n for n, ok in rhapsody.discover_backends().items() if ok))"
+```python
+import rhapsody
+
+for name, ok in rhapsody.discover_backends().items():
+    if ok:
+        print(name)
 ```
 
 With `<dragon-backend>` for that name:
