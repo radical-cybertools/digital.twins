@@ -21,22 +21,54 @@ MARKER = "<!-- stack-pins -->"
 TABLE_MARKER = "<!-- stack-table -->"
 
 
-def marker_re(marker: str) -> re.Pattern:
-    """A marker counts only on a line of its own: a page that mentions
-    one in a code span keeps the mention."""
+FENCE = re.compile(r"^[ \t]*(```|~~~)")
+CODE_SPAN = re.compile(r"(`+)(?:(?!\1).)+?\1")
 
-    return re.compile(rf"^[ \t]*{re.escape(marker)}[ \t]*$", re.MULTILINE)
+
+def marker_re(marker: str) -> re.Pattern:
+    """A marker counts only on a line of its own, outside fenced code; its
+    indentation (an admonition, a list item) is kept on every rendered
+    line."""
+
+    return re.compile(rf"^([ \t]*){re.escape(marker)}[ \t]*$", re.MULTILINE)
+
+
+def split_fences(markdown: str) -> list:
+    """`(is_fenced, text)` chunks: markers inside fenced code are text."""
+
+    chunks, current, fenced = [], [], False
+    for line in markdown.splitlines(keepends=True):
+        if FENCE.match(line):
+            if not fenced:
+                chunks.append((False, "".join(current)))
+                current = [line]
+            else:
+                current.append(line)
+                chunks.append((True, "".join(current)))
+                current = []
+            fenced = not fenced
+            continue
+        current.append(line)
+    chunks.append((fenced, "".join(current)))
+    return chunks
 
 
 def check_placed(markdown: str, marker: str, page) -> None:
-    """Refuse a marker that is neither on its own line nor quoted in a
-    code span: it would silently render nothing."""
+    """Refuse a marker that is neither on its own line nor quoted in code
+    (a code span of any width, or a fenced block): it would silently
+    render nothing."""
 
-    stray = (markdown.count(marker)
-             - len(marker_re(marker).findall(markdown))
-             - markdown.count(f"`{marker}`"))
-    if stray:
-        raise ValueError(f"{page}: {marker} must stand on a line of its own")
+    for fenced, text in split_fences(markdown):
+        if fenced:
+            continue
+        text = CODE_SPAN.sub("", marker_re(marker).sub("", text))
+        if marker in text:
+            raise ValueError(f"{page}: {marker} must stand on a line of its own")
+
+
+def indented(block: str, indent: str) -> str:
+    return "".join(indent + line if line.strip() else line
+                   for line in block.splitlines(keepends=True))
 
 # installer variable -> what the docs call it
 PINS = {"PYTHON": "Python", "ASYNCFLOW": "radical.asyncflow",
@@ -115,7 +147,7 @@ def render_table(pins: dict, package: tuple) -> str:
             else f"the package under its pre-rename name; the docs"
                  f" install {CURRENT_NAME} instead")
 
-    rows = [(PINS[var], pins[var], NOTES[var]) for var in PINS]
+    rows = [(PINS[var], pins[var], NOTES.get(var, "")) for var in PINS]
     rows.append((name, f"{name}{extras} @ git+{repo}@{ref}", note))
 
     lines = ["| Component | Pin | Note |", "|---|---|---|"]
@@ -132,16 +164,23 @@ def on_page_markdown(markdown, page, **kwargs):
     for marker in (MARKER, TABLE_MARKER):
         check_placed(markdown, marker, getattr(page, "file", page))
 
-    if not (pins_re.search(markdown) or table_re.search(markdown)):
+    chunks = split_fences(markdown)
+    if not any(not fenced and (pins_re.search(text) or table_re.search(text))
+               for fenced, text in chunks):
         return markdown
 
     text = INSTALLER.read_text()
     pins = read_pins(text)
+    table = None
 
-    # a function replacement: the rendered text is not a regex template
-    markdown = pins_re.sub(lambda _: render(pins), markdown)
-    if table_re.search(markdown):
-        table = render_table(pins, read_package(text))
-        markdown = table_re.sub(lambda _: table, markdown)
+    out = []
+    for fenced, chunk in chunks:
+        if not fenced:
+            # function replacements: the rendered text is not a template
+            chunk = pins_re.sub(lambda m: indented(render(pins), m.group(1)), chunk)
+            if table_re.search(chunk):
+                table = table or render_table(pins, read_package(text))
+                chunk = table_re.sub(lambda m: indented(table, m.group(1)), chunk)
+        out.append(chunk)
 
-    return markdown
+    return "".join(out)
