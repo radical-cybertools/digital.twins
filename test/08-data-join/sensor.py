@@ -23,13 +23,11 @@ class NumberSensor(UtilityTask):
         @self.flow.function_task
         async def task(cfg):
             pclient = await ChannelPublisher.open(NUMBER_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
-            try:
 
-                for i in range(35):
-                    await pclient.publish(i)
-                    await asyncio.sleep(1)
-            finally:
-                await pclient.close()
+            for i in range(35):
+                await pclient.publish(i)
+                await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 
@@ -45,14 +43,12 @@ class LetterSensor(UtilityTask):
         @self.flow.function_task
         async def task(cfg):
             pclient = await ChannelPublisher.open(LETTER_CHANNEL, CODEC_CLOUDPICKLE, config=cfg)
-            try:
 
-                alphabet = "abcdefghijklmnopqrstuvwxyz"
-                for i in range(26):
-                    await pclient.publish(alphabet[i])
-                    await asyncio.sleep(1)
-            finally:
-                await pclient.close()
+            alphabet = "abcdefghijklmnopqrstuvwxyz"
+            for i in range(26):
+                await pclient.publish(alphabet[i])
+                await asyncio.sleep(1)
+            await pclient.close()
 
         self.task = task
 
