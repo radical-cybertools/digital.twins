@@ -2,3 +2,9 @@
 # MkDocs 2.0 is announced as backward-incompatible: keep the 1.x pin.
 mkdocs>=1.5.0,<2.0
 mkdocs-material>=9.0.0
+# The API reference.  Floors are what mkdocs.yml needs and were built
+# --strict together: griffe's warn_* options need mkdocstrings-python
+# 1.17; pymdown-extensions >= 12.2 needs mkdocstrings 1.0.7.
+mkdocstrings[python]>=1.0.7
+mkdocstrings-python>=1.17.0
+mkdocs-autorefs>=1.4.0

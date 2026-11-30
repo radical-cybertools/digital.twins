@@ -48,8 +48,9 @@ def rmse(coeffs: list, xs: list) -> float:
 class Surrogate(StreamingLearnerInvestigator):
 
     def __init__(self, flow, learn_backend=None, batch_size: int = 64):
+        # max_wait=None: learn from full windows only
         super().__init__(flow, learn_backend, batch_size=batch_size,
-                         max_wait=5.0)
+                         max_wait=None)
 
         # The criterion task gets no input from the learner loop, so the
         # model it scores travels with it: `latest` mirrors the learner's
@@ -65,12 +66,6 @@ class Surrogate(StreamingLearnerInvestigator):
         @self.learner.training_task(as_executable=False)
         async def training(window, previous=None, *args):
             xs = [float(x) for x in window]
-
-            # a partial window (flushed after max_wait) can be too small
-            # for a stable fit: keep the previous model
-            if len(xs) < 4 * (DEGREE + 1):
-                return previous if isinstance(previous, dict) else {"coeffs": []}
-
             ys = [simulate(x) for x in xs]          # the expensive part
             coeffs = np.polyfit(xs, ys, DEGREE)
 
