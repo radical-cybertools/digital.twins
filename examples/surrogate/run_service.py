@@ -63,8 +63,6 @@ def served_rmse(dt, twin) -> float:
     errors = []
     for x in PROBES:
         answer = dt.get_inference(twin, TypedData(READING, x), PREDICTION)
-        if answer.data is None:             # the component answered nothing
-            return math.inf
         errors.append((answer.data - physics.simulate(x, noise=0.0)) ** 2)
 
     return math.sqrt(sum(errors) / len(errors))
@@ -74,13 +72,12 @@ def served_rmse(dt, twin) -> float:
 def main(timeout: float) -> int:
     runtime = EndpointRuntime()
     runtime.start(wait=True)
-    dt = None
+
+    dt = runtime.get_plugin(os.environ.get("DT_SERVICE_HOST", "broker"),
+                            "dt", config=session_config())
+    print(f"session {dt.sid}")
 
     try:
-        dt = runtime.get_plugin(os.environ.get("DT_SERVICE_HOST", "broker"),
-                                "dt", config=session_config())
-        print(f"session {dt.sid}")
-
         twin = dt.create_twin()           # returns once the twin is ready
 
         dt.add_task(twin, dt.package(sensor.Sensor), TRUTHY, READING,
@@ -100,20 +97,13 @@ def main(timeout: float) -> int:
                 print("surrogate is accurate: done")
                 return 0
 
-            # a failed twin keeps answering with its last model: ask it
-            if dt.twin(twin)["state"] == "failed":
-                break
-
         print(f"no accurate surrogate: {dt.twin(twin)}")
         return 1
 
     finally:
         # sessions outlive their client; end this one explicitly
-        try:
-            if dt is not None:
-                dt.unregister_session()
-        finally:
-            runtime.stop()
+        dt.unregister_session()
+        runtime.stop()
 # --8<-- [end:main]
 
 
