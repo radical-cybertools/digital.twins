@@ -318,6 +318,7 @@ class RuntimeAPI:
     runtime. What a twin component sees of its runtime.
 
     ``RuntimeAPI`` exposes methods for:
+
     * Subscribing to runtime events (inputs, outputs, model publishes, etc.).
     * Publishing a freshly trained model and notifying observers.
     * Registering an inference callback used by investigators.
@@ -703,15 +704,15 @@ class DTRuntime:
 
     Typical usage example:
 
-    .. code-block:: python
-
-        flow = WorkflowEngine()
-        streamer = PubSubClient()
-        dt = DTRuntime(flow, streamer)
-        dt.add_task(...)      # register UtilityTask or SplitTask
-        dt.add_investigator(...)   # register investigator edges
-        dt.add_agent(...)          # register SciAgent edges
-        dt.start()                 # enable processing
+    ```python
+    flow = WorkflowEngine()
+    streamer = PubSubClient()
+    dt = DTRuntime(flow, streamer)
+    dt.add_task(...)      # register UtilityTask or SplitTask
+    dt.add_investigator(...)   # register investigator edges
+    dt.add_agent(...)          # register SciAgent edges
+    dt.start()                 # enable processing
+    ```
 
     All public methods are documented below.
     """

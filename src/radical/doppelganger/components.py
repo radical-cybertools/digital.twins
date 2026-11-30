@@ -412,8 +412,8 @@ class Barrier:
         Args:
             dtype (DataType): DataType of stream
             hard (Optional[bool], optional): Hard barrier or soft. Hard blocks
-            until receives data. Soft is optimistic and emits data when barrier
-            resolves. Defaults to hardness set in constructor.
+                until receives data. Soft is optimistic and emits data when barrier
+                resolves. Defaults to hardness set in constructor.
 
         Returns:
             dtype: DataType output. A windowed datatype if a soft barrier.
