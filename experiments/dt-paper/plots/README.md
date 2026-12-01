@@ -31,12 +31,18 @@ python3 experiments/dt-paper/plots/make_figures.py --out ... --only e1-paths,e5-
 | `e2-scaling` | E2 | `r3/t4` twins, joins, agents; `r6/t3s`, `r6/t20s-notel`, `r6/onesess` broker |
 | `e3-sites` | E3 | `r5/cpu5` (CPU work model), `r5/remote64` |
 | `e4-swap` | E4 | `r3/t5` swap, update, dip; `r3/t4` publish; `s2/update-*` |
-| `e5-endpoint-loss` | E5 | `c1`, `c2` |
-| `e6-windfield` | E6 | `p8/surrogate-*`, `b3` |
+| `e5-endpoint-loss` | E5 | `r8/r8-5`; (b) also `fusion/` T6 (MATEY) |
+| `e6-windfield` | E6 | `p8/surrogate-*`, `r8/r8-e`; (a) also `fusion/` T1 (MATEY) |
 
 Colors are one code across figures: grey for a baseline without the DT
 (dark: the plain AsyncFlow task or bare learner; light: the hand-wired
 workflow), blue and orange for the DT (investigator, agent), light blue for a
 second DT variant or a remote path.  Dashed lines are baselines.
+
+Where a figure compares machines (`e5-endpoint-loss` (b), `e6-windfield`
+(a), `twins` (c)), colour is the resource: purple B200, blue A100, light
+blue CPU node; in line plots the marker is the use case (circle WindField,
+square MATEY).  The MATEY series read `results/fusion/` (StellarAI B200 and
+Perlmutter A100, three runs each).
 
 `e3-sites` (E3, round 4) reads `results/r4/local/` and `results/r4/remote/`.

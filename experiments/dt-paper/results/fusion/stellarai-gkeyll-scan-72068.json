@@ -1,0 +1,475 @@
+{
+ "ok": true,
+ "n_points": 16,
+ "n_ok": 16,
+ "gpus": [
+  [
+   "localhost",
+   0
+  ],
+  [
+   "localhost",
+   1
+  ],
+  [
+   "localhost",
+   2
+  ],
+  [
+   "localhost",
+   3
+  ],
+  [
+   "localhost",
+   4
+  ],
+  [
+   "localhost",
+   5
+  ],
+  [
+   "localhost",
+   6
+  ],
+  [
+   "localhost",
+   7
+  ]
+ ],
+ "start": 1795965765.6136348,
+ "end": 1795968547.0611477,
+ "tasks": [
+  {
+   "id": "scan00",
+   "params": {
+    "kappa": 1.1,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.1,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan00",
+   "host": "localhost",
+   "dragon_gpu": 0,
+   "submit": 1795965765.6139507,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795967085.328475,
+   "task": {
+    "id": "scan00",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.119535,
+    "end": 1795967074.8907835,
+    "gpu": "0",
+    "gpu_info": "GPU-75dc9d33-9164-32a5-d64a-c329b9a738f8, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan01",
+   "params": {
+    "kappa": 1.1,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.1,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan01",
+   "host": "localhost",
+   "dragon_gpu": 1,
+   "submit": 1795965765.6139898,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795967085.9741101,
+   "task": {
+    "id": "scan01",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1431506,
+    "end": 1795967075.5519953,
+    "gpu": "1",
+    "gpu_info": "GPU-c355d7ab-9baa-290e-49e4-3e460a4c8712, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan02",
+   "params": {
+    "kappa": 1.1,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.1,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan02",
+   "host": "localhost",
+   "dragon_gpu": 2,
+   "submit": 1795965765.6140165,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795966786.3434029,
+   "task": {
+    "id": "scan02",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.118509,
+    "end": 1795966775.8489525,
+    "gpu": "2",
+    "gpu_info": "GPU-5c323b02-d1a5-c2b0-ebc3-4b47f200260a, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan03",
+   "params": {
+    "kappa": 1.1,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.1,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan03",
+   "host": "localhost",
+   "dragon_gpu": 3,
+   "submit": 1795965765.6140347,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795966779.8541453,
+   "task": {
+    "id": "scan03",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1133473,
+    "end": 1795966769.360367,
+    "gpu": "3",
+    "gpu_info": "GPU-5df732c6-aace-e218-2972-828c91a3c565, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan04",
+   "params": {
+    "kappa": 1.4,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.4,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan04",
+   "host": "localhost",
+   "dragon_gpu": 4,
+   "submit": 1795965765.6140563,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795967150.7849672,
+   "task": {
+    "id": "scan04",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1468296,
+    "end": 1795967140.304805,
+    "gpu": "4",
+    "gpu_info": "GPU-aa7fffe7-5917-cbbc-9a77-ae23b7219248, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan05",
+   "params": {
+    "kappa": 1.4,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.4,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan05",
+   "host": "localhost",
+   "dragon_gpu": 5,
+   "submit": 1795965765.6140716,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795967152.4397604,
+   "task": {
+    "id": "scan05",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1067364,
+    "end": 1795967141.8811152,
+    "gpu": "5",
+    "gpu_info": "GPU-55545bb6-c19c-cd9b-efde-a4b27511f9c8, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan06",
+   "params": {
+    "kappa": 1.4,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.4,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan06",
+   "host": "localhost",
+   "dragon_gpu": 6,
+   "submit": 1795965765.6140869,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795966782.532363,
+   "task": {
+    "id": "scan06",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1512494,
+    "end": 1795966772.0758867,
+    "gpu": "6",
+    "gpu_info": "GPU-09098882-e3c9-880a-54b6-d8ec6dd5550f, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan07",
+   "params": {
+    "kappa": 1.4,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.4,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan07",
+   "host": "localhost",
+   "dragon_gpu": 7,
+   "submit": 1795965765.614101,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795966783.4852366,
+   "task": {
+    "id": "scan07",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795965766.1176963,
+    "end": 1795966773.0493727,
+    "gpu": "7",
+    "gpu_info": "GPU-af7a9ecc-e6f3-29ef-54ce-ef0df9c9612a, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan08",
+   "params": {
+    "kappa": 1.6,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.6,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan08",
+   "host": "localhost",
+   "dragon_gpu": 3,
+   "submit": 1795966779.8549564,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968153.6629896,
+   "task": {
+    "id": "scan08",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795966780.3539364,
+    "end": 1795968143.2223575,
+    "gpu": "3",
+    "gpu_info": "GPU-5df732c6-aace-e218-2972-828c91a3c565, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan09",
+   "params": {
+    "kappa": 1.6,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.6,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan09",
+   "host": "localhost",
+   "dragon_gpu": 6,
+   "submit": 1795966782.5325105,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968171.958712,
+   "task": {
+    "id": "scan09",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795966782.6967382,
+    "end": 1795968161.6053987,
+    "gpu": "6",
+    "gpu_info": "GPU-09098882-e3c9-880a-54b6-d8ec6dd5550f, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan10",
+   "params": {
+    "kappa": 1.6,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.6,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan10",
+   "host": "localhost",
+   "dragon_gpu": 7,
+   "submit": 1795966783.4853528,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968120.9808428,
+   "task": {
+    "id": "scan10",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795966783.6372855,
+    "end": 1795968110.4952967,
+    "gpu": "7",
+    "gpu_info": "GPU-af7a9ecc-e6f3-29ef-54ce-ef0df9c9612a, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan11",
+   "params": {
+    "kappa": 1.6,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.6,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan11",
+   "host": "localhost",
+   "dragon_gpu": 2,
+   "submit": 1795966786.3435957,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968131.0561228,
+   "task": {
+    "id": "scan11",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795966786.5008519,
+    "end": 1795968120.6115818,
+    "gpu": "2",
+    "gpu_info": "GPU-5c323b02-d1a5-c2b0-ebc3-4b47f200260a, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan12",
+   "params": {
+    "kappa": 1.8,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.8,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan12",
+   "host": "localhost",
+   "dragon_gpu": 0,
+   "submit": 1795967085.3286557,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968508.6792166,
+   "task": {
+    "id": "scan12",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795967085.6907818,
+    "end": 1795968498.245262,
+    "gpu": "0",
+    "gpu_info": "GPU-75dc9d33-9164-32a5-d64a-c329b9a738f8, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan13",
+   "params": {
+    "kappa": 1.8,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.8,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan13",
+   "host": "localhost",
+   "dragon_gpu": 1,
+   "submit": 1795967085.9742706,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968488.9806569,
+   "task": {
+    "id": "scan13",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795967086.1416717,
+    "end": 1795968478.5371475,
+    "gpu": "1",
+    "gpu_info": "GPU-c355d7ab-9baa-290e-49e4-3e460a4c8712, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan14",
+   "params": {
+    "kappa": 1.8,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   },
+   "opts": "kappa=1.8,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan14",
+   "host": "localhost",
+   "dragon_gpu": 4,
+   "submit": 1795967150.7851567,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968528.8786833,
+   "task": {
+    "id": "scan14",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795967150.9412677,
+    "end": 1795968518.4290996,
+    "gpu": "4",
+    "gpu_info": "GPU-aa7fffe7-5917-cbbc-9a77-ae23b7219248, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "id": "scan15",
+   "params": {
+    "kappa": 1.8,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   },
+   "opts": "kappa=1.8,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan15",
+   "host": "localhost",
+   "dragon_gpu": 5,
+   "submit": 1795967152.439931,
+   "state": "DONE",
+   "exit_code": 0,
+   "error": null,
+   "done": 1795968546.9727857,
+   "task": {
+    "id": "scan15",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795967152.5907614,
+    "end": 1795968536.5805466,
+    "gpu": "5",
+    "gpu_info": "GPU-55545bb6-c19c-cd9b-efde-a4b27511f9c8, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  }
+ ]
+}

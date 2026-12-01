@@ -1,0 +1,722 @@
+{
+ "args": {
+  "broker": "https://127.0.0.1:32368",
+  "endpoint": "matey_ep",
+  "m3_ranks": 64,
+  "points": 16,
+  "poll": 30,
+  "max_s": 3700.0,
+  "out": "/scratch/gpfs/GENAPI/amerzky/matey/twin/72368/result.json"
+ },
+ "gpus": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "cpus": "0-95",
+ "tasks": [
+  {
+   "uid": "m3gpu",
+   "script": "m3dc1_task.sh",
+   "args": [
+    "gpu"
+   ],
+   "gpu": true
+  },
+  {
+   "uid": "m3cpu",
+   "script": "m3dc1_task.sh",
+   "args": [
+    "cpu",
+    64
+   ],
+   "gpu": false
+  },
+  {
+   "uid": "scan00",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan00"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.1,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan01",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan01"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.1,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan02",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan02"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.1,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan03",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan03"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.1,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan04",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan04"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.4,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan05",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan05"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.4,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan06",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan06"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.4,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan07",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan07"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.4,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan08",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan08"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.6,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan09",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan09"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.6,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan10",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan10"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.6,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan11",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan11"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.6,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan12",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan12"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.8,
+    "delta": -0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan13",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan13"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.8,
+    "delta": -0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  },
+  {
+   "uid": "scan14",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan14"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.8,
+    "delta": 0.3,
+    "energy_srcCORE": 500000.0
+   }
+  },
+  {
+   "uid": "scan15",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan15"
+   ],
+   "gpu": true,
+   "params": {
+    "kappa": 1.8,
+    "delta": 0.3,
+    "energy_srcCORE": 5000000.0
+   }
+  }
+ ],
+ "start_answer_s": 0.0017664432525634766,
+ "wall_s": 2820.117852449417,
+ "records": [
+  {
+   "uid": "m3gpu",
+   "script": "m3dc1_task.sh",
+   "args": [
+    "gpu"
+   ],
+   "submit": 1795998876.8310199,
+   "gpu": 0,
+   "cmd": "env CUDA_VISIBLE_DEVICES=0 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/m3dc1_task.sh gpu m3gpu /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims",
+   "t0": 1795998876.8310308,
+   "ok": true,
+   "t1": 1795999164.117762,
+   "status": {
+    "id": "m3gpu",
+    "kind": "m3dc1_gpu",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.12196,
+    "end": 1795999164.091762,
+    "gpu": "0",
+    "ranks": 4,
+    "cudss_lines": 27,
+    "loop": " LOOP TIME 5 init 2.6372E+01 onestep 4.1176E+01 compute 3.7161E+01 solve 4.0149E+00"
+   }
+  },
+  {
+   "uid": "m3cpu",
+   "script": "m3dc1_task.sh",
+   "args": [
+    "cpu",
+    64
+   ],
+   "submit": 1795998876.8310575,
+   "gpu": null,
+   "cmd": "env CUDA_VISIBLE_DEVICES= taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/m3dc1_task.sh cpu m3cpu /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims 64",
+   "t0": 1795998876.8310637,
+   "ok": true,
+   "t1": 1795999166.2987702,
+   "status": {
+    "id": "m3cpu",
+    "kind": "m3dc1_cpu",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.0777786,
+    "end": 1795999166.2713084,
+    "gpu": "",
+    "ranks": 64,
+    "cudss_lines": 0,
+    "loop": " LOOP TIME 5 Tot 2.6093E+01 compute 1.2120E+01 solve 1.3973E+01"
+   }
+  },
+  {
+   "uid": "scan02",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan02"
+   ],
+   "submit": 1795998876.8311083,
+   "gpu": 3,
+   "cmd": "env CUDA_VISIBLE_DEVICES=3 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan02 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.1,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan02",
+   "t0": 1795998876.831112,
+   "ok": true,
+   "t1": 1795999904.1009817,
+   "status": {
+    "id": "scan02",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.256887,
+    "end": 1795999893.7115717,
+    "gpu": "3",
+    "gpu_info": "GPU-d68ce7cc-a8ed-70a4-e073-1c5606ffb77b, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan03",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan03"
+   ],
+   "submit": 1795998876.8311195,
+   "gpu": 4,
+   "cmd": "env CUDA_VISIBLE_DEVICES=4 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan03 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.1,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan03",
+   "t0": 1795998876.8311229,
+   "ok": true,
+   "t1": 1795999910.224394,
+   "status": {
+    "id": "scan03",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.2692535,
+    "end": 1795999899.88922,
+    "gpu": "4",
+    "gpu_info": "GPU-9036389b-d8b5-5ae6-fda7-33eb186652c1, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan07",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan07"
+   ],
+   "submit": 1795998876.831154,
+   "gpu": 0,
+   "cmd": "env CUDA_VISIBLE_DEVICES=0 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan07 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.4,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan07",
+   "t0": 1795999164.1179652,
+   "ok": true,
+   "t1": 1796000181.4713216,
+   "status": {
+    "id": "scan07",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795999166.463612,
+    "end": 1796000170.9264948,
+    "gpu": "0",
+    "gpu_info": "GPU-cc4fb2e2-18c3-cc6b-4cea-e4ceed37b72b, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan06",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan06"
+   ],
+   "submit": 1795998876.8311458,
+   "gpu": 7,
+   "cmd": "env CUDA_VISIBLE_DEVICES=7 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan06 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.4,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan06",
+   "t0": 1795998876.8311489,
+   "ok": true,
+   "t1": 1796000183.7236795,
+   "status": {
+    "id": "scan06",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795999164.4214756,
+    "end": 1796000173.2568915,
+    "gpu": "7",
+    "gpu_info": "GPU-b0d260d6-1e1e-3bfb-fb04-0c0161488ae7, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan00",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan00"
+   ],
+   "submit": 1795998876.831079,
+   "gpu": 1,
+   "cmd": "env CUDA_VISIBLE_DEVICES=1 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan00 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.1,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan00",
+   "t0": 1795998876.831085,
+   "ok": true,
+   "t1": 1796000206.588428,
+   "status": {
+    "id": "scan00",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.26214,
+    "end": 1796000196.118641,
+    "gpu": "1",
+    "gpu_info": "GPU-77236170-beb0-e53c-439a-18f22b84caf0, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan01",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.1,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan01"
+   ],
+   "submit": 1795998876.8310955,
+   "gpu": 2,
+   "cmd": "env CUDA_VISIBLE_DEVICES=2 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan01 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.1,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan01",
+   "t0": 1795998876.8311002,
+   "ok": true,
+   "t1": 1796000208.7705588,
+   "status": {
+    "id": "scan01",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.258601,
+    "end": 1796000198.319875,
+    "gpu": "2",
+    "gpu_info": "GPU-1633b24d-2aac-bdd8-288b-0305e73c0b1c, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan04",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan04"
+   ],
+   "submit": 1795998876.831129,
+   "gpu": 5,
+   "cmd": "env CUDA_VISIBLE_DEVICES=5 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan04 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.4,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan04",
+   "t0": 1795998876.8311322,
+   "ok": true,
+   "t1": 1796000278.7670562,
+   "status": {
+    "id": "scan04",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.2691543,
+    "end": 1796000268.3315823,
+    "gpu": "5",
+    "gpu_info": "GPU-dd887bb2-36b3-e767-1cbd-52b9b0b122ef, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan05",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.4,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan05"
+   ],
+   "submit": 1795998876.8311372,
+   "gpu": 6,
+   "cmd": "env CUDA_VISIBLE_DEVICES=6 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan05 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.4,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan05",
+   "t0": 1795998876.83114,
+   "ok": true,
+   "t1": 1796000307.767911,
+   "status": {
+    "id": "scan05",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795998877.2620983,
+    "end": 1796000297.2969835,
+    "gpu": "6",
+    "gpu_info": "GPU-3a7f0562-beb4-96ba-ad31-1dfc93cfabc3, NVIDIA B200",
+    "peak_mib": 24431
+   }
+  },
+  {
+   "uid": "scan09",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan09"
+   ],
+   "submit": 1795998876.83116,
+   "gpu": 4,
+   "cmd": "env CUDA_VISIBLE_DEVICES=4 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan09 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.6,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan09",
+   "t0": 1795999910.2245564,
+   "ok": true,
+   "t1": 1796001276.3716269,
+   "status": {
+    "id": "scan09",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795999910.3864384,
+    "end": 1796001265.955701,
+    "gpu": "4",
+    "gpu_info": "GPU-9036389b-d8b5-5ae6-fda7-33eb186652c1, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan08",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan08"
+   ],
+   "submit": 1795998876.8311582,
+   "gpu": 3,
+   "cmd": "env CUDA_VISIBLE_DEVICES=3 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan08 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.6,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan08",
+   "t0": 1795999904.1011434,
+   "ok": true,
+   "t1": 1796001288.9840934,
+   "status": {
+    "id": "scan08",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1795999904.5308251,
+    "end": 1796001278.5957665,
+    "gpu": "3",
+    "gpu_info": "GPU-d68ce7cc-a8ed-70a4-e073-1c5606ffb77b, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan11",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan11"
+   ],
+   "submit": 1795998876.831163,
+   "gpu": 7,
+   "cmd": "env CUDA_VISIBLE_DEVICES=7 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan11 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.6,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan11",
+   "t0": 1796000183.7238438,
+   "ok": true,
+   "t1": 1796001530.6911175,
+   "status": {
+    "id": "scan11",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000183.8946846,
+    "end": 1796001520.3074672,
+    "gpu": "7",
+    "gpu_info": "GPU-b0d260d6-1e1e-3bfb-fb04-0c0161488ae7, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan10",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.6,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan10"
+   ],
+   "submit": 1795998876.8311615,
+   "gpu": 0,
+   "cmd": "env CUDA_VISIBLE_DEVICES=0 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan10 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.6,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan10",
+   "t0": 1796000181.47151,
+   "ok": true,
+   "t1": 1796001539.5900774,
+   "status": {
+    "id": "scan10",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000181.6548843,
+    "end": 1796001529.1157393,
+    "gpu": "0",
+    "gpu_info": "GPU-cc4fb2e2-18c3-cc6b-4cea-e4ceed37b72b, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan12",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan12"
+   ],
+   "submit": 1795998876.8311644,
+   "gpu": 1,
+   "cmd": "env CUDA_VISIBLE_DEVICES=1 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan12 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.8,delta=-0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan12",
+   "t0": 1796000206.5885954,
+   "ok": true,
+   "t1": 1796001627.9436693,
+   "status": {
+    "id": "scan12",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000206.7653394,
+    "end": 1796001617.386885,
+    "gpu": "1",
+    "gpu_info": "GPU-77236170-beb0-e53c-439a-18f22b84caf0, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan13",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan13"
+   ],
+   "submit": 1795998876.8311658,
+   "gpu": 2,
+   "cmd": "env CUDA_VISIBLE_DEVICES=2 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan13 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.8,delta=-0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan13",
+   "t0": 1796000208.7707093,
+   "ok": true,
+   "t1": 1796001634.6992552,
+   "status": {
+    "id": "scan13",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000208.928304,
+    "end": 1796001624.036754,
+    "gpu": "2",
+    "gpu_info": "GPU-1633b24d-2aac-bdd8-288b-0305e73c0b1c, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan14",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan14"
+   ],
+   "submit": 1795998876.8311672,
+   "gpu": 5,
+   "cmd": "env CUDA_VISIBLE_DEVICES=5 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan14 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.8,delta=0.3,energy_srcCORE=500000.0,max_run_time=1500,sim_name=scan14",
+   "t0": 1796000278.7672198,
+   "ok": true,
+   "t1": 1796001672.427027,
+   "status": {
+    "id": "scan14",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000278.9489102,
+    "end": 1796001661.841573,
+    "gpu": "5",
+    "gpu_info": "GPU-dd887bb2-36b3-e767-1cbd-52b9b0b122ef, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  },
+  {
+   "uid": "scan15",
+   "script": "run_task.sh",
+   "args": [
+    "gkscan",
+    "kappa=1.8,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan15"
+   ],
+   "submit": 1795998876.8311684,
+   "gpu": 6,
+   "cmd": "env CUDA_VISIBLE_DEVICES=6 taskset -c 0-95 /bin/bash /scratch/gpfs/GENAPI/amerzky/matey/run_task.sh gkscan scan15 /scratch/gpfs/GENAPI/amerzky/matey/twin/72368/sims kappa=1.8,delta=0.3,energy_srcCORE=5000000.0,max_run_time=1500,sim_name=scan15",
+   "t0": 1796000307.7680893,
+   "ok": true,
+   "t1": 1796001690.8767319,
+   "status": {
+    "id": "scan15",
+    "kind": "gkscan",
+    "rc": 0,
+    "check": 0,
+    "start": 1796000307.9369824,
+    "end": 1796001680.2907162,
+    "gpu": "6",
+    "gpu_info": "GPU-3a7f0562-beb4-96ba-ad31-1dfc93cfabc3, NVIDIA B200",
+    "peak_mib": 24428
+   }
+  }
+ ],
+ "n_ok": 18,
+ "ok": true
+}

@@ -24,6 +24,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.ticker import FuncFormatter, LogLocator  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -46,6 +47,14 @@ COLORS = {
     "extra": DT_C,
 }
 LABELS = {"bare": "bare AsyncFlow", "xgf": "hand-wired (xGFabric)"}
+# where a figure compares machines: one colour per resource, one marker per
+# use case (line plots), in every figure
+HW = {"B200": "#7b4fb3", "A100": DT_A, "CPU": DT_C}
+MARK = {"WindField": "o", "MATEY": "s"}
+# the MATEY twin's results (StellarAI B200, Perlmutter A100), three runs each
+FUSION_B200 = "fusion/stellarai-reps-summary.json"
+FUSION_A100 = "fusion/perlmutter-metrics-all.json"
+FUSION_RUNS = ("rep1", "rep2", "rep3")
 DASHED = set()  # series drawn dashed by lines()
 # IEEE conference (CCGrid) layout: a column figure is 3.5 in wide, a
 # full-width one (figure*) 7.16 in; FIG_WIDTH / FIG_WIDE_WIDTH or --width
@@ -112,12 +121,24 @@ def logscale(ax):
     ax.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
 
 
-def bars(ax, cats, series, log=False, err=spread, labels=False):
-    """Grouped bars; *series* maps a name to a list of value lists."""
+def bars(ax, cats, series, log=False, err=spread, labels=False, pack=False):
+    """Grouped bars; *series* maps a name to a list of value lists.
+
+    With *pack*, a category's bars are centred on it without gaps for the
+    series it lacks."""
     n = len(series)
     w = 0.8 / n
+    present = [[nm for nm, v in series.items() if v[j]] for j in range(len(cats))]
+    if pack:
+        w = 0.8 / max(len(p) for p in present)
     for i, (name, vals) in enumerate(series.items()):
-        xs = [j + (i - (n - 1) / 2) * w for j in range(len(cats))]
+        if pack:
+            xs = [
+                j + (p.index(name) - (len(p) - 1) / 2) * w if name in p else j
+                for j, p in enumerate(present)
+            ]
+        else:
+            xs = [j + (i - (n - 1) / 2) * w for j in range(len(cats))]
         keep = [j for j, v in enumerate(vals) if v]  # empty: no bar
         st = [err(vals[j]) for j in keep]
         ax.bar(
@@ -421,8 +442,10 @@ def _outcomes(run):
 
 def fig_e5(fig):
     """E5: in-situ inference while a learning endpoint dies, and recovery
-    (round 8 R8-5: dragon_native on both endpoints, cluster, 10 kills of the
-    learning endpoint's whole Dragon runtime)."""
+    (round 8 R8-5: dragon_native on both endpoints, CPU cluster, 10 kills of
+    the learning endpoint's whole Dragon runtime).  Recovery adds the MATEY
+    twin's T6 (learning endpoint on RHAPSODY's concurrent backend, 3 kills
+    in each of 3 runs per machine, pooled)."""
     ax1, ax2 = fig.subplots(1, 2, gridspec_kw={"width_ratios": [3, 2]})
     run = SRC.load("r8/r8-5/endpoint-loss-*-stack-r8-*.json")[0]
     # every probe from a kill until the endpoint is back, by twin: the twin
@@ -433,7 +456,7 @@ def fig_e5(fig):
         probes = [p for k in run["kills"] for p in k.get("probes", []) if p["twin"] == key]
         rtts.append([p["rtt"] * 1e3 for p in probes if p["ok"]])
         counts.append((sum(p["ok"] for p in probes), len(probes)))
-    COLORS["in-situ inference"] = DT_A
+    COLORS["in-situ inference"] = HW["CPU"]
     bars(ax1, [lab for _, lab in twins], {"in-situ inference": rtts}, err=p10_p90)
     ax1.set_ylim(0, 1.2 * max(statistics.median(r) for r in rtts))
     for j, (ok, n) in enumerate(counts):
@@ -453,19 +476,39 @@ def fig_e5(fig):
         items = run["reattaches"] if key == "attach_s" else run["kills"]
         return [k[key] for k in items if k.get(key) is not None]
 
-    COLORS["cluster"] = DT_A
-    bars(ax2, [lab for _, lab in keys], {"cluster": [per_kill(k) for k, _ in keys]}, labels=True)
+    b200 = SRC.load(FUSION_B200)[0]["T6"]
+    a100 = SRC.load(FUSION_A100)[0]
+    matey = {
+        "MATEY, B200": [b200[r] for r in FUSION_RUNS],
+        # rep3's T6 is the passing rerun; T6_failed_original is not plotted
+        "MATEY, A100": [a100[r]["T6"] for r in FUSION_RUNS],
+    }
+    series = {"WindField, CPU": [per_kill(k) for k, _ in keys]}
+    for name, runs in matey.items():
+        series[name] = [
+            [v for t6 in runs for v in t6[k]] if k in ("detect_s", "resume_s") else []
+            for k, _ in keys
+        ]
+    COLORS.update({"WindField, CPU": HW["CPU"], "MATEY, B200": HW["B200"],
+                   "MATEY, A100": HW["A100"]})
+    bars(ax2, [lab for _, lab in keys], series, log=True, labels=True, pack=True)
+    ax2.yaxis.set_major_locator(LogLocator(subs=(1,)))  # decades only
+    ax2.set_ylim(0.01, 20000)
     ax2.set_ylabel("time [s]")
     ax2.set_title("(b) recovery")
+    ax2.legend(frameon=False, fontsize=6.5, loc="upper left", borderaxespad=0.1)
 
 
 def fig_e6(fig):
-    """E6: WindField surrogate cost, and latency through the twin."""
-    ax1, ax2 = fig.subplots(1, 2)
-    cats, series = [], {"A100 GPU": [], "CPU node": []}
+    """E6: WindField surrogate cost (in-process), with the MATEY twin's T1
+    beside it (one call as a function task through the twin, client time,
+    B200 and A100, 3 runs each), and WindField latency through the twin."""
+    ax1, ax2 = fig.subplots(1, 2, gridspec_kw={"width_ratios": [5, 4]})
+    cats, series = [], {"B200 GPU": [], "A100 GPU": [], "CPU node": []}
     for model in ("pinn", "fno"):
         for what, key in (("warm", "warm_field_s"), ("reload", "reload_field_s")):
             cats.append(f"{model.upper()}\n{what}")
+            series["B200 GPU"].append([])
             series["A100 GPU"].append(
                 [
                     r[key]["median"] * 1e3
@@ -478,11 +521,22 @@ def fig_e6(fig):
                     for r in SRC.load(f"p8/surrogate-{model}-cpu-r*-cpu3.json")
                 ]
             )
-    COLORS.update({"A100 GPU": DT_A, "CPU node": DT_C})
-    bars(ax1, cats, series, log=True)
+    b200 = SRC.load(FUSION_B200)[0]["T1"]
+    a100 = SRC.load(FUSION_A100)[0]
+    for what in ("warm", "reload"):
+        cats.append(f"MATEY\n{what}")
+        series["B200 GPU"].append([b200[r][f"{what}_ms"] for r in FUSION_RUNS])
+        series["A100 GPU"].append([a100[r]["T1"][f"{what}_ms"] for r in FUSION_RUNS])
+        series["CPU node"].append([])
+    COLORS.update({"B200 GPU": HW["B200"], "A100 GPU": HW["A100"],
+                   "CPU node": HW["CPU"]})
+    bars(ax1, cats, series, log=True, pack=True)
+    ax1.axvline(3.5, color=BASE_LIGHT, linestyle=":", linewidth=1.0)
+    ax1.text(3.6, 1.0, "through\nthe twin", transform=ax1.get_xaxis_transform(),
+             fontsize=6, color=BASE, va="top")
     ax1.set_ylabel("per call [ms]")
-    ax1.set_title("(a) surrogate, in-process")
-    ax1.legend(frameon=False)
+    ax1.set_title("(a) surrogate call")
+    ax1.legend(frameon=False, loc="upper left")
 
     # (b) round 8 R8-E: one answer through the twin on dragon_native, split
     # into its parts (medians per part over all probes of 3 runs per variant)
@@ -707,30 +761,57 @@ def fig_twins(fig):
 
     # (c) WindField twins at 1 Hz, all in one experiment (round 8c C1, stack
     # a64effc, the current stack): the 1 Hz probe's p50 and p99
-    p50, p99 = {}, {}
+    # with the MATEY twin's T5 (one session on one node, per-twin rate as
+    # given in the legend; 3 runs per machine)
+    wf = ({}, {})
     for run in SRC.load("r8c/c1/windfield-on-r*-stack-r8c-*.json"):
         for p in run["points"]:
             if p.get("n_create_errors") or not p.get("probe"):
                 continue
-            p50.setdefault(p["twins"], []).append(p["probe"]["p50_ms"])
-            p99.setdefault(p["twins"], []).append(p["probe"]["p99_ms"])
-    ws = sorted(p99)
-    COLORS.update({"p50": DT_A, "p99": DT_B})
-    for label, pts, style in (("p50", p50, "-"), ("p99", p99, "--")):
-        st = [spread(pts[n]) for n in ws]
-        ax3.errorbar(ws, [v[0] for v in st],
-                     yerr=[[v[1] for v in st], [v[2] for v in st]],
-                     label=label, color=COLORS[label], linestyle=style, marker="o",
-                     markersize=3, linewidth=1.2, elinewidth=0.6, capsize=1.5)
+            wf[0].setdefault(p["twins"], []).append(p["probe"]["p50_ms"])
+            wf[1].setdefault(p["twins"], []).append(p["probe"]["p99_ms"])
+    b200, a100 = ({}, {}), ({}, {})
+    t5 = SRC.load(FUSION_B200)[0]["T5"]
+    pm = SRC.load(FUSION_A100)[0]
+    for r in FUSION_RUNS:
+        for p in t5[r]["points"]:
+            b200[0].setdefault(p["twins"], []).append(p["p50_ms"])
+            b200[1].setdefault(p["twins"], []).append(p["p99_ms"])
+        for n, p in pm[r]["T5"]["levels"].items():
+            a100[0].setdefault(int(n), []).append(p["p50"])
+            a100[1].setdefault(int(n), []).append(p["p99"])
+    curves = (
+        ("WindField, CPU, 1 Hz", wf, HW["CPU"], MARK["WindField"]),
+        ("MATEY, B200, 4 Hz", b200, HW["B200"], MARK["MATEY"]),
+        ("MATEY, A100, 2 Hz", a100, HW["A100"], MARK["MATEY"]),
+    )
+    handles = []
+    for label, (p50, p99), color, mark in curves:
+        for pts, style in ((p50, "-"), (p99, "--")):
+            ns = sorted(pts)
+            st = [spread(pts[n]) for n in ns]
+            ax3.errorbar(ns, [v[0] for v in st],
+                         yerr=[[v[1] for v in st], [v[2] for v in st]],
+                         color=color, linestyle=style, marker=mark,
+                         markersize=3, linewidth=1.2, elinewidth=0.6, capsize=1.5)
+        handles.append(Line2D([], [], color=color, marker=mark, markersize=3,
+                              linewidth=1.2, label=label))
+    handles += [
+        Line2D([], [], color=BASE, linewidth=1.0, label="p50"),
+        Line2D([], [], color=BASE, linewidth=1.0, linestyle="--", label="p99"),
+    ]
     ax3.axhline(1000, color=BASE_LIGHT, linestyle=":", linewidth=1.0)
     ax3.set_xscale("log", base=2)
-    ax3.set_xticks(ws, [str(n) for n in ws])
+    ticks = [1, 2, 4, 8, 16, 32, 64, 128]
+    ax3.set_xticks(ticks, [str(n) for n in ticks])
     ax3.minorticks_off()
     logscale(ax3)
-    ax3.set_xlabel("WindField twins at 1 Hz")
+    ax3.set_ylim(top=30000)
+    ax3.set_xlabel("twins in one experiment")
     ax3.set_ylabel("answer time [ms]")
-    ax3.set_title("(c) WindField")
-    ax3.legend(frameon=False, fontsize=6.5)
+    ax3.set_title("(c) WindField and MATEY")
+    ax3.legend(handles=handles, frameon=False, fontsize=5.5, loc="upper left",
+               ncol=1, handlelength=1.8, borderaxespad=0.1)
 
 
 # figures whose results are not in yet: rendered only with --only
