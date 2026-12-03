@@ -2,7 +2,8 @@
 
 `make_figures.py` reads the committed result JSON under `../results/` and
 writes one PDF per figure, plus `manifest.json` with the source files and
-the digital_twins commit of every figure.  It needs only matplotlib.
+the digital_twins commit of every figure.  It needs only matplotlib; it
+reads `*.json.gz` as well as plain JSON.
 
 ```sh
 python3 experiments/dt-paper/plots/make_figures.py --out <paper repo>/figures
@@ -28,11 +29,12 @@ python3 experiments/dt-paper/plots/make_figures.py --out ... --only e1-paths,e5-
 | `e1-paths` | E1 | `r3b/u2` (solo, xgf), `r3b/u3`, `s3` |
 | `e1-pool` | E1 | `r3c/v1` (c=500, bursts 2-5) |
 | `e1-exsitu` | E1 | `r3b/u5` (bare, zmq, dt, dt-batched) |
-| `e2-scaling` | E2 | `r3/t4` twins, joins, agents; `r6/t3s`, `r6/t20s-notel`, `r6/onesess` broker |
+| `e2-scaling` | E2 | `r9/inputs` (R9-4: join, agents side by side and chained; three runs) |
 | `e3-sites` | E3 | `r5/cpu5` (CPU work model), `r5/remote64` |
 | `e4-swap` | E4 | `r3/t5` swap, update, dip; `r3/t4` publish; `s2/update-*` |
 | `e5-endpoint-loss` | E5 | `r8/r8-5`; (b) also `fusion/` T6 (MATEY) |
 | `e6-windfield` | E6 | `p8/surrogate-*`, `r8/r8-e`; (a) also `fusion/` T1 (MATEY) |
+| `twins` | E2 | (a, b) `r8/r8-2` (closed loop); (c) `r9/windfield` (R9-6, `*.json.gz`, three runs), `fusion/` T5 (MATEY) |
 
 Colors are one code across figures: grey for a baseline without the DT
 (dark: the plain AsyncFlow task or bare learner; light: the hand-wired

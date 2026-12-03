@@ -1,0 +1,192 @@
+{
+  "provenance": {
+    "experiment": "E2 agents per twin",
+    "harness": "bench_agents.py",
+    "time": "2026-12-02T13:47:04-0800",
+    "host": "nid006851",
+    "python": "3.12.12",
+    "digital_twins_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+    "digital_twins_dirty": false,
+    "backend": "embedded ZMQ broker, no execution backend",
+    "slurm_job": "62441241",
+    "args": {
+      "agents": "4",
+      "modes": "side",
+      "rates": "10,50,100,200,500,1000,2000,5000,10000",
+      "seconds": 3.0,
+      "input_rates": "2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,14000,16000,20000,25000,30000",
+      "producer": "inproc",
+      "producers": 1,
+      "sink": "twin",
+      "bind_ip": "10.249.20.136",
+      "load_marker": "/pscratch/sd/m/merzky/dt-pm8/digital.twins/experiments/dt-paper/results/r9/plateau/marker-side4-inproc-62441241",
+      "out": "experiments/dt-paper/results/r9/plateau/plateau-side4-inproc-62441241-stack-r9-20261202.json"
+    }
+  },
+  "points": [
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 10.0,
+      "rounds": 30,
+      "expected": 120,
+      "rate_achieved": 10.341137241565326,
+      "outputs": 120,
+      "p50_ms": 1.0781005257740617,
+      "p90_ms": 1.2477389536798,
+      "inputs_per_s": 41.3645489662613
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 500.0,
+      "rounds": 1500,
+      "expected": 6000,
+      "rate_achieved": 500.26803827900335,
+      "outputs": 6000,
+      "p50_ms": 0.38463505916297436,
+      "p90_ms": 0.46338816173374653,
+      "inputs_per_s": 2001.0721531160134
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 750.0,
+      "rounds": 2250,
+      "expected": 9000,
+      "rate_achieved": 750.1482195298863,
+      "outputs": 9000,
+      "p50_ms": 0.38314261473715305,
+      "p90_ms": 0.42889080941677094,
+      "inputs_per_s": 3000.5928781195453
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 1000.0,
+      "rounds": 3000,
+      "expected": 12000,
+      "rate_achieved": 1000.027241073651,
+      "outputs": 12000,
+      "p50_ms": 0.389374908991158,
+      "p90_ms": 0.6236580666154623,
+      "inputs_per_s": 4000.108964294604
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 1250.0,
+      "rounds": 3750,
+      "expected": 15000,
+      "rate_achieved": 1249.9182520076947,
+      "outputs": 15000,
+      "p50_ms": 0.5720889894291759,
+      "p90_ms": 0.6904380861669779,
+      "inputs_per_s": 4999.673008030779
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 1500.0,
+      "rounds": 4500,
+      "expected": 18000,
+      "rate_achieved": 1500.0643587809705,
+      "outputs": 18000,
+      "p50_ms": 0.5515894154086709,
+      "p90_ms": 0.663416925817728,
+      "inputs_per_s": 6000.257435123882
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 1750.0,
+      "rounds": 5250,
+      "expected": 21000,
+      "rate_achieved": 1750.087926662502,
+      "outputs": 21000,
+      "p50_ms": 0.528068863786757,
+      "p90_ms": 0.887119909748435,
+      "inputs_per_s": 7000.351706650008
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 2000.0,
+      "rounds": 6000,
+      "expected": 24000,
+      "rate_achieved": 2000.2560454349564,
+      "outputs": 24000,
+      "p50_ms": 0.5603270838037133,
+      "p90_ms": 0.8946550078690052,
+      "inputs_per_s": 8001.0241817398255
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 2250.0,
+      "rounds": 6750,
+      "expected": 27000,
+      "rate_achieved": 2250.0157696136034,
+      "outputs": 27000,
+      "p50_ms": 0.6794019136577845,
+      "p90_ms": 0.8330249693244696,
+      "inputs_per_s": 9000.063078454414
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 2500.0,
+      "rounds": 7500,
+      "expected": 30000,
+      "rate_achieved": 2500.2339786642237,
+      "outputs": 30000,
+      "p50_ms": 0.673100003041327,
+      "p90_ms": 1.0833200067281723,
+      "inputs_per_s": 10000.935914656895
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 2750.0,
+      "rounds": 8250,
+      "expected": 33000,
+      "rate_achieved": 2750.112142252494,
+      "outputs": 33000,
+      "p50_ms": 0.6285540293902159,
+      "p90_ms": 0.9178298059850931,
+      "inputs_per_s": 11000.448569009975
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 3000.0,
+      "rounds": 9000,
+      "expected": 36000,
+      "rate_achieved": 2999.1651375626893,
+      "outputs": 36000,
+      "p50_ms": 0.868383445776999,
+      "p90_ms": 1.1823230888694525,
+      "inputs_per_s": 11996.660550250757
+    },
+    {
+      "mode": "side",
+      "agents": 4,
+      "rate_target": 3500.0,
+      "rounds": 10500,
+      "expected": 42000,
+      "rate_achieved": 3491.460814393541,
+      "outputs": 42000,
+      "p50_ms": 4.6004303731024265,
+      "p90_ms": 13.711778214201331,
+      "inputs_per_s": 13965.843257574164
+    }
+  ],
+  "max_sustainable": {
+    "side-4": {
+      "rounds_per_s": 3000.0,
+      "inputs_per_s": 11996.660550250757,
+      "p50_ms": 0.868383445776999,
+      "base_p50_ms": 1.0781005257740617
+    }
+  }
+}

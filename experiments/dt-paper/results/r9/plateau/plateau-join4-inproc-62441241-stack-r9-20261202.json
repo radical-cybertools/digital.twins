@@ -1,0 +1,145 @@
+{
+  "provenance": {
+    "experiment": "E2b streams join scaling",
+    "harness": "bench_streams_join.py",
+    "time": "2026-12-02T13:35:34-0800",
+    "host": "nid006851",
+    "python": "3.12.12",
+    "digital_twins_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+    "digital_twins_dirty": false,
+    "backend": "embedded ZMQ broker, no execution backend",
+    "slurm_job": "62441241",
+    "args": {
+      "streams": "4",
+      "rates": "10,50,100,200,500,1000,2000,5000,10000",
+      "seconds": 3.0,
+      "input_rates": "2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,14000,16000,20000,25000,30000",
+      "producer": "inproc",
+      "producers": 1,
+      "sink": "twin",
+      "bind_ip": "10.249.20.136",
+      "load_marker": "/pscratch/sd/m/merzky/dt-pm8/digital.twins/experiments/dt-paper/results/r9/plateau/marker-join4-inproc-62441241",
+      "out": "experiments/dt-paper/results/r9/plateau/plateau-join4-inproc-62441241-stack-r9-20261202.json"
+    }
+  },
+  "points": [
+    {
+      "streams": 4,
+      "rate_target": 10.0,
+      "rounds": 30,
+      "rate_achieved": 10.343209901341297,
+      "joined": 30,
+      "aligned": 30,
+      "p50_ms": 0.9636044269427657,
+      "p90_ms": 1.086578005924821,
+      "inputs_per_s": 41.372839605365186
+    },
+    {
+      "streams": 4,
+      "rate_target": 500.0,
+      "rounds": 1500,
+      "rate_achieved": 500.16435300643434,
+      "joined": 1500,
+      "aligned": 1500,
+      "p50_ms": 0.3912743413820863,
+      "p90_ms": 0.5440050736069679,
+      "inputs_per_s": 2000.6574120257374
+    },
+    {
+      "streams": 4,
+      "rate_target": 750.0,
+      "rounds": 2250,
+      "rate_achieved": 750.0850098742579,
+      "joined": 2250,
+      "aligned": 2250,
+      "p50_ms": 0.3833735827356577,
+      "p90_ms": 0.4951499868184328,
+      "inputs_per_s": 3000.3400394970317
+    },
+    {
+      "streams": 4,
+      "rate_target": 1000.0,
+      "rounds": 3000,
+      "rate_achieved": 1000.1039131013557,
+      "joined": 3000,
+      "aligned": 3000,
+      "p50_ms": 0.4582495894283056,
+      "p90_ms": 0.6925531197339296,
+      "inputs_per_s": 4000.415652405423
+    },
+    {
+      "streams": 4,
+      "rate_target": 1250.0,
+      "rounds": 3750,
+      "rate_achieved": 1249.9639318875697,
+      "joined": 3750,
+      "aligned": 3750,
+      "p50_ms": 0.5938122048974037,
+      "p90_ms": 0.9303451515734196,
+      "inputs_per_s": 4999.855727550279
+    },
+    {
+      "streams": 4,
+      "rate_target": 1500.0,
+      "rounds": 4500,
+      "rate_achieved": 1500.1825716880828,
+      "joined": 4500,
+      "aligned": 4500,
+      "p50_ms": 0.8837045170366764,
+      "p90_ms": 1.1334088630974293,
+      "inputs_per_s": 6000.730286752331
+    },
+    {
+      "streams": 4,
+      "rate_target": 1750.0,
+      "rounds": 5250,
+      "rate_achieved": 1749.937622974696,
+      "joined": 5250,
+      "aligned": 5250,
+      "p50_ms": 0.9581190533936024,
+      "p90_ms": 1.447959104552865,
+      "inputs_per_s": 6999.750491898784
+    },
+    {
+      "streams": 4,
+      "rate_target": 2000.0,
+      "rounds": 6000,
+      "rate_achieved": 2000.1946569800177,
+      "joined": 6000,
+      "aligned": 6000,
+      "p50_ms": 1.102564507164061,
+      "p90_ms": 1.6336098778992891,
+      "inputs_per_s": 8000.778627920071
+    },
+    {
+      "streams": 4,
+      "rate_target": 2250.0,
+      "rounds": 6750,
+      "rate_achieved": 2249.9959133057578,
+      "joined": 6750,
+      "aligned": 6750,
+      "p50_ms": 0.7630259497091174,
+      "p90_ms": 2.725316910073161,
+      "inputs_per_s": 8999.983653223031
+    },
+    {
+      "streams": 4,
+      "rate_target": 2500.0,
+      "rounds": 7500,
+      "rate_achieved": 2500.059159009822,
+      "joined": 7500,
+      "aligned": 7500,
+      "p50_ms": 173.4965714858845,
+      "p90_ms": 288.4438761975616,
+      "inputs_per_s": 10000.236636039288
+    }
+  ],
+  "max_sustainable": {
+    "4": {
+      "rounds_per_s": 2250.0,
+      "inputs_per_s": 8999.983653223031,
+      "p50_ms": 0.7630259497091174,
+      "base_p50_ms": 0.9636044269427657
+    }
+  }
+}

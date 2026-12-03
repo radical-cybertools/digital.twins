@@ -1,0 +1,28 @@
+{
+ "node0": "nid005572",
+ "time": 1796245292.4266944,
+ "chronyc_node0": "Reference ID    : 0AFC0118 (ncn-w001)\nStratum         : 3\nRef time (UTC)  : Wed Dec 02 21:00:28 2026\nSystem time     : 0.000012828 seconds fast of NTP time\nLast offset     : +0.000031142 seconds\nRMS offset      : 0.000026890 seconds\nFrequency       : 51.905 ppm slow\nResidual freq   : +0.037 ppm\nSkew            : 0.326 ppm\nRoot delay      : 0.000239398 seconds\nRoot dispersion : 0.000476509 seconds\nUpdate interval : 65.2 seconds\nLeap status     : Normal\n",
+ "peers": [
+  {
+   "host": "nid005778",
+   "offset_s": -8.821487426757812e-05,
+   "min_rtt_s": 4.863739013671875e-05,
+   "offset_median_s": -8.797645568847656e-05,
+   "rounds": 200
+  },
+  {
+   "host": "nid006099",
+   "offset_s": -5.2928924560546875e-05,
+   "min_rtt_s": 4.982948303222656e-05,
+   "offset_median_s": -5.269050598144531e-05,
+   "rounds": 200
+  },
+  {
+   "host": "nid006943",
+   "offset_s": -6.67572021484375e-06,
+   "min_rtt_s": 4.553794860839844e-05,
+   "offset_median_s": -6.4373016357421875e-06,
+   "rounds": 200
+  }
+ ]
+}

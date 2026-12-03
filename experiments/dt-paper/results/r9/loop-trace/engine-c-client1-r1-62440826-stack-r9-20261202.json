@@ -1,0 +1,67 @@
+{
+ "provenance": {
+  "experiment": "R8-2 one engine",
+  "harness": "bench_engine.py",
+  "time": "2026-12-02T13:05:46-0800",
+  "host": "nid006099",
+  "python": "3.12.12",
+  "slurm_job": "62440826",
+  "harness_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+  "harness_dirty": true,
+  "packages": {
+   "digitaltwin": "47b5cdeccb269b2a6c5f79de5525abdaee9c9591",
+   "rhapsody": "5abecd6f89dcf3b18e72bb2504fd775883aabeed",
+   "radical.orbit": "22501475fc5f27b3c2b5de2d027ce446c36d7f91",
+   "radical.asyncflow": "24667a5eae6872f9863e31ca631d8af2bc945f04",
+   "rose": "9cc47a597063351c6192e3520f1bb0d39dd35230",
+   "dragonhpc": "0.15.0"
+  },
+  "backend": "dragon_native",
+  "workers_per_node": "default (physical cores)",
+  "telemetry": "on (default)",
+  "file_system": "/pscratch",
+  "venv": "/pscratch/sd/m/merzky/dt-pm8/ve9",
+  "ws_compression": "unset (orbit default: auto)",
+  "online_run_log_level": "debug",
+  "shared_stream": "stack default",
+  "radical_orbit_profile": "unset",
+  "tracer": "off",
+  "args": {
+   "broker": "https://10.249.10.131:8251",
+   "endpoint": "r9_2_ep_c",
+   "backend": "dragon_native",
+   "twins": "128",
+   "per_session": 0,
+   "work_ms": 0.0,
+   "seconds": 30.0,
+   "timeout": 120.0,
+   "load_marker": "/pscratch/sd/m/merzky/dt-pm8/digital.twins/experiments/dt-paper/results/r9/loop-trace/load-c-62440826-k1",
+   "trace": null,
+   "out": "experiments/dt-paper/results/r9/loop-trace/engine-c-client1-r1-62440826-stack-r9-20261202.json"
+  }
+ },
+ "points": [
+  {
+   "twins": 128,
+   "per_session": 128,
+   "sessions": 1,
+   "created": 128,
+   "create_s": 5.391907453536987,
+   "create_errors": [],
+   "n_create_errors": 0,
+   "load_start_epoch": 1796245552.0094814,
+   "load_end_epoch": 1796245582.3189301,
+   "requests": 13269,
+   "req_per_s": 437.78427390767104,
+   "failed": 0,
+   "errors": [],
+   "p50_ms_median": 295.7327367621474,
+   "p50_ms_max": 308.30399761907756,
+   "p99_ms_median": 580.1695979898795,
+   "p99_ms_max": 598.4858490992337,
+   "worst_twin_req_per_s": 3.3322941943382904,
+   "client_cpu_pct": 16.812527081040162,
+   "break": null
+  }
+ ]
+}

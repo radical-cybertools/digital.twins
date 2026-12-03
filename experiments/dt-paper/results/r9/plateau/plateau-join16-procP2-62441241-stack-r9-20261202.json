@@ -1,0 +1,427 @@
+{
+  "provenance": {
+    "experiment": "E2b streams join scaling",
+    "harness": "bench_streams_join.py",
+    "time": "2026-12-02T13:51:19-0800",
+    "host": "nid006851",
+    "python": "3.12.12",
+    "digital_twins_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+    "digital_twins_dirty": false,
+    "backend": "embedded ZMQ broker, no execution backend",
+    "slurm_job": "62441241",
+    "args": {
+      "streams": "16",
+      "rates": "10,50,100,200,500,1000,2000,5000,10000",
+      "seconds": 3.0,
+      "input_rates": "2000,3000,4000,5000,6000,7000,8000,9000,10000,11000,12000,14000,16000,20000,25000,30000",
+      "producer": "proc",
+      "producers": 2,
+      "sink": "twin",
+      "bind_ip": "10.249.20.136",
+      "load_marker": "/pscratch/sd/m/merzky/dt-pm8/digital.twins/experiments/dt-paper/results/r9/plateau/marker-join16-procP2-62441241",
+      "out": "experiments/dt-paper/results/r9/plateau/plateau-join16-procP2-62441241-stack-r9-20261202.json"
+    }
+  },
+  "points": [
+    {
+      "streams": 16,
+      "rate_target": 10.0,
+      "rounds": 30,
+      "rate_achieved": 10.340190616423797,
+      "joined": 30,
+      "aligned": 30,
+      "p50_ms": 1.4319419860839844,
+      "p90_ms": 2.0439624786376953,
+      "inputs_per_s": 165.44304986278075,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 30,
+          "sent": 240,
+          "rate_achieved": 10.340190616423797,
+          "late_start_s": 0.0054967403411865234
+        },
+        {
+          "channels": 8,
+          "rounds": 30,
+          "sent": 240,
+          "rate_achieved": 10.341659250985051,
+          "late_start_s": 0.005776405334472656
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 125.0,
+      "rounds": 375,
+      "rate_achieved": 125.27685429172045,
+      "joined": 375,
+      "aligned": 375,
+      "p50_ms": 0.5021095275878906,
+      "p90_ms": 0.90789794921875,
+      "inputs_per_s": 2004.4296686675273,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 375,
+          "sent": 3000,
+          "rate_achieved": 125.30268429555335,
+          "late_start_s": 0.006342172622680664
+        },
+        {
+          "channels": 8,
+          "rounds": 375,
+          "sent": 3000,
+          "rate_achieved": 125.27685429172045,
+          "late_start_s": 0.004372835159301758
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 187.5,
+      "rounds": 562,
+      "rate_achieved": 187.78668023959753,
+      "joined": 562,
+      "aligned": 562,
+      "p50_ms": 0.697016716003418,
+      "p90_ms": 1.2929439544677734,
+      "inputs_per_s": 3004.5868838335605,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 562,
+          "sent": 4496,
+          "rate_achieved": 187.79543893075862,
+          "late_start_s": 0.0053272247314453125
+        },
+        {
+          "channels": 8,
+          "rounds": 562,
+          "sent": 4496,
+          "rate_achieved": 187.78668023959753,
+          "late_start_s": 0.004500627517700195
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 250.0,
+      "rounds": 750,
+      "rate_achieved": 250.2394181387206,
+      "joined": 750,
+      "aligned": 750,
+      "p50_ms": 0.9281635284423828,
+      "p90_ms": 1.3070106506347656,
+      "inputs_per_s": 4003.8306902195295,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 750,
+          "sent": 6000,
+          "rate_achieved": 250.2394181387206,
+          "late_start_s": 0.005425691604614258
+        },
+        {
+          "channels": 8,
+          "rounds": 750,
+          "sent": 6000,
+          "rate_achieved": 250.25309905513652,
+          "late_start_s": 0.0054759979248046875
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 312.5,
+      "rounds": 937,
+      "rate_achieved": 312.72886977619123,
+      "joined": 937,
+      "aligned": 937,
+      "p50_ms": 0.9253025054931641,
+      "p90_ms": 1.3813972473144531,
+      "inputs_per_s": 5003.66191641906,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 937,
+          "sent": 7496,
+          "rate_achieved": 312.7365323600855,
+          "late_start_s": 0.004538059234619141
+        },
+        {
+          "channels": 8,
+          "rounds": 937,
+          "sent": 7496,
+          "rate_achieved": 312.72886977619123,
+          "late_start_s": 0.004325151443481445
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 375.0,
+      "rounds": 1125,
+      "rate_achieved": 375.18726421768673,
+      "joined": 1125,
+      "aligned": 1125,
+      "p50_ms": 0.7851123809814453,
+      "p90_ms": 1.1906623840332031,
+      "inputs_per_s": 6002.996227482988,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 1125,
+          "sent": 9000,
+          "rate_achieved": 375.18726421768673,
+          "late_start_s": 0.004976034164428711
+        },
+        {
+          "channels": 8,
+          "rounds": 1125,
+          "sent": 9000,
+          "rate_achieved": 375.2532884624224,
+          "late_start_s": 0.0051097869873046875
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 437.5,
+      "rounds": 1312,
+      "rate_achieved": 437.6523283336339,
+      "joined": 1312,
+      "aligned": 1312,
+      "p50_ms": 0.718235969543457,
+      "p90_ms": 0.9639263153076172,
+      "inputs_per_s": 7002.437253338142,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 1312,
+          "sent": 10496,
+          "rate_achieved": 437.6523283336339,
+          "late_start_s": 0.004339694976806641
+        },
+        {
+          "channels": 8,
+          "rounds": 1312,
+          "sent": 10496,
+          "rate_achieved": 437.72925126201653,
+          "late_start_s": 0.004667758941650391
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 500.0,
+      "rounds": 1500,
+      "rate_achieved": 500.14828863379677,
+      "joined": 1500,
+      "aligned": 1500,
+      "p50_ms": 0.6258487701416016,
+      "p90_ms": 0.9281635284423828,
+      "inputs_per_s": 8002.372618140748,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 1500,
+          "sent": 12000,
+          "rate_achieved": 500.1850309347225,
+          "late_start_s": 0.0046803951263427734
+        },
+        {
+          "channels": 8,
+          "rounds": 1500,
+          "sent": 12000,
+          "rate_achieved": 500.14828863379677,
+          "late_start_s": 0.004930973052978516
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 562.5,
+      "rounds": 1687,
+      "rate_achieved": 562.605408586155,
+      "joined": 1687,
+      "aligned": 1687,
+      "p50_ms": 0.6763935089111328,
+      "p90_ms": 0.9360313415527344,
+      "inputs_per_s": 9001.68653737848,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 1687,
+          "sent": 13496,
+          "rate_achieved": 562.6807087589872,
+          "late_start_s": 0.005040407180786133
+        },
+        {
+          "channels": 8,
+          "rounds": 1687,
+          "sent": 13496,
+          "rate_achieved": 562.605408586155,
+          "late_start_s": 0.004681110382080078
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 625.0,
+      "rounds": 1875,
+      "rate_achieved": 625.0493293074917,
+      "joined": 1875,
+      "aligned": 1875,
+      "p50_ms": 0.6175041198730469,
+      "p90_ms": 0.9365081787109375,
+      "inputs_per_s": 10000.789268919867,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 1875,
+          "sent": 15000,
+          "rate_achieved": 625.0493293074917,
+          "late_start_s": 0.00615692138671875
+        },
+        {
+          "channels": 8,
+          "rounds": 1875,
+          "sent": 15000,
+          "rate_achieved": 625.1179891171151,
+          "late_start_s": 0.0043506622314453125
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 687.5,
+      "rounds": 2062,
+      "rate_achieved": 687.6454379344643,
+      "joined": 2062,
+      "aligned": 2062,
+      "p50_ms": 0.9281635284423828,
+      "p90_ms": 0.9613037109375,
+      "inputs_per_s": 11002.32700695143,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 2062,
+          "sent": 16496,
+          "rate_achieved": 687.6454379344643,
+          "late_start_s": 0.006063222885131836
+        },
+        {
+          "channels": 8,
+          "rounds": 2062,
+          "sent": 16496,
+          "rate_achieved": 687.6583970295165,
+          "late_start_s": 0.004748821258544922
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 750.0,
+      "rounds": 2250,
+      "rate_achieved": 750.1137977578014,
+      "joined": 2250,
+      "aligned": 2250,
+      "p50_ms": 0.6613731384277344,
+      "p90_ms": 0.9481906890869141,
+      "inputs_per_s": 12001.820764124823,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 2250,
+          "sent": 18000,
+          "rate_achieved": 750.2397010515284,
+          "late_start_s": 0.005144834518432617
+        },
+        {
+          "channels": 8,
+          "rounds": 2250,
+          "sent": 18000,
+          "rate_achieved": 750.1137977578014,
+          "late_start_s": 0.0056073665618896484
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 875.0,
+      "rounds": 2625,
+      "rate_achieved": 875.0837706380456,
+      "joined": 2625,
+      "aligned": 2625,
+      "p50_ms": 1.070261001586914,
+      "p90_ms": 2.1905899047851562,
+      "inputs_per_s": 14001.34033020873,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 2625,
+          "sent": 21000,
+          "rate_achieved": 875.1403850650819,
+          "late_start_s": 0.0063059329986572266
+        },
+        {
+          "channels": 8,
+          "rounds": 2625,
+          "sent": 21000,
+          "rate_achieved": 875.0837706380456,
+          "late_start_s": 0.004601955413818359
+        }
+      ]
+    },
+    {
+      "streams": 16,
+      "rate_target": 1000.0,
+      "rounds": 3000,
+      "rate_achieved": 1000.045997809355,
+      "joined": 3000,
+      "aligned": 3000,
+      "p50_ms": 7.884383201599121,
+      "p90_ms": 45.82619667053223,
+      "inputs_per_s": 16000.73596494968,
+      "producer": "proc",
+      "producers": [
+        {
+          "channels": 8,
+          "rounds": 3000,
+          "sent": 24000,
+          "rate_achieved": 1000.2819291048331,
+          "late_start_s": 0.0048639774322509766
+        },
+        {
+          "channels": 8,
+          "rounds": 3000,
+          "sent": 24000,
+          "rate_achieved": 1000.045997809355,
+          "late_start_s": 0.005090951919555664
+        }
+      ]
+    }
+  ],
+  "max_sustainable": {
+    "16": {
+      "rounds_per_s": 875.0,
+      "inputs_per_s": 14001.34033020873,
+      "p50_ms": 1.070261001586914,
+      "base_p50_ms": 1.4319419860839844
+    }
+  }
+}

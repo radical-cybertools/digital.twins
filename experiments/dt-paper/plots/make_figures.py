@@ -15,6 +15,7 @@ Every point is the median over repeats; error bars span min to max.
 
 import argparse
 import glob
+import gzip
 import json
 import os
 import statistics
@@ -95,7 +96,8 @@ class Sources:
         self.used.setdefault(self.current, []).extend(
             os.path.relpath(f, RES) for f in files
         )
-        return [json.load(open(f)) for f in files]
+        return [json.load((gzip.open if f.endswith(".gz") else open)(f, "rt"))
+                for f in files]
 
 
 SRC = Sources()
@@ -318,10 +320,10 @@ def fig_e1_exsitu(fig):
 
 
 def fig_e2(fig):
-    """Inputs per twin: joined streams, and agents per twin (round 8c C5,
-    stack a64effc, one run; pure stream path, no engine)."""
+    """Inputs per twin: joined streams, and agents per twin (round 9 R9-4,
+    stack 47b5cde, three runs; pure stream path, no engine)."""
     ax2, ax3 = fig.subplots(1, 2)
-    join = SRC.load("r8c/c5/join-pm-r*-stack-r8c-*.json")
+    join = SRC.load("r9/inputs/join-pm-r*-stack-r9-*.json")
     ks = sorted(join[0]["max_sustainable"], key=int)
     ins = [[run["max_sustainable"][k]["inputs_per_s"] for run in join] for k in ks]
     lines(ax2, ks, {"dt": ins})
@@ -330,20 +332,16 @@ def fig_e2(fig):
     ax2.set_ylim(bottom=0)
     ax2.set_title("(a) joined streams")
 
-    runs = SRC.load("r8c/c5/agents-pm-r*-stack-r8c-*.json")
     ms = [1, 2, 4, 8, 16]
     COLORS.update({"side by side": DT_A, "chained": DT_B})
-    lines(
-        ax3,
-        [str(m) for m in ms],
-        {
-            label: [
-                [run["max_sustainable"][f"{mode}-{m}"]["inputs_per_s"] for run in runs]
-                for m in ms
-            ]
-            for label, mode in (("side by side", "side"), ("chained", "chain"))
-        },
-    )
+    agents = {}
+    for label, mode in (("side by side", "side"), ("chained", "chain")):
+        runs = SRC.load(f"r9/inputs/agents-{mode}-pm-r*-stack-r9-*.json")
+        agents[label] = [
+            [run["max_sustainable"][f"{mode}-{m}"]["inputs_per_s"] for run in runs]
+            for m in ms
+        ]
+    lines(ax3, [str(m) for m in ms], agents)
     ax3.set_xlabel("agents in one twin")
     ax3.set_ylim(bottom=0)
     ax3.set_title("(b) agents")
@@ -719,8 +717,8 @@ def fig_sites(fig):
 def fig_twins(fig):
     """N twins in one experiment on one dragon_native engine, closed loop
     (round 8 R8-2, round 8c C2 points): throughput and the worst twin's
-    p99; and WindField twins at 1 Hz (round 8c C1, stack a64effc): answer
-    time against twins."""
+    p99; and WindField twins at 1 Hz (round 9 R9-6, stack 47b5cde, three
+    runs): answer time against twins."""
     ax1, ax2, ax3 = fig.subplots(1, 3)
     series = (
         ("no-op", "r8/r8-2/engine-noop-one-r*-stack-r8-*.json", DT_A, "-"),
@@ -759,12 +757,12 @@ def fig_twins(fig):
     ax2.set_ylabel("worst twin p99 [ms]")
     ax2.set_title("(b) tail latency")
 
-    # (c) WindField twins at 1 Hz, all in one experiment (round 8c C1, stack
-    # a64effc, the current stack): the 1 Hz probe's p50 and p99
+    # (c) WindField twins at 1 Hz, all in one experiment (round 9 R9-6, stack
+    # 47b5cde, 64-128 twins, three runs): the 1 Hz probe's p50 and p99
     # with the MATEY twin's T5 (one session on one node, per-twin rate as
     # given in the legend; 3 runs per machine)
     wf = ({}, {})
-    for run in SRC.load("r8c/c1/windfield-on-r*-stack-r8c-*.json"):
+    for run in SRC.load("r9/windfield/windfield-on-r*-stack-r9-*.json.gz"):
         for p in run["points"]:
             if p.get("n_create_errors") or not p.get("probe"):
                 continue

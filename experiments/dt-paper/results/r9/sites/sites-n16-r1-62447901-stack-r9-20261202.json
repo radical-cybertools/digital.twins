@@ -1,0 +1,292 @@
+{
+  "provenance": {
+    "experiment": "E3 portability: one twin on N sites",
+    "harness": "bench_sites.py",
+    "time": "2026-12-02T15:32:01-0800",
+    "host": "nid004243",
+    "python": "3.12.12",
+    "digital_twins_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+    "digital_twins_dirty": false,
+    "slurm_job": "62447901",
+    "args": {
+      "broker": "https://10.249.1.180:8281",
+      "endpoints": [
+        "r9s_s0",
+        "r9s_s1",
+        "r9s_s2",
+        "r9s_s3",
+        "r9s_s4",
+        "r9s_s5",
+        "r9s_s6",
+        "r9s_s7",
+        "r9s_s8",
+        "r9s_s9",
+        "r9s_s10",
+        "r9s_s11",
+        "r9s_s12",
+        "r9s_s13",
+        "r9s_s14",
+        "r9s_s15"
+      ],
+      "n": "16",
+      "layout": "spread",
+      "work_ms": 120.0,
+      "work": "cpu",
+      "seq": 20,
+      "tasks": 1920,
+      "concurrent": 256,
+      "bursts": 5,
+      "timeout": 120.0,
+      "out": "experiments/dt-paper/results/r9/sites/sites-n16-r1-62447901-stack-r9-20261202.json"
+    },
+    "r8": {
+      "experiment": "R8-D sites",
+      "harness": "bench_sites.py",
+      "time": "2026-12-02T15:32:01-0800",
+      "host": "nid004243",
+      "python": "3.12.12",
+      "slurm_job": "62447901",
+      "harness_commit": "560791c5d566b44aa2777cbeafc3c9692f1dabab",
+      "harness_dirty": true,
+      "packages": {
+        "digitaltwin": "47b5cdeccb269b2a6c5f79de5525abdaee9c9591",
+        "rhapsody": "5abecd6f89dcf3b18e72bb2504fd775883aabeed",
+        "radical.orbit": "22501475fc5f27b3c2b5de2d027ce446c36d7f91",
+        "radical.asyncflow": "24667a5eae6872f9863e31ca631d8af2bc945f04",
+        "rose": "9cc47a597063351c6192e3520f1bb0d39dd35230",
+        "dragonhpc": "0.15.0"
+      },
+      "backend": "dragon_native",
+      "workers_per_node": "8",
+      "telemetry": "on (default)",
+      "file_system": "/pscratch",
+      "venv": "/pscratch/sd/m/merzky/dt-pm8/ve9",
+      "ws_compression": "unset (orbit default: auto)",
+      "online_run_log_level": "debug",
+      "shared_stream": "stack default",
+      "radical_orbit_profile": "unset",
+      "tracer": "off",
+      "args": null,
+      "backends": [
+        "dragon_native"
+      ]
+    }
+  },
+  "work_model": "cpu",
+  "points": [
+    {
+      "n": 16,
+      "layout": "spread",
+      "engines": {
+        "inference": {
+          "endpoint_name": "r9s_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_1": {
+          "endpoint_name": "r9s_s1",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_2": {
+          "endpoint_name": "r9s_s2",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_3": {
+          "endpoint_name": "r9s_s3",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_4": {
+          "endpoint_name": "r9s_s4",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_5": {
+          "endpoint_name": "r9s_s5",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_6": {
+          "endpoint_name": "r9s_s6",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_7": {
+          "endpoint_name": "r9s_s7",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_8": {
+          "endpoint_name": "r9s_s8",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_9": {
+          "endpoint_name": "r9s_s9",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_10": {
+          "endpoint_name": "r9s_s10",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_11": {
+          "endpoint_name": "r9s_s11",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_12": {
+          "endpoint_name": "r9s_s12",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_13": {
+          "endpoint_name": "r9s_s13",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_14": {
+          "endpoint_name": "r9s_s14",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_15": {
+          "endpoint_name": "r9s_s15",
+          "backends": [
+            "dragon_native"
+          ]
+        }
+      },
+      "sites": [
+        null,
+        "site_1",
+        "site_2",
+        "site_3",
+        "site_4",
+        "site_5",
+        "site_6",
+        "site_7",
+        "site_8",
+        "site_9",
+        "site_10",
+        "site_11",
+        "site_12",
+        "site_13",
+        "site_14",
+        "site_15"
+      ],
+      "expected_endpoint": [
+        "r9s_s0",
+        "r9s_s1",
+        "r9s_s2",
+        "r9s_s3",
+        "r9s_s4",
+        "r9s_s5",
+        "r9s_s6",
+        "r9s_s7",
+        "r9s_s8",
+        "r9s_s9",
+        "r9s_s10",
+        "r9s_s11",
+        "r9s_s12",
+        "r9s_s13",
+        "r9s_s14",
+        "r9s_s15"
+      ],
+      "ran_on": {
+        "0": {
+          "r9s_s0": 605
+        },
+        "1": {
+          "r9s_s1": 605
+        },
+        "2": {
+          "r9s_s2": 605
+        },
+        "3": {
+          "r9s_s3": 605
+        },
+        "4": {
+          "r9s_s4": 604
+        },
+        "5": {
+          "r9s_s5": 604
+        },
+        "6": {
+          "r9s_s6": 604
+        },
+        "7": {
+          "r9s_s7": 604
+        },
+        "8": {
+          "r9s_s8": 604
+        },
+        "9": {
+          "r9s_s9": 604
+        },
+        "10": {
+          "r9s_s10": 604
+        },
+        "11": {
+          "r9s_s11": 604
+        },
+        "12": {
+          "r9s_s12": 604
+        },
+        "13": {
+          "r9s_s13": 604
+        },
+        "14": {
+          "r9s_s14": 604
+        },
+        "15": {
+          "r9s_s15": 604
+        }
+      },
+      "placement_ok": true,
+      "ready_s": 7.994471788406372,
+      "seq_p50_ms": 128.11733095441014,
+      "bursts_s": [
+        3.2319144478533417,
+        3.0883515630848706,
+        3.127196023007855,
+        3.1185432369820774,
+        3.157627909909934
+      ],
+      "req_per_s_bursts_2_5": 614.8203135453188,
+      "req_per_s_first": 594.0751313127352,
+      "errors": [],
+      "n_errors": 0,
+      "code_per_site": {
+        "engine_config_entry": {
+          "site_15": {
+            "endpoint_name": "r9s_s15",
+            "backends": [
+              "dragon_native"
+            ]
+          }
+        },
+        "agent_sites_entry": "site_15",
+        "lines": 2
+      }
+    }
+  ]
+}
