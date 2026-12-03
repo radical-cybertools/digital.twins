@@ -134,8 +134,10 @@ def call(dt, twin, i, timeout):
     return answer.data
 
 
-def burst(handles, twin, tasks, timeout, placed):
-    """`tasks` requests from len(handles) threads, one client handle each."""
+def burst(handles, twin, tasks, timeout, placed, trace=None, b=0):
+    """`tasks` requests from len(handles) threads, one client handle each.
+    Round 9: with `trace` (a list), append (burst, i, send, recv, inv, site)
+    epochs per request."""
 
     todo = queue.Queue()
     for i in range(tasks):
@@ -149,8 +151,11 @@ def burst(handles, twin, tasks, timeout, placed):
             except queue.Empty:
                 return
             try:
+                ts = time.time()
                 a = call(dt, twin, i, timeout)
                 placed.append((a["inv"], a["site"]))
+                if trace is not None:
+                    trace.append((b, i, ts, time.time(), a.get("inv"), a.get("site")))
             except Exception as exc:  # reported, not raised
                 errors.append(f"{type(exc).__name__}: {exc}"[:200])
 
@@ -187,10 +192,21 @@ def one_n(runtime, args, n):
         for _ in range(args.concurrent - 1)
     ]
     bursts, errors = [], []
-    for _ in range(args.bursts):
-        dur, errs = burst(handles, twin, args.tasks, args.timeout, placed)
+    trace = [] if args.trace else None
+    if args.load_marker:  # round 9: samplers start on this
+        Path(f"{args.load_marker}.n{n}").write_text(f"{time.time()}\n")
+    burst_epochs = []
+    for k in range(args.bursts):
+        e0 = time.time()
+        dur, errs = burst(handles, twin, args.tasks, args.timeout, placed, trace, k)
+        burst_epochs.append([e0, time.time()])
         bursts.append(dur)
         errors.extend(errs)
+    if trace is not None:
+        tf = args.trace.replace("{n}", str(n))
+        with open(tf, "w") as f:
+            f.write("burst,i,send,recv,inv,site\n")
+            f.writelines(",".join(str(v) for v in r) + "\n" for r in trace)
 
     ran = {}
     for inv, site in placed:
@@ -213,6 +229,7 @@ def one_n(runtime, args, n):
         "bursts_s": bursts,
         "req_per_s_bursts_2_5": statistics.median(rates[1:]) if len(rates) > 1 else rates[0],
         "req_per_s_first": rates[0],
+        "burst_epochs": burst_epochs,
         "errors": errors[:20],
         "n_errors": len(errors),
         "code_per_site": code_per_site(engines, sites, n)
@@ -243,6 +260,10 @@ def main() -> int:
     p.add_argument("--concurrent", type=int, default=16, help="client threads")
     p.add_argument("--bursts", type=int, default=5)
     p.add_argument("--timeout", type=float, default=120.0)
+    p.add_argument("--trace", default=None,
+                   help="round 9: per-request CSV of the bursts; '{n}' in the path is replaced by N")
+    p.add_argument("--load-marker", default=None,
+                   help="round 9: write <path>.n<N> when the bursts start")
     p.add_argument("--out", required=True)
     args = p.parse_args()
     args.endpoints = [e for e in args.endpoints.split(",") if e]

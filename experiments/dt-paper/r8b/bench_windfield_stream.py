@@ -171,6 +171,9 @@ def one_n(runtime, args, n, run):
     pth.start()
     t_meas = time.time() + args.warmup
     t_end = t_meas + args.seconds
+    if args.load_marker:  # round 9: samplers start when the measured window does
+        threading.Timer(args.warmup, lambda: Path(f"{args.load_marker}.n{n}").write_text(
+            f"{t_meas}\n")).start()
     probes = [[] for _ in twins]
     period = 1.0 / args.probe_hz if args.probe_hz > 0 else None
 
@@ -304,6 +307,8 @@ def main() -> int:
                         "(default 0: round 8b's rule, one step past the break)")
     p.add_argument("--shared-stream", choices=["on", "off"], default=None,
                    help="round 8c: set the session's shared_stream (#66); unset = stack default (on)")
+    p.add_argument("--load-marker", default=None,
+                   help="round 9: write <path>.n<N> when each point's measured window starts")
     p.add_argument("--out", required=True)
     args = p.parse_args()
     run = uuid.uuid4().hex[:6]

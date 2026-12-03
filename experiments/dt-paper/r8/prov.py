@@ -60,7 +60,7 @@ def provenance(experiment, harness, args=None, **extra):
         "python": platform.python_version(),
         "slurm_job": os.environ.get("SLURM_JOB_ID"),
         "harness_commit": _git("rev-parse", "HEAD"),
-        "harness_dirty": bool(_git("status", "--porcelain", "--", "experiments/dt-paper/r8", "experiments/dt-paper/r8b", "experiments/dt-paper/r8c")),
+        "harness_dirty": bool(_git("status", "--porcelain", "--", "experiments/dt-paper/r8", "experiments/dt-paper/r8b", "experiments/dt-paper/r8c", "experiments/dt-paper/r9")),
         "packages": {k: _commit(v) for k, v in DISTS.items()},
         "backend": os.environ.get("R8_BACKEND", "dragon_native"),
         "workers_per_node": os.environ.get("R8_WORKERS_PER_NODE", "default (physical cores)"),
@@ -70,6 +70,8 @@ def provenance(experiment, harness, args=None, **extra):
         "ws_compression": os.environ.get("RADICAL_ORBIT_WS_COMPRESSION", "unset (orbit default: auto)"),
         "online_run_log_level": _online_run_level(),
         "shared_stream": os.environ.get("R8C_SHARED_STREAM", "stack default"),
+        "radical_orbit_profile": os.environ.get("RADICAL_ORBIT_PROFILE", "unset"),
+        "tracer": "hoptrace" if os.environ.get("R9_HOPTRACE_DIR") else "off",
         "args": vars(args) if args is not None else None,
         **extra,
     }

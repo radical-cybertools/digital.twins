@@ -95,20 +95,32 @@ def one_n(runtime, args, n):
     lock = threading.Lock()
     stop = time.time() + args.seconds
 
+    trace = []  # round 9 (--trace): one row per request, written at the end
+
     def loop(k, dt, twin):
         mine = []
+        rows = []
+        seq = 0
         while time.time() < stop:
             t = time.perf_counter()
+            ts = time.time() if args.trace else None
+            a = None
             try:
-                ask(dt, twin, {"op": "fn", "ms": args.work_ms}, args.timeout)
+                a = ask(dt, twin, {"op": "fn", "ms": args.work_ms}, args.timeout)
             except Exception as exc:
                 fails[k] += 1
                 with lock:
                     if len(errs) < 3:
                         errs.append(f"{type(exc).__name__}: {exc}"[:200])
             mine.append(time.perf_counter() - t)
+            if args.trace:
+                a = a if isinstance(a, dict) else {}
+                rows.append((k, twin, seq, ts, time.time(), a.get("svc_t0"), a.get("svc_t1"),
+                             a.get("t0"), a.get("t1"), a.get("pid")))
+                seq += 1
         with lock:
             lats.append(mine)
+            trace.extend(rows)
 
     c0 = time.process_time()
     t_load = time.time()
@@ -140,6 +152,12 @@ def one_n(runtime, args, n):
     if rec["p99_ms_max"] and rec["p99_ms_max"] > 1000:
         reasons.append(f"worst twin p99 {rec['p99_ms_max']:.0f} ms")
     rec["break"] = "; ".join(reasons) or None
+    if args.trace:
+        tf = args.trace.replace("{n}", str(n))
+        with open(tf, "w") as f:
+            f.write("twin,twin_id,seq,send,recv,svc_t0,svc_t1,t0,t1,pid\n")
+            f.writelines(",".join("" if v is None else str(v) for v in r) + "\n" for r in trace)
+        rec["trace_file"] = tf
     for dt in dts:
         drop(dt)
     return rec
@@ -157,6 +175,9 @@ def main() -> int:
     p.add_argument("--seconds", type=float, default=20.0)
     p.add_argument("--timeout", type=float, default=120.0)
     p.add_argument("--load-marker", default=None, help="write the load start epoch to <path>.n<N>")
+    p.add_argument("--trace", default=None,
+                   help="round 9: per-request CSV (twin, seq, send/recv epochs, the answer's "
+                        "svc_t0/svc_t1/t0/t1/pid); '{n}' in the path is replaced by N")
     p.add_argument("--out", required=True)
     args = p.parse_args()
     res = {"provenance": provenance("R8-2 one engine", Path(__file__).name, args), "points": []}
