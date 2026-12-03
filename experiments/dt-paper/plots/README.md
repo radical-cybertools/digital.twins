@@ -35,6 +35,20 @@ python3 experiments/dt-paper/plots/make_figures.py --out ... --only e1-paths,e5-
 | `e5-endpoint-loss` | E5 | `r8/r8-5`; (b) also `fusion/` T6 (MATEY) |
 | `e6-windfield` | E6 | `p8/surrogate-*`, `r8/r8-e`; (a) also `fusion/` T1 (MATEY) |
 | `twins` | E2 | (a, b) `r8/r8-2` (closed loop); (c) `r9/windfield` (R9-6, `*.json.gz`, three runs), `fusion/` T5 (MATEY) |
+| `timescales` | V-B | WindField: `r8/r8-e/warm1` (answers, A100), `r9/windfield` (64 twins, CPU), `p8/surrogate-*`, `r8c/c4/update-{local,orbit}-*`, `r8/r8-e/warm*/timing-*/train-*.jsonl`; MATEY: `fusion/` T1, T2 (2 Hz), T3, T7; `fusion/stellarai-t8-campaign-72368.json` |
+| `longrun` | V-C | `e5-long/run-20261110/summary-202611{10..30}.json` (21 daily summaries) |
+| `headroom` | V-E | (a) `r9/plateau` (procP1), `r9/windfield`, `r8/r8-2` (noop-one), `r8/r8-b` (dragon_native), `r8/r8-d` (sites); (b) `r9/windfield` |
+
+`timescales`: a bar spans min to max over runs (or over all fine-tunes,
+trainings, model updates and Gkeyll runs), the marker is the median; the
+surrogate rows pool PINN and FNO in one bar with one marker per model.
+`headroom` (a): WindField's needs are constants (`WF_NEED`) from the
+paper's `tab:windfield-op`; the dark bar is the tested limit over the
+demo need (1 Hz, 5 sites, 132 B), the light extension the same over the
+real need (0.2 Hz, 4 sites, 90 B). The stream-message limits (1 MB passes,
+4 MiB frame cap) are constants from `JOURNAL-pm-20261114.md` (R8-A): that
+benchmark wrote no result file. Sessions per endpoint have no WindField
+need in that table and are not plotted.
 
 Colors are one code across figures: grey for a baseline without the DT
 (dark: the plain AsyncFlow task or bare learner; light: the hand-wired

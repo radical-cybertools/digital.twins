@@ -51,7 +51,7 @@ LABELS = {"bare": "bare AsyncFlow", "xgf": "hand-wired (xGFabric)"}
 # where a figure compares machines: one colour per resource, one marker per
 # use case (line plots), in every figure
 HW = {"B200": "#7b4fb3", "A100": DT_A, "CPU": DT_C}
-MARK = {"WindField": "o", "MATEY": "s"}
+MARK = {"WindField": "o", "MATEY": "s", "campaign": "D"}
 # the MATEY twin's results (StellarAI B200, Perlmutter A100), three runs each
 FUSION_B200 = "fusion/stellarai-reps-summary.json"
 FUSION_A100 = "fusion/perlmutter-metrics-all.json"
@@ -98,6 +98,15 @@ class Sources:
         )
         return [json.load((gzip.open if f.endswith(".gz") else open)(f, "rt"))
                 for f in files]
+
+    def lines(self, pattern):
+        """All records of the JSON-lines files matching *pattern*."""
+        files = sorted(glob.glob(os.path.join(RES, pattern)))
+        assert files, f"no results match {pattern}"
+        self.used.setdefault(self.current, []).extend(
+            os.path.relpath(f, RES) for f in files
+        )
+        return [json.loads(ln) for f in files for ln in open(f) if ln.strip()]
 
 
 SRC = Sources()
@@ -812,6 +821,372 @@ def fig_twins(fig):
                ncol=1, handlelength=1.8, borderaxespad=0.1)
 
 
+def _pct(values, q):
+    """The q-th percentile (0-100), linear interpolation."""
+    xs = sorted(values)
+    k = (len(xs) - 1) * q / 100
+    lo = int(k)
+    hi = min(lo + 1, len(xs) - 1)
+    return xs[lo] + (xs[hi] - xs[lo]) * (k - lo)
+
+
+def _windfield_r9():
+    """Round 9 R9-6 (WindField twins at 1 Hz, CPU nodes, three runs):
+    {twins: [probe p50 ms per run]}, {twins: [probe p99 ms per run]}."""
+    p50, p99 = {}, {}
+    for run in SRC.load("r9/windfield/windfield-on-r*-stack-r9-*.json.gz"):
+        for p in run["points"]:
+            if p.get("n_create_errors") or not p.get("probe"):
+                continue
+            p50.setdefault(p["twins"], []).append(p["probe"]["p50_ms"])
+            p99.setdefault(p["twins"], []).append(p["probe"]["p99_ms"])
+    return p50, p99
+
+
+def fig_timescales(fig):
+    """One runtime from milliseconds to an hour: the three twins' time
+    scales, range over runs (bar) and median (marker), by resource.
+
+    WindField: answers through the twin on an A100 node (round 8 R8-E,
+    warm1: model kept per worker, 3 runs of 20 min, PINN and FNO answers)
+    and on CPU nodes (round 9 R9-6 at 64 twins, 1 Hz, synthetic tasks at
+    WindField's measured costs, 3 runs); surrogate call in-process (P8,
+    PINN and FNO pooled, 3 repeats); model update to first use (round 8c
+    C4, local and ORBIT, CPU nodes); one training of a surrogate (R8-E,
+    PINN and FNO, 16 simulations each, both variants).  MATEY: T1, T2 at
+    2 Hz, T3, T7 (3 runs per machine).  Fusion simulation twin: the T8
+    campaign (one run, one StellarAI node)."""
+    hw_label = {"CPU": "CPU", "A100": "A100", "B200": "B200"}
+    rows = []  # (label, {hw: [seconds]}, marker) or (heading, None, None)
+
+    # ---- WindField
+    a100 = {"p50": [], "p99": []}
+    for run in SRC.load("r8/r8-e/warm1/twin-r*-stack-r8-*.json"):
+        lat = [p["latency_s"] for p in run["probes"]
+               if not p.get("error") and p.get("arch") in ("pinn", "fno")]
+        a100["p50"].append(_pct(lat, 50))
+        a100["p99"].append(_pct(lat, 99))
+    cpu50, cpu99 = _windfield_r9()
+    surr = {}  # PINN and FNO apart: one median marker per model
+    for dev, suf, hw in (("cpu", "cpu3", "CPU"), ("gpu", "dbg", "A100")):
+        for what in ("warm", "reload"):
+            surr[(hw, what)] = tuple(
+                [r[f"{what}_field_s"]["median"]
+                 for r in SRC.load(f"p8/surrogate-{m}-{dev}-r*-{suf}.json")]
+                for m in ("pinn", "fno")
+            )
+    update = [
+        p["answered"]["p50_ms"] / 1e3
+        for path in ("local", "orbit")
+        for r in SRC.load(f"r8c/c4/update-{path}-dragon-r*-stack-r8c-*.json")
+        for p in r["points"]
+    ]
+    train = [
+        t["t1"] - t["t0"]
+        for t in SRC.lines("r8/r8-e/warm*/timing-r*/train-*.jsonl")
+        if t.get("model") in ("pinn", "fno")
+    ]
+    wf = MARK["WindField"]
+    rows += [
+        ("WindField", None, None),
+        ("answer, p50", {"CPU": [v / 1e3 for v in cpu50[64]],
+                         "A100": a100["p50"]}, wf),
+        ("answer, p99", {"CPU": [v / 1e3 for v in cpu99[64]],
+                         "A100": a100["p99"]}, wf),
+        ("surrogate call, warm", {"CPU": surr[("CPU", "warm")],
+                                  "A100": surr[("A100", "warm")]}, wf),
+        ("surrogate call, reload", {"CPU": surr[("CPU", "reload")],
+                                    "A100": surr[("A100", "reload")]}, wf),
+        ("model update to first use", {"CPU": update}, wf),
+        ("training a surrogate", {"A100": train}, wf),
+    ]
+
+    # ---- MATEY (B200: StellarAI, A100: Perlmutter, 3 runs each)
+    b2 = SRC.load(FUSION_B200)[0]
+    pm = SRC.load(FUSION_A100)[0]
+
+    def t2(hz=2.0):
+        out = {"B200": ([], []), "A100": ([], [])}
+        for r in FUSION_RUNS:
+            for p in b2["T2"][r]["points"]:
+                if p["hz"] == hz:
+                    out["B200"][0].append(p["p50_ms"] / 1e3)
+                    out["B200"][1].append(p["p99_ms"] / 1e3)
+            p = pm[r]["T2"]["rates"][str(hz)]
+            out["A100"][0].append(p["p50"] / 1e3)
+            out["A100"][1].append(p["p99"] / 1e3)
+        return out
+
+    st2 = t2()
+    mt = MARK["MATEY"]
+    rows += [
+        ("MATEY", None, None),
+        ("warm answer (one call)",
+         {"B200": [b2["T1"][r]["warm_ms"] / 1e3 for r in FUSION_RUNS],
+          "A100": [pm[r]["T1"]["warm_ms"] / 1e3 for r in FUSION_RUNS]}, mt),
+        ("stream answer, p50", {k: v[0] for k, v in st2.items()}, mt),
+        ("stream answer, p99", {k: v[1] for k, v in st2.items()}, mt),
+        ("publish to first use",
+         {"B200": [v for r in FUSION_RUNS for v in b2["T3"][r]["pub_to_use_s"]],
+          "A100": [v for r in FUSION_RUNS for v in pm[r]["T3"]["pub_first_s"]]}, mt),
+        ("what-if query",
+         {"B200": [b2["T7"][r]["warm_query_s"] for r in FUSION_RUNS],
+          "A100": [pm[r]["T7"]["warm_query_s"] for r in FUSION_RUNS]}, mt),
+        ("fine-tune in the loop",
+         {"B200": [v for r in FUSION_RUNS for v in b2["T3"][r]["train_s"]],
+          "A100": [v for r in FUSION_RUNS for v in pm[r]["T3"]["train_s"]]}, mt),
+    ]
+
+    # ---- fusion simulation twin: the T8 campaign on one StellarAI node
+    camp = SRC.load("fusion/stellarai-t8-campaign-72368.json")[0]
+
+    def run_s(rec):
+        return rec["status"]["end"] - rec["status"]["start"]
+
+    recs = {r["uid"]: r for r in camp["records"]}
+    gk = [run_s(r) for r in camp["records"] if r["status"]["kind"] == "gkscan"]
+    cm = MARK["campaign"]
+    rows += [
+        ("fusion simulation twin", None, None),
+        ("M3D-C1 run", {"CPU": [run_s(recs["m3cpu"])],
+                        "B200": [run_s(recs["m3gpu"])]}, cm),
+        (f"Gkeyll run ({len(gk)})", {"B200": gk}, cm),
+        (f"campaign, {len(camp['records'])} runs", {"B200": [camp["wall_s"]]}, cm),
+    ]
+
+    ax = fig.subplots()
+    order = ("CPU", "A100", "B200")
+    ys, labels, heads = [], [], []
+    y = 0.0
+    for label, vals, mark in rows:
+        if vals is None:
+            y -= 0.35 if ys else 0.0
+            heads.append((y, label))
+            y -= 1.0
+            continue
+        present = [h for h in order if h in vals]
+        for i, h in enumerate(present):
+            yy = y + (i - (len(present) - 1) / 2) * -0.36
+            # a tuple holds groups (models): one bar, a median per group
+            groups = vals[h] if isinstance(vals[h], tuple) else (vals[h],)
+            v = [x for g in groups for x in g]
+            ax.plot([min(v), max(v)], [yy, yy], color=HW[h], linewidth=2.6,
+                    solid_capstyle="butt", alpha=0.7)
+            ax.plot([statistics.median(g) for g in groups], [yy] * len(groups),
+                    marker=mark, color=HW[h],
+                    markersize=3.2, markeredgewidth=0.4, markeredgecolor="white",
+                    linestyle="none")
+        ys.append(y)
+        labels.append(label)
+        y -= 1.0
+    for yy, label in heads:
+        ax.text(-0.02, yy, label, transform=ax.get_yaxis_transform(),
+                ha="right", va="center", fontsize=7, fontweight="bold")
+    ax.set_yticks(ys, labels, fontsize=6.5)
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(y + 0.4, 0.6)
+    ax.set_xscale("log")
+    ax.set_xticks([1e-3, 1e-2, 0.1, 1, 60, 3600],
+                  ["1 ms", "10 ms", "0.1 s", "1 s", "1 min", "1 h"])
+    ax.set_xticks([10, 600], ["", ""], minor=True)  # 10 s, 10 min: grid only
+    ax.tick_params(axis="x", which="minor", length=2)
+    ax.tick_params(axis="x", which="major", labelsize=6.5)
+    ax.set_xlim(7e-4, 6000)
+    ax.grid(axis="x", which="both", color="#dddddd", linewidth=0.5)
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    handles = [Line2D([], [], color=HW[h], linewidth=2.6, alpha=0.7,
+                      label=hw_label[h]) for h in order]
+    fig.legend(handles=handles, loc="outside upper center", ncol=3,
+               frameon=False, fontsize=6.5, handlelength=1.5)
+
+
+def fig_longrun(fig):
+    """The 21-day run (2026-11-10 to 11-30, DT service on a host outside
+    NERSC): daily p50 / p99 of the two probed twins, the daily
+    learning-endpoint loss (reported after, learning resumed after), and
+    the hourly reattaches."""
+    days = [f"e5-long/run-20261110/summary-202611{d:02d}.json" for d in range(10, 31)]
+    sums = [SRC.load(d)[0] for d in days]
+    xs = list(range(1, len(sums) + 1))
+    ax1, ax2 = fig.subplots(2, 1, sharex=True,
+                            gridspec_kw={"height_ratios": [3, 1.6]})
+    for key, label, color in (("inf", "inference twin", DT_A),
+                              ("lrn", "learning twin", DT_B)):
+        for q, style in (("p99", "-"), ("p50", "--")):
+            ax1.plot(xs, [s["probes"][key]["rtt_ms"][q] for s in sums],
+                     color=color, linestyle=style, marker="o", markersize=2,
+                     linewidth=1.0)
+    n = sum(s["probes"][k]["n"] for s in sums for k in ("inf", "lrn"))
+    ok = sum(s["probes"][k]["ok"] for s in sums for k in ("inf", "lrn"))
+    ax1.set_ylabel("answer time [ms]")
+    ax1.set_ylim(0, 80)
+    re_n = sum(s["reattach"]["n"] for s in sums)
+    re_ok = sum(s["reattach"]["ok"] for s in sums)
+    ax1.text(0.98, 0.97, f"probes answered: {ok:,} of {n:,}\n"
+             f"hourly reattaches: {re_ok} of {re_n}",
+             transform=ax1.transAxes, ha="right", va="top", fontsize=6)
+    ax1.legend(handles=[
+        Line2D([], [], color=DT_A, linewidth=1.0, label="inference twin"),
+        Line2D([], [], color=DT_B, linewidth=1.0, label="learning twin"),
+        Line2D([], [], color=BASE, linewidth=1.0, label="p99"),
+        Line2D([], [], color=BASE, linewidth=1.0, linestyle="--", label="p50"),
+    ], frameon=False, fontsize=5.5, ncol=2, loc="upper right",
+        bbox_to_anchor=(1.0, 0.80), handlelength=1.8)
+
+    # the learning endpoint is killed once a day from day 2: one marker per loss
+    lost = [(x, s["loss"]) for x, s in zip(xs, sums) if s["loss"]["kills"]]
+    for key, label, color, mark in (
+        ("detect_s", "loss reported (from kill)", BASE, "v"),
+        ("resume_s", "learning resumed (from restart)", DT_B, "o"),
+    ):
+        ax2.plot([x for x, _ in lost], [L[key]["max"] for _, L in lost],
+                 linestyle="none", marker=mark, markersize=2.5, color=color,
+                 label=label)
+    ax2.set_ylim(0, 13)
+    ax2.set_ylabel("loss [s]")
+    ax2.legend(frameon=False, fontsize=5.5, ncol=2, loc="center right",
+               bbox_to_anchor=(1.0, 0.55), handlelength=1.0, columnspacing=1.0)
+    ticks = [1, 6, 11, 16, 21]
+    ax2.set_xticks(ticks, [f"Nov {9 + t}" for t in ticks])
+    ax2.set_xlim(0.3, len(xs) + 0.7)
+
+
+# WindField's operating point, from the paper's tab:windfield-op (xGFabric
+# fix/pinn-eval: tasks/common/config.sh, service/sensor_publisher.py;
+# results/r8/r8-e/r8e-table-stack-r8-20261114.md): (conservative, generous)
+WF_NEED = {
+    "inputs": (1.0, 0.2),  # input rate, Hz: 1 Hz demo, 0.2 Hz real
+    "requests": (1.0, 0.2),  # one inference per reading, so as the rate
+    "twins": (1, 1),
+    "fanout": (16, 16),  # simulations per training
+    "sites": (5, 4),
+    "record": (132, 90),  # record size, bytes
+}
+# stream messages through ORBIT: 1 MB passes, 16 MB fails at the 4 MiB frame
+# cap (JOURNAL-pm-20261114.md, R8-A; e1-overhead/bench_streams.py --payload
+# wrote no result file)
+STREAM_OK_B = 1_000_000
+FRAME_CAP_B = 4 * 1024 * 1024
+
+
+def _crossing(pts, limit=1000.0):
+    """First N where the interpolated value crosses *limit*, or None."""
+    ns = sorted(pts)
+    for a, b in zip(ns, ns[1:]):
+        if pts[a] <= limit < pts[b]:
+            return a + (b - a) * (limit - pts[a]) / (pts[b] - pts[a])
+    return None
+
+
+def fig_headroom(fig):
+    """(a) The stack's tested limits as multiples of WindField's need, one
+    row per stress dimension; (b) WindField twins per experiment at 1 Hz
+    against p50 / p99 with the 1 s break (round 9 R9-6, three runs)."""
+    ax1, ax2 = fig.subplots(1, 2, gridspec_kw={"width_ratios": [3.2, 2]})
+
+    plateau = [
+        v["inputs_per_s"]
+        for r in SRC.load("r9/plateau/plateau-*-procP1-*-stack-r9-*.json")
+        for v in r["max_sustainable"].values()
+    ]
+    loop = [
+        max(p["req_per_s"] for p in r["points"]
+            if not (p.get("failed") or p.get("n_create_errors")))
+        for r in SRC.load("r8/r8-2/engine-noop-one-r*-stack-r8-*.json")
+    ]
+    sites = max(
+        p["n"] for r in SRC.load("r8/r8-d/sites-n*-r*-stack-r8-*.json")
+        for p in r["points"] if "error" not in p and not p.get("n_errors")
+    )
+    fanout = max(
+        p["k"] for r in SRC.load("r8/r8-b/fanout-dragon_native-*-stack-r8-*.json")
+        for p in r["points"] if not p.get("error") and not p.get("failed")
+    )
+    # twins: the largest N whose probe p99 stays under 1 s in every run, and
+    # the interpolated crossing per run
+    runs = SRC.load("r9/windfield/windfield-on-r*-stack-r9-*.json.gz")
+    per_run = [{p["twins"]: p["probe"]["p99_ms"] for p in r["points"]
+                if p.get("probe") and not p.get("n_create_errors")} for r in runs]
+    holds = max(n for n in per_run[0]
+                if all(n in pr and pr[n] < 1000 for pr in per_run))
+    cross = [_crossing(pr) for pr in per_run]
+
+    def k(v):
+        return f"{v / 1e3:.0f}k" if v >= 1e3 else f"{v:g}"
+
+    N = WF_NEED
+    # label, need text, limit text, (factor vs conservative need, vs
+    # generous need), break factor or None
+    rows = [
+        ("inputs per twin", "0.2–1/s", f"{k(min(plateau))}–{k(max(plateau))}/s",
+         (min(plateau) / N["inputs"][0], min(plateau) / N["inputs"][1]), None),
+        ("record size", "90–132 B", "1 MB",
+         (STREAM_OK_B / N["record"][0], STREAM_OK_B / N["record"][1]),
+         FRAME_CAP_B / N["record"][0]),
+        ("requests/s, closed loop", "0.2–1/s", f"{min(loop):.0f}–{max(loop):.0f}/s",
+         (min(loop) / N["requests"][0], min(loop) / N["requests"][1]), None),
+        ("twins per experiment", "1", f"{holds}",
+         (holds / N["twins"][0], holds / N["twins"][1]),
+         min(cross) / N["twins"][0]),
+        ("tasks per training burst", "16", f"{fanout}",
+         (fanout / N["fanout"][0], fanout / N["fanout"][1]), None),
+        ("sites", "4–5", f"{sites}",
+         (sites / N["sites"][0], sites / N["sites"][1]), None),
+    ]
+    ys = list(range(len(rows)))[::-1]
+    for y, (_, _, _, (lo, hi), brk) in zip(ys, rows):
+        ax1.barh(y, lo - 1, left=1, height=0.55, color=DT_A)
+        if hi > lo:
+            ax1.barh(y, hi - lo, left=lo, height=0.55, color=DT_C)
+        if brk:
+            ax1.plot([brk], [y], marker="x", color=BASE, markersize=4,
+                     markeredgewidth=1.0, linestyle="none")
+    ax1.set_yticks(ys, [f"{lab}\n{need} → {lim}" for lab, need, lim, _, _ in rows],
+                   fontsize=6)
+    ax1.tick_params(axis="y", length=0)
+    ax1.set_axisbelow(True)
+    ax1.set_xscale("log")
+    ax1.set_xlim(1, 3e5)
+    ax1.set_xticks([1, 10, 100, 1e3, 1e4, 1e5],
+                   ["1×", "10×", "100×", "1k×", "10k×", "100k×"])
+    ax1.minorticks_off()
+    ax1.grid(axis="x", color="#dddddd", linewidth=0.5)
+    ax1.grid(axis="y", visible=False)
+    ax1.set_xlabel("tested limit / WindField's need")
+    ax1.set_title("(a) headroom")
+    ax1.legend(handles=[
+        plt.Rectangle((0, 0), 1, 1, color=DT_A, label="holds, vs demo need"),
+        plt.Rectangle((0, 0), 1, 1, color=DT_C, label="vs real need"),
+        Line2D([], [], marker="x", color=BASE, linestyle="none", markersize=4,
+               label="breaks"),
+    ], frameon=False, fontsize=5.5, loc="lower right", handlelength=1.2,
+        borderaxespad=0.1)
+
+    p50, p99 = _windfield_r9()
+    for pts, style, label in ((p50, "--", "p50"), (p99, "-", "p99")):
+        ns = sorted(pts)
+        st = [spread(pts[n]) for n in ns]
+        ax2.errorbar(ns, [v[0] for v in st],
+                     yerr=[[v[1] for v in st], [v[2] for v in st]],
+                     color=HW["CPU"], linestyle=style, marker=MARK["WindField"],
+                     markersize=3, linewidth=1.2, elinewidth=0.6, capsize=1.5)
+    ax2.axhline(1000, color=BASE_LIGHT, linestyle=":", linewidth=1.0)
+    ax2.text(ns[-1], 940, "break: 1 s", fontsize=6, color=BASE, ha="right",
+             va="top")
+    ax2.set_xticks(ns, [str(n) for n in ns], fontsize=6)
+    ax2.set_ylim(0, 2400)
+    ax2.set_xlabel("WindField twins at 1 Hz, one experiment")
+    ax2.set_ylabel("answer time [ms]")
+    ax2.set_title("(b) twins per experiment")
+    ax2.legend(handles=[
+        Line2D([], [], color=HW["CPU"], marker=MARK["WindField"], markersize=3,
+               linewidth=1.2, label="p99"),
+        Line2D([], [], color=HW["CPU"], marker=MARK["WindField"], markersize=3,
+               linewidth=1.2, linestyle="--", label="p50"),
+    ], frameon=False, fontsize=6, loc="upper left", handlelength=2.0)
+
+
 # figures whose results are not in yet: rendered only with --only
 PENDING = {}
 
@@ -829,6 +1204,9 @@ FIGURES = {
     "e6-windfield": (fig_e6, 2.2, "wide"),
     "sites": (fig_sites, 1.9, "col"),
     "twins": (fig_twins, 2.2, "wide"),
+    "timescales": (fig_timescales, 3.7, "col"),
+    "longrun": (fig_longrun, 2.4, "col"),
+    "headroom": (fig_headroom, 2.3, "wide"),
 }
 
 
