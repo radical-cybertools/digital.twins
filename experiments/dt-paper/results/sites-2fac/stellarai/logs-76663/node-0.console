@@ -1,0 +1,1747 @@
+affinity pid 3983834's current affinity list: 16,17,24-29
+INFO Log level: DEBUG_9; log file: /scratch/gpfs/GENAPI/amerzky/dt-sites/run/logs-76663/endpoint-sai_s0.log
+INFO [PluginHost] Discovered external plugin: dt
+INFO [PluginHost] Loading plugins: ['queue_info', 'sysinfo', 'staging', 'rhapsody', 'globus']
+INFO [PluginHost] Loaded plugin: queue_info
+INFO [PluginHost] Loaded plugin: sysinfo
+INFO [PluginHost] Loaded plugin: staging
+INFO [PluginHost] Loaded plugin: rhapsody
+INFO [PluginHost] Loaded plugin: globus
+INFO Starting ORBIT endpoint (https://127.0.0.1:18013)
+INFO [Runtime] ws_compression=auto: connect 0.2 ms (threshold 10.0 ms) -> deflate off
+INFO [Runtime] registered as 'sai_s0' (role=endpoint, plugins=['queue_info', 'sysinfo', 'staging', 'rhapsody', 'globus'])
+INFO [rhapsody] Registered session session.978bf0c8
+INFO connecting to infrastructure from 3983915
+INFO debug entry hooked
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.39 s
+INFO Telemetry checkpoint file: telemetry-output/session.978bf0c8.1796346251.telemetry.jsonl
+INFO [session.978bf0c8] Session initialization complete
+INFO [sysinfo] Registered session session.30501ddc (owner=rhapsody.6b12b80e.inference)
+INFO [sysinfo] Unregistered session session.30501ddc
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 9 tasks
+INFO {
+    "session_id": "session.978bf0c8",
+    "duration_seconds": 22.640969,
+    "tasks": {
+        "submitted": 623,
+        "completed": 623,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 410.93857,
+        "mean_seconds": 0.659612,
+        "min_seconds": 0.120993,
+        "max_seconds": 1.20696
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.0,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.978bf0c8
+INFO [rhapsody] Registered session session.6b9eb0ec
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.30 s
+INFO Telemetry checkpoint file: telemetry-output/session.6b9eb0ec.1796346275.telemetry.jsonl
+INFO [session.6b9eb0ec] Session initialization complete
+INFO [sysinfo] Registered session session.8744abd9 (owner=rhapsody.1eadc578.inference)
+INFO [sysinfo] Unregistered session session.8744abd9
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 62 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 7 tasks
+INFO {
+    "session_id": "session.6b9eb0ec",
+    "duration_seconds": 22.338605,
+    "tasks": {
+        "submitted": 623,
+        "completed": 623,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 414.559692,
+        "mean_seconds": 0.665425,
+        "min_seconds": 0.121047,
+        "max_seconds": 1.252636
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.0,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 23952.0,
+            "net_recv_bytes": 17406.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.6b9eb0ec
+INFO [rhapsody] Registered session session.1bb9e40e
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.25 s
+INFO Telemetry checkpoint file: telemetry-output/session.1bb9e40e.1796346300.telemetry.jsonl
+INFO [session.1bb9e40e] Session initialization complete
+INFO [sysinfo] Registered session session.23a69807 (owner=rhapsody.967bbe80.inference)
+INFO [sysinfo] Unregistered session session.23a69807
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 6 tasks
+INFO {
+    "session_id": "session.1bb9e40e",
+    "duration_seconds": 22.741439,
+    "tasks": {
+        "submitted": 623,
+        "completed": 623,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 414.537042,
+        "mean_seconds": 0.665389,
+        "min_seconds": 0.120957,
+        "max_seconds": 1.20061
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 80.0,
+            "net_recv_bytes": 80.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.1bb9e40e
+INFO [rhapsody] Registered session session.96d42dd7
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.97 s
+INFO Telemetry checkpoint file: telemetry-output/session.96d42dd7.1796348691.telemetry.jsonl
+INFO [session.96d42dd7] Session initialization complete
+INFO [sysinfo] Registered session session.4b2244e4 (owner=rhapsody.6519f92a.site_1)
+INFO [sysinfo] Unregistered session session.4b2244e4
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 5 tasks
+INFO {
+    "session_id": "session.96d42dd7",
+    "duration_seconds": 34.211697,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 92.664519,
+        "mean_seconds": 0.152409,
+        "min_seconds": 0.120976,
+        "max_seconds": 0.316613
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.8,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.96d42dd7
+INFO [rhapsody] Registered session session.ea55998b
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.25 s
+INFO Telemetry checkpoint file: telemetry-output/session.ea55998b.1796348727.telemetry.jsonl
+INFO [session.ea55998b] Session initialization complete
+INFO [sysinfo] Registered session session.0cd9491f (owner=rhapsody.5f6c18b1.site_1)
+INFO [sysinfo] Unregistered session session.0cd9491f
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 27 tasks
+INFO Successfully submitted 24 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 7 tasks
+INFO {
+    "session_id": "session.ea55998b",
+    "duration_seconds": 27.643069,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 459.858578,
+        "mean_seconds": 0.756346,
+        "min_seconds": 0.121065,
+        "max_seconds": 1.257426
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.8,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 52.0,
+            "net_recv_bytes": 52.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.ea55998b
+INFO [rhapsody] Registered session session.f795cece
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.27 s
+INFO Telemetry checkpoint file: telemetry-output/session.f795cece.1796348757.telemetry.jsonl
+INFO [session.f795cece] Session initialization complete
+INFO [sysinfo] Registered session session.a4cd79df (owner=rhapsody.5d3c3c0e.site_1)
+INFO [sysinfo] Unregistered session session.a4cd79df
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 4 tasks
+INFO {
+    "session_id": "session.f795cece",
+    "duration_seconds": 31.124779,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 91.716063,
+        "mean_seconds": 0.150849,
+        "min_seconds": 0.120914,
+        "max_seconds": 0.330143
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.8,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.f795cece
+INFO [rhapsody] Registered session session.488e615f
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.488e615f.1796348790.telemetry.jsonl
+INFO [session.488e615f] Session initialization complete
+INFO [sysinfo] Registered session session.28c5994e (owner=rhapsody.9a06b4a7.site_1)
+INFO [sysinfo] Unregistered session session.28c5994e
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 6 tasks
+INFO {
+    "session_id": "session.488e615f",
+    "duration_seconds": 27.777482,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 479.168964,
+        "mean_seconds": 0.788107,
+        "min_seconds": 0.12139,
+        "max_seconds": 1.263859
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.488e615f
+INFO [rhapsody] Registered session session.0f0b0175
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.25 s
+INFO Telemetry checkpoint file: telemetry-output/session.0f0b0175.1796348820.telemetry.jsonl
+INFO [session.0f0b0175] Session initialization complete
+INFO [sysinfo] Registered session session.09c9ecb4 (owner=rhapsody.246a9e37.site_1)
+INFO [sysinfo] Unregistered session session.09c9ecb4
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 2 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 6 tasks
+INFO {
+    "session_id": "session.0f0b0175",
+    "duration_seconds": 31.221262,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 91.423246,
+        "mean_seconds": 0.150367,
+        "min_seconds": 0.120992,
+        "max_seconds": 0.325371
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.0,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.0f0b0175
+INFO [rhapsody] Registered session session.b631dd73
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.b631dd73.1796348854.telemetry.jsonl
+INFO [session.b631dd73] Session initialization complete
+INFO [sysinfo] Registered session session.be75247c (owner=rhapsody.8b57879c.site_1)
+INFO [sysinfo] Unregistered session session.be75247c
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 35 tasks
+INFO Successfully submitted 21 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 21 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 6 tasks
+INFO {
+    "session_id": "session.b631dd73",
+    "duration_seconds": 28.601811,
+    "tasks": {
+        "submitted": 608,
+        "completed": 608,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 473.888293,
+        "mean_seconds": 0.779422,
+        "min_seconds": 0.121009,
+        "max_seconds": 1.363693
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.7,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 19358.0,
+            "net_recv_bytes": 2994.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.b631dd73
+INFO [rhapsody] Registered session session.33df7cbd
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.29 s
+INFO Telemetry checkpoint file: telemetry-output/session.33df7cbd.1796349121.telemetry.jsonl
+INFO [session.33df7cbd] Session initialization complete
+INFO [sysinfo] Registered session session.04476706 (owner=rhapsody.7a42de30.site_1)
+INFO [sysinfo] Unregistered session session.04476706
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 4 tasks
+INFO {
+    "session_id": "session.33df7cbd",
+    "duration_seconds": 39.445193,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 92.572303,
+        "mean_seconds": 0.15276,
+        "min_seconds": 0.121012,
+        "max_seconds": 0.337742
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.1,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 184.0,
+            "net_recv_bytes": 184.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.33df7cbd
+INFO [rhapsody] Registered session session.369448d8
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.369448d8.1796349162.telemetry.jsonl
+INFO [session.369448d8] Session initialization complete
+INFO [sysinfo] Registered session session.cadefbb7 (owner=rhapsody.58e486ac.site_1)
+INFO [sysinfo] Unregistered session session.cadefbb7
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 23 tasks
+INFO Successfully submitted 18 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 44 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 18 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 20 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 18 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 15 tasks
+INFO {
+    "session_id": "session.369448d8",
+    "duration_seconds": 35.954467,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 362.552129,
+        "mean_seconds": 0.598271,
+        "min_seconds": 0.121041,
+        "max_seconds": 1.076178
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 132.0,
+            "net_recv_bytes": 132.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.369448d8
+INFO [rhapsody] Registered session session.e57dc534
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.e57dc534.1796349200.telemetry.jsonl
+INFO [session.e57dc534] Session initialization complete
+INFO [sysinfo] Registered session session.220367ec (owner=rhapsody.d86dd207.site_1)
+INFO [sysinfo] Unregistered session session.220367ec
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 5 tasks
+INFO {
+    "session_id": "session.e57dc534",
+    "duration_seconds": 40.843218,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 95.393376,
+        "mean_seconds": 0.157415,
+        "min_seconds": 0.120934,
+        "max_seconds": 0.362708
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.8,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 132.0,
+            "net_recv_bytes": 132.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.e57dc534
+INFO [rhapsody] Registered session session.1b81ec97
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.1b81ec97.1796349244.telemetry.jsonl
+INFO [session.1b81ec97] Session initialization complete
+INFO [sysinfo] Registered session session.569bc36c (owner=rhapsody.3372afa9.site_1)
+INFO [sysinfo] Unregistered session session.569bc36c
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 30 tasks
+INFO Successfully submitted 39 tasks
+INFO Successfully submitted 46 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 43 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 36 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 34 tasks
+INFO Successfully submitted 34 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 10 tasks
+INFO {
+    "session_id": "session.1b81ec97",
+    "duration_seconds": 37.696923,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 273.694401,
+        "mean_seconds": 0.451641,
+        "min_seconds": 0.120943,
+        "max_seconds": 0.914338
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 132.0,
+            "net_recv_bytes": 132.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.1b81ec97
+INFO [rhapsody] Registered session session.48e3199e
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.48e3199e.1796349284.telemetry.jsonl
+INFO [session.48e3199e] Session initialization complete
+INFO [sysinfo] Registered session session.79f1da0b (owner=rhapsody.f5e02b55.site_1)
+INFO [sysinfo] Unregistered session session.79f1da0b
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 3 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 8 tasks
+INFO Successfully submitted 9 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 2 tasks
+INFO {
+    "session_id": "session.48e3199e",
+    "duration_seconds": 38.911941,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 91.318098,
+        "mean_seconds": 0.15069,
+        "min_seconds": 0.120966,
+        "max_seconds": 0.3436
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.1,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.48e3199e
+INFO [rhapsody] Registered session session.42530884
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.25 s
+INFO Telemetry checkpoint file: telemetry-output/session.42530884.1796349325.telemetry.jsonl
+INFO [session.42530884] Session initialization complete
+INFO [sysinfo] Registered session session.0e9d2b0a (owner=rhapsody.6701cdcf.site_1)
+INFO [sysinfo] Unregistered session session.0e9d2b0a
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 47 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 6 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 41 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 22 tasks
+INFO Successfully submitted 5 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 31 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 44 tasks
+INFO Successfully submitted 33 tasks
+INFO Successfully submitted 35 tasks
+INFO Successfully submitted 7 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 44 tasks
+INFO Successfully submitted 25 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 21 tasks
+INFO {
+    "session_id": "session.42530884",
+    "duration_seconds": 35.880511,
+    "tasks": {
+        "submitted": 606,
+        "completed": 606,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 297.666973,
+        "mean_seconds": 0.4912,
+        "min_seconds": 0.120988,
+        "max_seconds": 0.979683
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.42530884
+INFO [rhapsody] Registered session session.baeda294
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.25 s
+INFO Telemetry checkpoint file: telemetry-output/session.baeda294.1796349373.telemetry.jsonl
+INFO [session.baeda294] Session initialization complete
+INFO [sysinfo] Registered session session.330b456b (owner=rhapsody.6bdbb1b7.site_1)
+INFO [sysinfo] Unregistered session session.330b456b
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 33 tasks
+INFO Successfully submitted 26 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 22 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 18 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 17 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 11 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 4 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 63 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 10 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 12 tasks
+INFO Successfully submitted 4 tasks
+INFO {
+    "session_id": "session.baeda294",
+    "duration_seconds": 36.294644,
+    "tasks": {
+        "submitted": 1444,
+        "completed": 1444,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 1661.617969,
+        "mean_seconds": 1.150705,
+        "min_seconds": 0.120885,
+        "max_seconds": 1.86152
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 17.9,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 0.0,
+            "net_recv_bytes": 0.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.baeda294
+INFO [rhapsody] Registered session session.2d8e188a
+INFO DragonNativeExecutionBackend: 8 workers on 1 node(s), started in 0.26 s
+INFO Telemetry checkpoint file: telemetry-output/session.2d8e188a.1796349444.telemetry.jsonl
+INFO [session.2d8e188a] Session initialization complete
+INFO [sysinfo] Registered session session.9ca0c96a (owner=rhapsody.662422c6.site_1)
+INFO [sysinfo] Unregistered session session.9ca0c96a
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 48 tasks
+INFO Successfully submitted 32 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 22 tasks
+INFO Successfully submitted 38 tasks
+INFO Successfully submitted 32 tasks
+INFO Successfully submitted 33 tasks
+INFO Successfully submitted 49 tasks
+INFO Successfully submitted 48 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 30 tasks
+INFO Successfully submitted 23 tasks
+INFO Successfully submitted 22 tasks
+INFO Successfully submitted 15 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 32 tasks
+INFO Successfully submitted 44 tasks
+INFO Successfully submitted 37 tasks
+INFO Successfully submitted 32 tasks
+INFO Successfully submitted 35 tasks
+INFO Successfully submitted 27 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 26 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 25 tasks
+INFO Successfully submitted 26 tasks
+INFO Successfully submitted 28 tasks
+INFO Successfully submitted 30 tasks
+INFO Successfully submitted 16 tasks
+INFO Successfully submitted 20 tasks
+INFO Successfully submitted 18 tasks
+INFO Successfully submitted 14 tasks
+INFO Successfully submitted 13 tasks
+INFO Successfully submitted 1 tasks
+INFO Successfully submitted 44 tasks
+INFO Successfully submitted 52 tasks
+INFO Successfully submitted 45 tasks
+INFO Successfully submitted 40 tasks
+INFO Successfully submitted 26 tasks
+INFO Successfully submitted 34 tasks
+INFO Successfully submitted 24 tasks
+INFO Successfully submitted 25 tasks
+INFO Successfully submitted 21 tasks
+INFO Successfully submitted 24 tasks
+INFO Successfully submitted 24 tasks
+INFO Successfully submitted 29 tasks
+INFO Successfully submitted 19 tasks
+INFO Successfully submitted 35 tasks
+INFO Successfully submitted 37 tasks
+INFO {
+    "session_id": "session.2d8e188a",
+    "duration_seconds": 44.458515,
+    "tasks": {
+        "submitted": 1444,
+        "completed": 1444,
+        "failed": 0,
+        "canceled": 0,
+        "running": 0
+    },
+    "duration": {
+        "total_seconds": 1157.029955,
+        "mean_seconds": 0.801267,
+        "min_seconds": 0.12141,
+        "max_seconds": 1.503955
+    },
+    "resources": {
+        "dragon_native/sai-n04n14": {
+            "backend": "dragon_native",
+            "node_id": "sai-n04n14",
+            "cpu_percent": 18.0,
+            "memory_percent": 19.2,
+            "gpu_percent": null,
+            "disk_read_bytes": 0.0,
+            "disk_write_bytes": 0.0,
+            "net_sent_bytes": 132.0,
+            "net_recv_bytes": 132.0
+        }
+    }
+}
+INFO Shutting down DragonNativeExecutionBackend
+INFO DragonNativeExecutionBackend shutdown complete
+INFO [rhapsody] Unregistered session session.2d8e188a
+safe-proc: TERM 2 descendant(s) of root 3983846
+safe-proc: TERM 1 descendant(s) of root 3983846
+safe-proc: TERM 1 descendant(s) of root 3983838

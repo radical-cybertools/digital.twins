@@ -1,0 +1,163 @@
+{
+  "provenance": {
+    "experiment": "E3 portability: one twin on N sites",
+    "harness": "bench_sites.py",
+    "time": "2026-12-04T02:57:24+0100",
+    "host": "three",
+    "python": "3.12.3",
+    "digital_twins_commit": null,
+    "digital_twins_dirty": false,
+    "slurm_job": null,
+    "args": {
+      "broker": "https://127.0.0.1:8010",
+      "endpoints": [
+        "pm_s0",
+        "sai_s0",
+        "pm_s1",
+        "sai_s1",
+        "pm_s2",
+        "sai_s2",
+        "pm_s3",
+        "sai_s3"
+      ],
+      "n": "8",
+      "layout": "spread",
+      "work_ms": 120.0,
+      "work": "cpu",
+      "seq": 5,
+      "tasks": 3840,
+      "concurrent": 512,
+      "bursts": 3,
+      "timeout": 120.0,
+      "out": "/home/merzky/dt-sites/run/res/20261204T014448Z/mix8L-c512-r1.json"
+    },
+    "r8": "unavailable: No module named 'prov'"
+  },
+  "work_model": "cpu",
+  "points": [
+    {
+      "n": 8,
+      "layout": "spread",
+      "engines": {
+        "inference": {
+          "endpoint_name": "pm_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_1": {
+          "endpoint_name": "sai_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_2": {
+          "endpoint_name": "pm_s1",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_3": {
+          "endpoint_name": "sai_s1",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_4": {
+          "endpoint_name": "pm_s2",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_5": {
+          "endpoint_name": "sai_s2",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_6": {
+          "endpoint_name": "pm_s3",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_7": {
+          "endpoint_name": "sai_s3",
+          "backends": [
+            "dragon_native"
+          ]
+        }
+      },
+      "sites": [
+        null,
+        "site_1",
+        "site_2",
+        "site_3",
+        "site_4",
+        "site_5",
+        "site_6",
+        "site_7"
+      ],
+      "expected_endpoint": [
+        "pm_s0",
+        "sai_s0",
+        "pm_s1",
+        "sai_s1",
+        "pm_s2",
+        "sai_s2",
+        "pm_s3",
+        "sai_s3"
+      ],
+      "ran_on": {
+        "0": {
+          "pm_s0": 1444
+        },
+        "1": {
+          "sai_s0": 1444
+        },
+        "2": {
+          "pm_s1": 1444
+        },
+        "3": {
+          "sai_s1": 1444
+        },
+        "4": {
+          "pm_s2": 1444
+        },
+        "5": {
+          "sai_s2": 1443
+        },
+        "6": {
+          "pm_s3": 1443
+        },
+        "7": {
+          "sai_s3": 1443
+        }
+      },
+      "placement_ok": true,
+      "ready_s": 13.629487037658691,
+      "seq_p50_ms": 302.54384316504,
+      "bursts_s": [
+        9.862537613138556,
+        9.520854195579886,
+        9.736556444317102
+      ],
+      "req_per_s_bursts_2_5": 398.8575523316215,
+      "req_per_s_first": 389.35212727447293,
+      "errors": [],
+      "n_errors": 0,
+      "code_per_site": {
+        "engine_config_entry": {
+          "site_7": {
+            "endpoint_name": "sai_s3",
+            "backends": [
+              "dragon_native"
+            ]
+          }
+        },
+        "agent_sites_entry": "site_7",
+        "lines": 2
+      }
+    }
+  ]
+}

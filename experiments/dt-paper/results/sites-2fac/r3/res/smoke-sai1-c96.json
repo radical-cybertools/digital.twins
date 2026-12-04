@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "experiment": "E3 portability: one twin on N sites",
+    "harness": "bench_sites.py",
+    "time": "2026-12-04T02:01:51+0100",
+    "host": "three",
+    "python": "3.12.3",
+    "digital_twins_commit": null,
+    "digital_twins_dirty": false,
+    "slurm_job": null,
+    "args": {
+      "broker": "https://127.0.0.1:8010",
+      "endpoints": [
+        "sai_s0"
+      ],
+      "n": "1",
+      "layout": "spread",
+      "work_ms": 120.0,
+      "work": "cpu",
+      "seq": 10,
+      "tasks": 480,
+      "concurrent": 96,
+      "bursts": 3,
+      "timeout": 120.0,
+      "out": "../res/smoke-sai1-c96.json"
+    },
+    "r8": "unavailable: No module named 'prov'"
+  },
+  "work_model": "cpu",
+  "points": [
+    {
+      "n": 1,
+      "layout": "spread",
+      "engines": {
+        "inference": {
+          "endpoint_name": "sai_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        }
+      },
+      "sites": [
+        null
+      ],
+      "expected_endpoint": [
+        "sai_s0"
+      ],
+      "ran_on": {
+        "0": {
+          "sai_s0": 1453
+        }
+      },
+      "placement_ok": true,
+      "ready_s": 2.6010468006134033,
+      "seq_p50_ms": 320.65377570688725,
+      "bursts_s": [
+        9.57473031245172,
+        9.420579135417938,
+        9.424170849844813
+      ],
+      "req_per_s_bursts_2_5": 50.94257210226387,
+      "req_per_s_first": 50.131960309709285,
+      "errors": [],
+      "n_errors": 0,
+      "code_per_site": null
+    }
+  ]
+}

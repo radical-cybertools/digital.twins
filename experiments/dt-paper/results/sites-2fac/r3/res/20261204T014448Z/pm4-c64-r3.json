@@ -1,0 +1,117 @@
+{
+  "provenance": {
+    "experiment": "E3 portability: one twin on N sites",
+    "harness": "bench_sites.py",
+    "time": "2026-12-04T02:50:00+0100",
+    "host": "three",
+    "python": "3.12.3",
+    "digital_twins_commit": null,
+    "digital_twins_dirty": false,
+    "slurm_job": null,
+    "args": {
+      "broker": "https://127.0.0.1:8010",
+      "endpoints": [
+        "pm_s0",
+        "pm_s1",
+        "pm_s2",
+        "pm_s3"
+      ],
+      "n": "4",
+      "layout": "spread",
+      "work_ms": 120.0,
+      "work": "cpu",
+      "seq": 20,
+      "tasks": 480,
+      "concurrent": 64,
+      "bursts": 5,
+      "timeout": 120.0,
+      "out": "/home/merzky/dt-sites/run/res/20261204T014448Z/pm4-c64-r3.json"
+    },
+    "r8": "unavailable: No module named 'prov'"
+  },
+  "work_model": "cpu",
+  "points": [
+    {
+      "n": 4,
+      "layout": "spread",
+      "engines": {
+        "inference": {
+          "endpoint_name": "pm_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_1": {
+          "endpoint_name": "pm_s1",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_2": {
+          "endpoint_name": "pm_s2",
+          "backends": [
+            "dragon_native"
+          ]
+        },
+        "site_3": {
+          "endpoint_name": "pm_s3",
+          "backends": [
+            "dragon_native"
+          ]
+        }
+      },
+      "sites": [
+        null,
+        "site_1",
+        "site_2",
+        "site_3"
+      ],
+      "expected_endpoint": [
+        "pm_s0",
+        "pm_s1",
+        "pm_s2",
+        "pm_s3"
+      ],
+      "ran_on": {
+        "0": {
+          "pm_s0": 608
+        },
+        "1": {
+          "pm_s1": 608
+        },
+        "2": {
+          "pm_s2": 608
+        },
+        "3": {
+          "pm_s3": 608
+        }
+      },
+      "placement_ok": true,
+      "ready_s": 6.778771638870239,
+      "seq_p50_ms": 299.628178589046,
+      "bursts_s": [
+        3.3640493880957365,
+        3.336017519235611,
+        3.3418592140078545,
+        3.297470048069954,
+        3.38087797164917
+      ],
+      "req_per_s_bursts_2_5": 143.75837904546154,
+      "req_per_s_first": 142.68518223857296,
+      "errors": [],
+      "n_errors": 0,
+      "code_per_site": {
+        "engine_config_entry": {
+          "site_3": {
+            "endpoint_name": "pm_s3",
+            "backends": [
+              "dragon_native"
+            ]
+          }
+        },
+        "agent_sites_entry": "site_3",
+        "lines": 2
+      }
+    }
+  ]
+}

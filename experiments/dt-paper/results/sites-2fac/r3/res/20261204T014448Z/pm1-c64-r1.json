@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "experiment": "E3 portability: one twin on N sites",
+    "harness": "bench_sites.py",
+    "time": "2026-12-04T02:50:57+0100",
+    "host": "three",
+    "python": "3.12.3",
+    "digital_twins_commit": null,
+    "digital_twins_dirty": false,
+    "slurm_job": null,
+    "args": {
+      "broker": "https://127.0.0.1:8010",
+      "endpoints": [
+        "pm_s0"
+      ],
+      "n": "1",
+      "layout": "spread",
+      "work_ms": 120.0,
+      "work": "cpu",
+      "seq": 20,
+      "tasks": 120,
+      "concurrent": 64,
+      "bursts": 5,
+      "timeout": 120.0,
+      "out": "/home/merzky/dt-sites/run/res/20261204T014448Z/pm1-c64-r1.json"
+    },
+    "r8": "unavailable: No module named 'prov'"
+  },
+  "work_model": "cpu",
+  "points": [
+    {
+      "n": 1,
+      "layout": "spread",
+      "engines": {
+        "inference": {
+          "endpoint_name": "pm_s0",
+          "backends": [
+            "dragon_native"
+          ]
+        }
+      },
+      "sites": [
+        null
+      ],
+      "expected_endpoint": [
+        "pm_s0"
+      ],
+      "ran_on": {
+        "0": {
+          "pm_s0": 623
+        }
+      },
+      "placement_ok": true,
+      "ready_s": 2.4253315925598145,
+      "seq_p50_ms": 294.8565063998103,
+      "bursts_s": [
+        2.182810962200165,
+        2.17961441911757,
+        2.1815291196107864,
+        2.179278874769807,
+        2.177791414782405
+      ],
+      "req_per_s_bursts_2_5": 55.059847819342906,
+      "req_per_s_first": 54.97498504361824,
+      "errors": [],
+      "n_errors": 0,
+      "code_per_site": null
+    }
+  ]
+}
