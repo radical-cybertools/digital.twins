@@ -1187,6 +1187,36 @@ def fig_headroom(fig):
     ], frameon=False, fontsize=6, loc="upper left", handlelength=2.0)
 
 
+DRIFT_SHIFT = 168  # reading at which the wind direction flips (README.md)
+
+
+def fig_drift(fig):
+    """Drift reaction (laptop, simplified WindField graph, 3 seeds): the
+    rolling answer error around an abrupt 180 degree wind shift, for a twin
+    that retrains on a fixed 16-reading cadence and one that retrains when
+    its answer error crosses a threshold. Median over seeds, band min-max."""
+    raw = SRC.load("drift/drift-laptop-20261202.json")[0]
+    ax = fig.subplots()
+    for mode, label, color in (("paper", "fixed cadence", BASE),
+                               ("drift", "retrain on drift", DT_A)):
+        runs = [r for r in raw["runs"] if r["mode"] == mode]
+        per = [dict(r["rolling_error"]) for r in runs]
+        xs = sorted(set.intersection(*[set(int(k) for k in p) for p in per]))
+        xs = [x for x in xs if DRIFT_SHIFT - 20 <= x <= DRIFT_SHIFT + 60]
+        vals = [[p[x] for p in per] for x in xs]
+        rel = [x - DRIFT_SHIFT for x in xs]
+        ax.fill_between(rel, [min(v) for v in vals], [max(v) for v in vals],
+                        color=color, alpha=0.18, linewidth=0)
+        ax.plot(rel, [statistics.median(v) for v in vals], color=color,
+                linewidth=1.1, label=label)
+    ax.axvline(0, color="#c0392b", linestyle=":", linewidth=1.0)
+    ax.text(0.8, ax.get_ylim()[1] * 0.92, "wind shift", color="#c0392b",
+            fontsize=6, va="top")
+    ax.set_xlabel("time after the shift [s] (1 reading/s)")
+    ax.set_ylabel("answer error [m/s]")
+    ax.legend(frameon=False, loc="upper right")
+
+
 # figures whose results are not in yet: rendered only with --only
 PENDING = {}
 
@@ -1207,6 +1237,7 @@ FIGURES = {
     "timescales": (fig_timescales, 3.7, "col"),
     "longrun": (fig_longrun, 2.4, "col"),
     "headroom": (fig_headroom, 2.3, "wide"),
+    "drift": (fig_drift, 1.6, "col"),
 }
 
 
