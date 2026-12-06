@@ -34,7 +34,7 @@ nearest-rank over all answered probes of a run (R8-E's method).
 
 - Every answer within 1 s; max 0.84 s, a synchronous first load of a model
   on a worker (reload about 0.5 s plus the field).
-- 41 of 806 model answers (5 %) used the previous model of the same kind
+- 41 of 935 model answers (4 %) used the previous model of the same kind
   for one answer while the new one loaded on that worker.
 - FNO answers p50 150-159 ms, PINN 37-45 ms; before the first model ("na")
   about 11 ms.
