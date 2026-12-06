@@ -79,6 +79,9 @@ if [ "${1:-}" = _inner ]; then
     N0=$(hostname -s)
     export RADICAL_ORBIT_BROKER_URL=$BROKER
     export PYTHONPATH=$STACK/radical.orbit/src:$STACK/rhapsody/src:$STACK/digital.twins/src:$STACK/radical.asyncflow/src:$STACK/ROSE:$XGF_DIR
+    # r11_client.py imports pool_loss (e5-persistence/pool); in the pool-pm
+    # stack checkout, not on this harness branch
+    export PYTHONPATH=$PYTHONPATH:$STACK/digital.twins/experiments/dt-paper/e5-persistence/pool
     export DT_STREAM_BACKEND=orbit
     touch "$RUN/stamp"
     export HOME=$RUN/home
