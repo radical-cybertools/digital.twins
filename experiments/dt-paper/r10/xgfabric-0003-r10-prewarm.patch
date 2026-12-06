@@ -1,8 +1,8 @@
 From 10ac20efa20682eb1d627dbd09fbb4c65772283b Mon Sep 17 00:00:00 2001
 From: Andre Merzky <noreply@localhost>
 Date: Sun, 6 Dec 2026 11:40:01 +0100
-Subject: [PATCH] r10 (local, not pushed): pre-warm pool workers, answer with
- the held model while a new one loads (R10_PREWARM=1)
+Subject: [PATCH 1/2] r10 (local, not pushed): pre-warm pool workers, answer
+ with the held model while a new one loads (R10_PREWARM=1)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
@@ -376,6 +376,40 @@ index ad6ec39..2aeaa9f 100644
          runtime.start_investigator(self.fno)
          runtime.start_investigator(self.pinn)
          runtime.start_investigator(self.pcr)
+-- 
+2.53.0
+
+
+From ef1615ae19a2a1b0c1199a8bebc61c600c1bdef9 Mon Sep 17 00:00:00 2001
+From: Andre Merzky <noreply@localhost>
+Date: Sun, 6 Dec 2026 11:59:03 +0100
+Subject: [PATCH 2/2] r10: import the task modules with importlib (lazy package
+ __getattr__ recursion)
+
+---
+ tasks/common/r10.py | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/tasks/common/r10.py b/tasks/common/r10.py
+index fa15493..b0f9c5b 100644
+--- a/tasks/common/r10.py
++++ b/tasks/common/r10.py
+@@ -44,10 +44,13 @@ def on() -> bool:
+ 
+ def _loaders():
+     # importing the task modules registers their loaders (and pulls TF)
++    # importlib, not `from ..do_fno import main`: the task packages define a
++    # lazy PEP 562 __getattr__ that recurses on the from-import
++    import importlib
+     if "fno" not in LOADERS:
+-        from ..do_fno import main as _fno  # noqa: F401
++        importlib.import_module("..do_fno.main", __package__)
+     if "pinn" not in LOADERS:
+-        from ..do_pinn import main as _pinn  # noqa: F401
++        importlib.import_module("..do_pinn.main", __package__)
+ 
+ 
+ def _evict(kind):
 -- 
 2.53.0
 
