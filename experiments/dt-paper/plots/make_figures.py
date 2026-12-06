@@ -847,8 +847,8 @@ def fig_timescales(fig):
     """One runtime from milliseconds to an hour: the three twins' time
     scales, range over runs (bar) and median (marker), by resource.
 
-    WindField: answers through the twin on an A100 node (round 8 R8-E,
-    warm1: model kept per worker, 3 runs of 20 min, PINN and FNO answers)
+    WindField: answers through the twin on an A100 node (R10, pre-warmed
+    workers, 3 runs of 20 min, PINN and FNO answers)
     and on CPU nodes (round 9 R9-6 at 64 twins, 1 Hz, synthetic tasks at
     WindField's measured costs, 3 runs); surrogate call in-process (P8,
     PINN and FNO pooled, 3 repeats); model update to first use (round 8c
@@ -861,7 +861,7 @@ def fig_timescales(fig):
 
     # ---- WindField
     a100 = {"p50": [], "p99": []}
-    for run in SRC.load("r8/r8-e/warm1/twin-r*-stack-r8-*.json"):
+    for run in SRC.load("r10-windfield-prewarm/twin-r*-62750379-stack-r10-*.json"):
         lat = [p["latency_s"] for p in run["probes"]
                if not p.get("error") and p.get("arch") in ("pinn", "fno")]
         a100["p50"].append(_pct(lat, 50))
