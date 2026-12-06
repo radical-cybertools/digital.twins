@@ -1,0 +1,104 @@
+{
+ "args": {
+  "out": "experiments/dt-paper/results/r12-two-phase-laptop",
+  "workers": 4,
+  "load": 2.0,
+  "infer": 0.02,
+  "rate": 40.0,
+  "period": 15.0,
+  "duration": 75.0,
+  "repeats": 3
+ },
+ "runs": {
+  "one-step-r1": {
+   "answers": 2900,
+   "p50_ms": 22.508621215820312,
+   "p99_ms": 1904.1876792907715,
+   "max_ms": 2023.7195491790771,
+   "over_half_load": 208,
+   "answers_that_loaded": 16,
+   "answered_by_previous_version": 0,
+   "activation_delay_s": {
+    "n": 5,
+    "median": 7.152557373046875e-06,
+    "max": 1.811981201171875e-05
+   },
+   "publishes": 6
+  },
+  "two-phase-r1": {
+   "answers": 2896,
+   "p50_ms": 22.326231002807617,
+   "p99_ms": 23.49710464477539,
+   "max_ms": 65.71173667907715,
+   "over_half_load": 0,
+   "answers_that_loaded": 0,
+   "answered_by_previous_version": 1239,
+   "activation_delay_s": {
+    "n": 4,
+    "median": 8.011439681053162,
+    "max": 8.01375699043274
+   },
+   "publishes": 5
+  },
+  "one-step-r2": {
+   "answers": 2908,
+   "p50_ms": 21.8658447265625,
+   "p99_ms": 1904.623031616211,
+   "max_ms": 2023.007869720459,
+   "over_half_load": 208,
+   "answers_that_loaded": 16,
+   "answered_by_previous_version": 0,
+   "activation_delay_s": {
+    "n": 5,
+    "median": 4.76837158203125e-06,
+    "max": 6.4373016357421875e-06
+   },
+   "publishes": 6
+  },
+  "two-phase-r2": {
+   "answers": 2916,
+   "p50_ms": 21.420717239379883,
+   "p99_ms": 22.320032119750977,
+   "max_ms": 23.025989532470703,
+   "over_half_load": 0,
+   "answers_that_loaded": 0,
+   "answered_by_previous_version": 1246,
+   "activation_delay_s": {
+    "n": 4,
+    "median": 8.018110871315002,
+    "max": 8.025575876235962
+   },
+   "publishes": 6
+  },
+  "one-step-r3": {
+   "answers": 2925,
+   "p50_ms": 21.392822265625,
+   "p99_ms": 1904.374599456787,
+   "max_ms": 2021.8636989593506,
+   "over_half_load": 208,
+   "answers_that_loaded": 16,
+   "answered_by_previous_version": 0,
+   "activation_delay_s": {
+    "n": 5,
+    "median": 4.291534423828125e-06,
+    "max": 0.00014257431030273438
+   },
+   "publishes": 6
+  },
+  "two-phase-r3": {
+   "answers": 2921,
+   "p50_ms": 21.374940872192383,
+   "p99_ms": 21.78502082824707,
+   "max_ms": 40.198326110839844,
+   "over_half_load": 0,
+   "answers_that_loaded": 0,
+   "answered_by_previous_version": 1248,
+   "activation_delay_s": {
+    "n": 4,
+    "median": 8.019330024719238,
+    "max": 8.027674913406372
+   },
+   "publishes": 6
+  }
+ }
+}
