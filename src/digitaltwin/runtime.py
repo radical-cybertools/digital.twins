@@ -10,6 +10,7 @@ in-situ flow via a system of queues.
 
 import asyncio
 import logging
+import time
 from collections import defaultdict
 from contextvars import ContextVar
 from dataclasses import dataclass, field
@@ -311,6 +312,88 @@ class _AnnotatedComponent:
     # unconsumed answers still infers the next streamed input once
     probe_pending: bool = True
     skip_logged: bool = False
+    # model versions: every publish gets the next one; the active version is
+    # the one inference uses.  Two-phase activation (`set_model_loader`)
+    # activates a published version only after it is loaded on the workers.
+    model_version: int = 0
+    published_version: int = 0
+    model_loader: Optional[Callable] = None
+    loader_workers: int = 1
+    loader_parallel: int = 1
+    loader_timeout: Optional[float] = None
+    activation_log: list = field(default_factory=list)
+
+
+def _activate_model(runtime, ant, version, model_kwargs, acc_kwargs,
+                    published, loaded=None, workers=None) -> bool:
+    """Make `version` the active model of investigator `ant`, unless a later
+    version is already active.  Returns whether it was activated."""
+
+    if version <= ant.model_version:
+        ant.activation_log.append(dict(version=version, skipped=True,
+                                       published=published, loaded=loaded,
+                                       activated=None, workers=workers))
+        return False
+
+    ant.model_kwargs = model_kwargs
+    ant.accuracy_kwargs = acc_kwargs
+    ant.model_version = version
+    ant.probe_pending = True
+    ant.has_published_model.set()
+    ant.activation_log.append(dict(version=version, skipped=False,
+                                   published=published, loaded=loaded,
+                                   activated=time.time(), workers=workers))
+    del ant.activation_log[:-64]
+    if ant.model_publish_cb is not None:
+        runtime._to_asyncio_task(ant.model_publish_cb, ant.component,
+                                 model_kwargs, acc_kwargs)
+    return True
+
+
+async def _stage_model(runtime, ant, version, model_kwargs, acc_kwargs):
+    """Load a published model on the workers, then activate it.
+
+    Calls the investigator's loader until `loader_workers` distinct worker
+    ids have reported, at most `loader_parallel` at a time.  A failing load
+    is logged and retried by the next call; after `loader_timeout` seconds
+    the version activates anyway, and workers that missed it load it on
+    first use, as without a loader."""
+
+    published = time.time()
+    loader = ant.model_loader
+    seen: set = set()
+    tries = 0
+    limit = 8 * ant.loader_workers + 8
+
+    async def one():
+        nonlocal tries
+        tries += 1
+        try:
+            pending = loader(**model_kwargs)
+            note_flow_task(pending, component=type(ant.component).__name__)
+            seen.add(await pending)
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.warning("%s: model loader failed for version %d: %r",
+                           type(ant.component).__name__, version, exc)
+
+    async def fill():
+        while len(seen) < ant.loader_workers and tries < limit:
+            if version < ant.published_version and ant.model_version >= version:
+                return  # superseded and a later version is already active
+            batch = min(ant.loader_parallel, ant.loader_workers - len(seen))
+            await asyncio.gather(*(one() for _ in range(batch)))
+
+    try:
+        await asyncio.wait_for(fill(), ant.loader_timeout)
+    except asyncio.TimeoutError:
+        logger.warning("%s: version %d loaded on %d of %d workers after %ss;"
+                       " activating", type(ant.component).__name__, version,
+                       len(seen), ant.loader_workers, ant.loader_timeout)
+    _activate_model(runtime, ant, version, model_kwargs, acc_kwargs,
+                    published=published, loaded=time.time(),
+                    workers=len(seen))
 
 
 class RuntimeAPI:
@@ -444,17 +527,58 @@ class RuntimeAPI:
         # rest of the runtime can hold: `_run_component` splats these into
         # the inference task, and `**None` raises.  Normalised here, the
         # same way the callback below already normalises them.
-        self._ant.model_kwargs = model_kwargs or {}
-        self._ant.accuracy_kwargs = acc_kwargs or {}
-        self._ant.probe_pending = True
-        self._ant.has_published_model.set()
-        if self._ant.model_publish_cb is not None:
-            self._runtime._to_asyncio_task(
-                self._ant.model_publish_cb,
-                self._ant.component,
-                model_kwargs if model_kwargs else {},
-                acc_kwargs if acc_kwargs else {},
-            )
+        ant = self._ant
+        ant.published_version += 1
+        version = ant.published_version
+        model_kwargs = model_kwargs or {}
+        acc_kwargs = acc_kwargs or {}
+
+        if ant.model_loader is None:
+            _activate_model(self._runtime, ant, version, model_kwargs,
+                            acc_kwargs, published=time.time())
+            return
+
+        # two-phase: inference keeps the active model while this version
+        # loads on the workers; `_stage_model` switches to it afterwards
+        self._runtime._to_asyncio_task(
+            _stage_model, self._runtime, ant, version, model_kwargs,
+            acc_kwargs)
+
+    def set_model_loader(self, task: Callable, workers: int = 1,
+                         parallel: int = 1,
+                         timeout: Optional[float] = None) -> None:
+        """Activate published models in two phases.
+
+        Without a loader, a published model is active at once, and each
+        pool worker loads it when its first input after the publish
+        arrives -- that input waits for the load.  With a loader, a
+        published model is first loaded on the workers while inference
+        keeps answering with the active model, and becomes active only
+        once every worker holds it (or after ``timeout`` seconds).  No
+        answer then waits for a model load.  Versions activate in publish
+        order: a version is skipped if a later one is already active.
+
+        ``task(**model_kwargs)`` runs where the inference task runs (the
+        same engine), loads the model into that worker's cache, and returns
+        an id of the worker it ran on (e.g. ``os.getpid()``).  The runtime
+        calls it until ``workers`` distinct ids have reported, at most
+        ``parallel`` at a time, so the other workers keep answering.  A
+        worker that already holds the model should return at once.
+
+        Args:
+            task: The loader, a coroutine function or flow task.
+            workers: Number of workers of the inference engine's pool.
+            parallel: Loads in flight at once.
+            timeout: Seconds after which the version activates anyway.
+        """
+
+        assert self.cmp_type in ["INVESTIGATOR"]
+        if workers < 1 or parallel < 1:
+            raise ValueError("workers and parallel must be at least 1")
+        self._ant.model_loader = task
+        self._ant.loader_workers = workers
+        self._ant.loader_parallel = parallel
+        self._ant.loader_timeout = timeout
 
     def set_inference_task(self, task: Callable) -> None:
         """Associate an inference callback with an investigator.
@@ -1645,7 +1769,8 @@ class DTRuntime:
                 ant.probe_pending = False
 
             logger.debug("Run %s inference task", type(ant.component).__name__)
-            answer = await self._infer(ant, in_data, ant.model_kwargs)
+            answer = await self._infer(ant, in_data, ant.model_kwargs,
+                                       ant.model_version)
             if answer is None:
                 return
             assert isinstance(answer, TypedData)
@@ -1686,8 +1811,10 @@ class DTRuntime:
             logger.debug("Model selector responded with: %s", i_select)
             i_select = ant.investigators[i_select]
 
+            version = None
             if model_kwargs is None:
                 model_kwargs = i_select.model_kwargs
+                version = i_select.model_version
 
             # now, run the inference of the provided investigator
             for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_INPUT]:
@@ -1695,7 +1822,11 @@ class DTRuntime:
                 self._to_asyncio_task(cb, in_data)
 
             await i_select.has_published_model.wait()
-            answer = await self._infer(i_select, in_data, model_kwargs)
+            if version is not None:
+                # the model active now, which is the one the wait released
+                model_kwargs = i_select.model_kwargs
+                version = i_select.model_version
+            answer = await self._infer(i_select, in_data, model_kwargs, version)
 
             for cb in i_select.subscriptions[RuntimeAPI.ON_FILTERED_OUTPUT]:
                 self._to_asyncio_task(cb, answer)
@@ -1718,7 +1849,8 @@ class DTRuntime:
         return answer
 
     async def _infer(
-        self, ant: _AnnotatedComponent, in_data: TypedData, model_kwargs: dict
+        self, ant: _AnnotatedComponent, in_data: TypedData, model_kwargs: dict,
+        version: Optional[int] = None,
     ):
         """Run an investigator's inference task with its published model.
 
@@ -1744,7 +1876,16 @@ class DTRuntime:
             pending = ant.inference_task(in_data, **model_kwargs)
             note_flow_task(pending, component=type(ant.component).__name__)
 
-            return await pending
+            answer = await pending
+            # the model version this answer used (None: the selector passed
+            # its own model kwargs); an attribute, not a dataclass field, so
+            # equality and the wire format are unchanged
+            if answer is not None:
+                try:
+                    answer.model_version = version
+                except AttributeError:
+                    pass
+            return answer
 
         except TypeError as exc:
             traceback = exc.__traceback__
@@ -1889,6 +2030,8 @@ class DTRuntime:
             # and the names of its parameters
             if entry["kind"] == "investigator":
                 entry["model_published"] = ant.has_published_model.is_set()
+                entry["model_version"] = ant.model_version
+                entry["published_version"] = ant.published_version
                 entry["model_keys"] = sorted(ant.model_kwargs or {})
 
             entry["is_join"] = isinstance(ant.component, _JoinComponent)
