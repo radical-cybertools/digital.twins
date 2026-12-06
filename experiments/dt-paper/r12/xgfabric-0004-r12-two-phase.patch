@@ -1,0 +1,211 @@
+From eb802bbebd67218679ba8496b5ff65e1980f17e0 Mon Sep 17 00:00:00 2001
+From: Andre Merzky <andre@merzky.net>
+Date: Mon, 7 Dec 2026 00:08:35 +0100
+Subject: [PATCH] r12 (local, not pushed): WindField on the framework's
+ two-phase model activation (R12_TWO_PHASE=1)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tasks/common/r10.py                |  9 +++++
+ tasks/common/r12.py                | 55 ++++++++++++++++++++++++++++++
+ tasks/do_fno/fno_investigator.py   | 18 ++++++++++
+ tasks/do_pinn/pinn_investigator.py | 18 ++++++++++
+ tasks/wind_agent.py                |  8 ++++-
+ 5 files changed, 107 insertions(+), 1 deletion(-)
+ create mode 100644 tasks/common/r12.py
+
+diff --git a/tasks/common/r10.py b/tasks/common/r10.py
+index b0f9c5b..e1f663f 100644
+--- a/tasks/common/r10.py
++++ b/tasks/common/r10.py
+@@ -108,6 +108,15 @@ def get(kind, key):
+     v = r8_timing.CACHE.get(key)
+     if v is not None:
+         return v, key, "cached"
++    if os.environ.get("R12_TWO_PHASE") == "1":
++        # R12: no stale answers; a worker the two-phase loader missed
++        # loads here, synchronously
++        _loaders()
++        v = LOADERS[kind](key)
++        with LOCK:
++            r8_timing.CACHE[key] = v
++            _KIND[key] = kind
++        return v, key, "sync"
+     ev = prefetch(kind, key)
+     with LOCK:
+         old = LATEST.get(kind, (None, None))[1]
+diff --git a/tasks/common/r12.py b/tasks/common/r12.py
+new file mode 100644
+index 0000000..6dd287b
+--- /dev/null
++++ b/tasks/common/r12.py
+@@ -0,0 +1,55 @@
++"""R12 (DT paper), a local patch, never pushed: WindField on the DT
++framework's two-phase model activation.
++
++On with R12_TWO_PHASE=1 (needs the R8 warm-model cache, R8_WARM_MODEL=1).
++The FNO and PINN investigators register a loader with the runtime
++(`RuntimeAPI.set_model_loader`).  A published model is then loaded into
++the per-worker cache on the pool workers, a few at a time, while the
++active model keeps answering; the runtime activates it once every worker
++reported, so the eval code finds it cached.
++
++Which mechanism does what:
++* R10's start-up pre-warm (agent config R10_PREWARM=1, one task per pool
++  worker) stays: it is the cold-start fix (TensorFlow import, CUDA setup,
++  first model build), not a model-update mechanism.
++* R10's answer-while-loading path (stale answers, background loads) and
++  the selector's prefetch are off under R12: model updates go through the
++  framework's two-phase activation only.
++"""
++import os
++import socket
++import time
++
++from . import r8_timing
++
++
++def on() -> bool:
++    return os.environ.get("R12_TWO_PHASE") == "1"
++
++
++def worker_id() -> str:
++    return f"{socket.gethostname()}:{os.getpid()}"
++
++
++def load(kind: str, path: str) -> str:
++    """Load one archive into this worker's cache; return the worker id."""
++    from . import r10
++    r10._loaders()
++    t0 = time.time()
++    cached = path in r8_timing.CACHE
++    if not cached:
++        val = r10.LOADERS[kind](path)
++        with r10.LOCK:
++            r8_timing.CACHE[path] = val
++            r10._KIND[path] = kind
++            r10.SEQ[0] += 1
++            r10.LATEST[kind] = (r10.SEQ[0], path)
++            r10._evict(kind)
++    r8_timing.log("r12load", kind=kind, key=path, cached=cached, t0=t0,
++                  t1=time.time())
++    return worker_id()
++
++
++def publish_log(kind: str, model) -> None:
++    """Broker side: record when an investigator published a model."""
++    r8_timing.log("r12publish", kind=kind, model=model, t=time.time())
+diff --git a/tasks/do_fno/fno_investigator.py b/tasks/do_fno/fno_investigator.py
+index cbc0ae0..4778445 100644
+--- a/tasks/do_fno/fno_investigator.py
++++ b/tasks/do_fno/fno_investigator.py
+@@ -72,6 +72,16 @@ class FNOInvestigator(ModelInvestigator):
+ 
+         self.inference_task = do_inference
+ 
++        @self.flow.function_task
++        async def load_model(config=None, model="na"):
++            # R12: the two-phase loader, one call per pool worker and version
++            from ..common import r12 as _r12
++            if model == "na" or config is None:
++                return _r12.worker_id()
++            return _r12.load("fno", model)
++
++        self.load_task = load_model
++
+     # Training Pipeline
+ 
+     async def do_train(self, runtime: RuntimeAPI, batch):
+@@ -104,6 +114,12 @@ class FNOInvestigator(ModelInvestigator):
+     async def main_loop(self, runtime: RuntimeAPI):
+         # runtime
+         runtime.set_inference_task(self.inference_task)
++        if self.config.get("R12_TWO_PHASE") == "1":
++            runtime.set_model_loader(
++                self.load_task,
++                workers=int(self.config.get("R12_WORKERS", "64")),
++                parallel=int(self.config.get("R12_PARALLEL", "6")),
++                timeout=float(self.config.get("R12_TIMEOUT", "180")))
+ 
+         # register callback
+         runtime.subscribe_to_topic(runtime.ON_INPUT, self.incoming_callback)
+@@ -116,6 +132,8 @@ class FNOInvestigator(ModelInvestigator):
+ 
+             model = await self.do_train(runtime, batch)
+             cpy = self.config.copy()
++            from ..common import r12 as _r12
++            _r12.publish_log("fno", model)
+             runtime.publish_new_model({"config": cpy, "model": model})
+             self.incoming.clear()
+ 
+diff --git a/tasks/do_pinn/pinn_investigator.py b/tasks/do_pinn/pinn_investigator.py
+index d130789..51d0af1 100644
+--- a/tasks/do_pinn/pinn_investigator.py
++++ b/tasks/do_pinn/pinn_investigator.py
+@@ -71,6 +71,16 @@ class PINNInvestigator(ModelInvestigator):
+ 
+         self.inference_task = do_inference
+ 
++        @self.flow.function_task
++        async def load_model(config=None, model="na"):
++            # R12: the two-phase loader, one call per pool worker and version
++            from ..common import r12 as _r12
++            if model == "na" or config is None:
++                return _r12.worker_id()
++            return _r12.load("pinn", model)
++
++        self.load_task = load_model
++
+     # Training Pipeline
+     async def do_train(self, runtime: RuntimeAPI, batch):
+         # train: I need to simulate each of the points
+@@ -102,6 +112,12 @@ class PINNInvestigator(ModelInvestigator):
+     async def main_loop(self, runtime: RuntimeAPI):
+         # runtime
+         runtime.set_inference_task(self.inference_task)
++        if self.config.get("R12_TWO_PHASE") == "1":
++            runtime.set_model_loader(
++                self.load_task,
++                workers=int(self.config.get("R12_WORKERS", "64")),
++                parallel=int(self.config.get("R12_PARALLEL", "6")),
++                timeout=float(self.config.get("R12_TIMEOUT", "180")))
+ 
+         # register callback
+         runtime.subscribe_to_topic(runtime.ON_INPUT, self.incoming_callback)
+@@ -114,5 +130,7 @@ class PINNInvestigator(ModelInvestigator):
+ 
+             model = await self.do_train(runtime, batch)
+             cpy = self.config.copy()
++            from ..common import r12 as _r12
++            _r12.publish_log("pinn", model)
+             runtime.publish_new_model({"config": cpy, "model": model})
+             self.incoming.clear()
+diff --git a/tasks/wind_agent.py b/tasks/wind_agent.py
+index 2aeaa9f..1c70280 100644
+--- a/tasks/wind_agent.py
++++ b/tasks/wind_agent.py
+@@ -64,7 +64,8 @@ class WindFieldAgent(SciAgent):
+             _ts = _time.time()
+             try:  # R10: warm a cold worker, load the newest models ahead of use
+                 from .common import r10 as _r10
+-                if _r10.on():
++                from .common import r12 as _r12
++                if _r10.on() and not _r12.on():
+                     _r10.prewarm_async()
+                     _r10.prefetch_models(models)
+             except Exception as _exc:
+@@ -109,6 +110,11 @@ class WindFieldAgent(SciAgent):
+     async def model_publish_cb(
+         self, inv: ModelInvestigator, model_args: dict, acc_metrics: dict
+     ):
++        import time as _time
++        from .common import r8_timing as _r8
++        # R12: under two-phase activation this fires when a model activates
++        _r8.log("r12activate", investigator=inv.get_id(),
++                model=(model_args or {}).get("model"), t=_time.time())
+         await self.model_to_process.put(
+             {
+                 "investigator": inv.get_id(),
+-- 
+2.53.0
+
