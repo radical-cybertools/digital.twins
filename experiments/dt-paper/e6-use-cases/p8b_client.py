@@ -42,6 +42,9 @@ def main() -> int:
     p.add_argument("--runtime", type=float, default=1200)
     p.add_argument("--probe", type=float, default=3.0)
     p.add_argument("--timeout", type=float, default=180.0)
+    p.add_argument("--warmup", type=float, default=0.0,
+                   help="seconds between twin start and the first probe (R10: "
+                        "the agent pre-warms the pool workers meanwhile)")
     p.add_argument("--out", required=True)
     args = p.parse_args()
 
@@ -105,7 +108,11 @@ def main() -> int:
                             tsr.PI_PREDICT_RUNTIME)
         dt.add_investigator(twin, learner, tsr.DAVIS_WIND_SENSOR, tsr.WIND_TREND)
         dt.start(twin)
+        if args.warmup > 0:
+            print(f"[p8b] warm-up {args.warmup:.0f} s before probing", flush=True)
+            time.sleep(args.warmup)
         t_start = time.time()
+        res["provenance"]["warmup_s"] = args.warmup
 
         next_state = 0.0
         while time.time() - t_start < args.runtime:
