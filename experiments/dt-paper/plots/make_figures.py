@@ -816,7 +816,7 @@ def fig_twins(fig):
     ax3.set_ylim(top=30000)
     ax3.set_xlabel("twins in one experiment")
     ax3.set_ylabel("answer time [ms]")
-    ax3.set_title("(c) WindField and MATEY")
+    ax3.set_title("(c) WindField and edge-plasma twins")
     ax3.legend(handles=handles, frameon=False, fontsize=5.5, loc="upper left",
                ncol=1, handlelength=1.8, borderaxespad=0.1)
 
@@ -920,7 +920,7 @@ def fig_timescales(fig):
     st2 = t2()
     mt = MARK["MATEY"]
     rows += [
-        ("MATEY", None, None),
+        ("edge-plasma twin", None, None),
         ("warm answer (one call)",
          {"B200": [b2["T1"][r]["warm_ms"] / 1e3 for r in FUSION_RUNS],
           "A100": [pm[r]["T1"]["warm_ms"] / 1e3 for r in FUSION_RUNS]}, mt),
@@ -947,7 +947,7 @@ def fig_timescales(fig):
     gk = [run_s(r) for r in camp["records"] if r["status"]["kind"] == "gkscan"]
     cm = MARK["campaign"]
     rows += [
-        ("fusion simulation twin", None, None),
+        ("simulation campaign", None, None),
         ("M3D-C1 run", {"CPU": [run_s(recs["m3cpu"])],
                         "B200": [run_s(recs["m3gpu"])]}, cm),
         (f"Gkeyll run ({len(gk)})", {"B200": gk}, cm),
