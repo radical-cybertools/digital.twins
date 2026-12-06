@@ -24,6 +24,8 @@ export W=${W:-/pscratch/sd/m/merzky/dt-pm8}
 HERE=${HERE:-$W/digital.twins/experiments/dt-paper/r11}
 SELF=$HERE/run_r11.sh
 export STACK=${STACK:-/pscratch/sd/m/merzky/pool-pm/stack}
+# ORBIT checkout (default: the stack's); R11 uses b1c9151 + the executor fix 87dfce1
+export ORBIT=${ORBIT:-$STACK/radical.orbit}
 export ENV=${ENV:-/pscratch/sd/m/merzky/dt-pm2/xgf/env}
 export VE=${VE:-$W/ve8-xgf}
 export PY=$VE/bin/python
@@ -51,7 +53,7 @@ if [ "${1:-}" = ep ]; then
         setsid sh -c 'echo $$ > "$0"; exec "$@"' "$pidf" env $unset_slurm \
             RADICAL_ORBIT_LOG_FILE=$RUN/logs/endpoint-$name.log \
             PATH="$RUN/bin:$PATH" SBATCH_ACCOUNT=$PILOT_ACCOUNT \
-            "$PY" "$STACK/radical.orbit/bin/radical-orbit-endpoint.py" -n "$name" \
+            "$PY" "$ORBIT/bin/radical-orbit-endpoint.py" -n "$name" \
             -u "$RADICAL_ORBIT_BROKER_URL" -p default,psij --tunnel none \
             > "$RUN/logs/endpoint-$name.console.log" 2>&1 < /dev/null &
         for _ in $(seq 300); do [ -s "$pidf" ] && break; sleep 0.1; done
@@ -78,7 +80,7 @@ if [ "${1:-}" = _inner ]; then
     shift
     N0=$(hostname -s)
     export RADICAL_ORBIT_BROKER_URL=$BROKER
-    export PYTHONPATH=$STACK/radical.orbit/src:$STACK/rhapsody/src:$STACK/digital.twins/src:$STACK/radical.asyncflow/src:$STACK/ROSE:$XGF_DIR
+    export PYTHONPATH=$ORBIT/src:$STACK/rhapsody/src:$STACK/digital.twins/src:$STACK/radical.asyncflow/src:$STACK/ROSE:$XGF_DIR
     export PYTHONPATH=$PYTHONPATH:$STACK/digital.twins/experiments/dt-paper/e5-persistence/pool
     export DT_STREAM_BACKEND=orbit
     touch "$RUN/stamp"
@@ -158,7 +160,8 @@ SB
     {
         echo "start: $(date -u +%FT%TZ)  host: $N0  job: $SLURM_JOB_ID  tag: $R11_TAG"
         echo "broker: $BROKER  python: $("$PY" -c 'import sys; print(sys.executable, sys.version.split()[0])')"
-        for r in radical.orbit rhapsody digital.twins radical.asyncflow ROSE; do
+        echo "  radical.orbit: $(git -C "$ORBIT" rev-parse --short HEAD 2>/dev/null || cat "$ORBIT/.commit")"
+        for r in rhapsody digital.twins radical.asyncflow ROSE; do
             echo "  $r: $(cat "$STACK/$r/.commit" 2>/dev/null || echo '?')"
         done
         echo "  xGFabric: $(git -C "$XGF_DIR" rev-parse --short HEAD) ($(git -C "$XGF_DIR" rev-parse --abbrev-ref HEAD))"
