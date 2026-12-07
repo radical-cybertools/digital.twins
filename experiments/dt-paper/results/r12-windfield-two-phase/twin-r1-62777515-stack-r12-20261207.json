@@ -1,0 +1,84 @@
+{
+ "provenance": {
+  "experiment": "E6 P8b WindField twin, real surrogates",
+  "harness": "p8b_client.py",
+  "time": "2026-12-06T16:00:50-0800",
+  "host": "nid001433",
+  "python": "3.12.13",
+  "digital_twins_commit": "40e934fd971afa84322b5530e872ec0c0cc8fb93",
+  "xgfabric_commit": "1cba06acb3139163c094ea26ee68ab6c5506abd6",
+  "xgfabric_dirty": false,
+  "slurm_job": "62777515",
+  "engines": {
+   "engines": {
+    "inference": {
+     "endpoint_name": "dt_r12_ep",
+     "backends": [
+      "dragon_native"
+     ]
+    },
+    "learning": {
+     "endpoint_name": "dt_r12_ep",
+     "backends": [
+      "dragon_native"
+     ]
+    }
+   }
+  },
+  "args": {
+   "xgf": "/pscratch/sd/m/merzky/dt-pm8/xgf-r12",
+   "runtime": 1200.0,
+   "probe": 3.0,
+   "timeout": 180.0,
+   "warmup": 300.0,
+   "out": "/pscratch/sd/m/merzky/dt-pm8/dt-r12/experiments/dt-paper/results/r12-windfield-two-phase/twin-r1-62777515-stack-r12-20261207.json"
+  },
+  "r8": {
+   "experiment": "R8-E WindField decomposed",
+   "harness": "p8b_client.py",
+   "time": "2026-12-06T16:00:50-0800",
+   "host": "nid001433",
+   "python": "3.12.13",
+   "slurm_job": "62777515",
+   "harness_commit": "40e934fd971afa84322b5530e872ec0c0cc8fb93",
+   "harness_dirty": false,
+   "packages": {
+    "digitaltwin": "49bd91f94a001c944ed133efb4cf75c4f47d4841",
+    "rhapsody": "5abecd6f89dcf3b18e72bb2504fd775883aabeed",
+    "radical.orbit": "adf25487c772791f99bf3812ea55b02bec6fc9b1",
+    "radical.asyncflow": "24667a5eae6872f9863e31ca631d8af2bc945f04",
+    "rose": "9cc47a597063351c6192e3520f1bb0d39dd35230",
+    "dragonhpc": "0.15.0"
+   },
+   "backend": "dragon_native",
+   "workers_per_node": "default (physical cores)",
+   "telemetry": "on (default)",
+   "file_system": "/pscratch",
+   "venv": null,
+   "ws_compression": "unset (orbit default: auto)",
+   "online_run_log_level": "debug",
+   "shared_stream": "stack default",
+   "radical_orbit_profile": "unset",
+   "tracer": "off",
+   "args": null
+  },
+  "warmup_s": 300.0
+ },
+ "probes": [],
+ "states": [
+  {
+   "t": 5.9604644775390625e-06,
+   "state": "failed",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1
+   },
+   "last_error": "RuntimeError: [Errno 17] File exists: '/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/sim/10'"
+  }
+ ],
+ "summary": {},
+ "first_seen_s": {}
+}

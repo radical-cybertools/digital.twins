@@ -1,0 +1,2110 @@
+{
+ "provenance": {
+  "experiment": "E6 P8b WindField twin, real surrogates",
+  "harness": "p8b_client.py",
+  "time": "2026-12-06T15:49:48-0800",
+  "host": "nid001433",
+  "python": "3.12.13",
+  "digital_twins_commit": "40e934fd971afa84322b5530e872ec0c0cc8fb93",
+  "xgfabric_commit": "1cba06acb3139163c094ea26ee68ab6c5506abd6",
+  "xgfabric_dirty": false,
+  "slurm_job": "62777515",
+  "engines": {
+   "engines": {
+    "inference": {
+     "endpoint_name": "dt_r12_ep",
+     "backends": [
+      "dragon_native"
+     ]
+    },
+    "learning": {
+     "endpoint_name": "dt_r12_ep",
+     "backends": [
+      "dragon_native"
+     ]
+    }
+   }
+  },
+  "args": {
+   "xgf": "/pscratch/sd/m/merzky/dt-pm8/xgf-r12",
+   "runtime": 300.0,
+   "probe": 3.0,
+   "timeout": 180.0,
+   "warmup": 300.0,
+   "out": "/pscratch/sd/m/merzky/dt-pm8/dt-r12/experiments/dt-paper/results/r12-windfield-two-phase/twin-r1-62777515-stack-r12-20261206.json"
+  },
+  "r8": {
+   "experiment": "R8-E WindField decomposed",
+   "harness": "p8b_client.py",
+   "time": "2026-12-06T15:49:48-0800",
+   "host": "nid001433",
+   "python": "3.12.13",
+   "slurm_job": "62777515",
+   "harness_commit": "40e934fd971afa84322b5530e872ec0c0cc8fb93",
+   "harness_dirty": false,
+   "packages": {
+    "digitaltwin": "49bd91f94a001c944ed133efb4cf75c4f47d4841",
+    "rhapsody": "5abecd6f89dcf3b18e72bb2504fd775883aabeed",
+    "radical.orbit": "adf25487c772791f99bf3812ea55b02bec6fc9b1",
+    "radical.asyncflow": "24667a5eae6872f9863e31ca631d8af2bc945f04",
+    "rose": "9cc47a597063351c6192e3520f1bb0d39dd35230",
+    "dragonhpc": "0.15.0"
+   },
+   "backend": "dragon_native",
+   "workers_per_node": "default (physical cores)",
+   "telemetry": "on (default)",
+   "file_system": "/pscratch",
+   "venv": null,
+   "ws_compression": "unset (orbit default: auto)",
+   "online_run_log_level": "debug",
+   "shared_stream": "stack default",
+   "radical_orbit_profile": "unset",
+   "tracer": "off",
+   "args": null
+  },
+  "warmup_s": 300.0
+ },
+ "probes": [
+  {
+   "t": 0.0031745433807373047,
+   "latency_s": 0.010049581527709961,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601291.473685,
+   "t_recv": 1796601291.4837346,
+   "task": {
+    "task_start": 1796601291.4816942,
+    "task_end": 1796601291.4816945,
+    "pid": 1478858
+   }
+  },
+  {
+   "t": 3.003281831741333,
+   "latency_s": 0.010073423385620117,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601294.4737923,
+   "t_recv": 1796601294.4838657,
+   "task": {
+    "task_start": 1796601294.4817672,
+    "task_end": 1796601294.4817674,
+    "pid": 1478908
+   }
+  },
+  {
+   "t": 6.003389358520508,
+   "latency_s": 0.011017560958862305,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601297.4738998,
+   "t_recv": 1796601297.4849174,
+   "task": {
+    "task_start": 1796601297.4824224,
+    "task_end": 1796601297.4824228,
+    "pid": 1478852
+   }
+  },
+  {
+   "t": 9.003483295440674,
+   "latency_s": 0.010057687759399414,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601300.4739938,
+   "t_recv": 1796601300.4840515,
+   "task": {
+    "task_start": 1796601300.4819605,
+    "task_end": 1796601300.481961,
+    "pid": 1479038
+   }
+  },
+  {
+   "t": 12.006457805633545,
+   "latency_s": 0.009643077850341797,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601303.4769683,
+   "t_recv": 1796601303.4866114,
+   "task": {
+    "task_start": 1796601303.4845104,
+    "task_end": 1796601303.484511,
+    "pid": 1478993
+   }
+  },
+  {
+   "t": 15.006545305252075,
+   "latency_s": 0.010674238204956055,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601306.4770558,
+   "t_recv": 1796601306.48773,
+   "task": {
+    "task_start": 1796601306.4854834,
+    "task_end": 1796601306.4854841,
+    "pid": 1479018
+   }
+  },
+  {
+   "t": 18.006635427474976,
+   "latency_s": 0.010674238204956055,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601309.477146,
+   "t_recv": 1796601309.4878201,
+   "task": {
+    "task_start": 1796601309.4856305,
+    "task_end": 1796601309.485631,
+    "pid": 1478916
+   }
+  },
+  {
+   "t": 21.00672745704651,
+   "latency_s": 0.010522603988647461,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601312.477238,
+   "t_recv": 1796601312.4877605,
+   "task": {
+    "task_start": 1796601312.4854412,
+    "task_end": 1796601312.4854417,
+    "pid": 1478962
+   }
+  },
+  {
+   "t": 24.009475708007812,
+   "latency_s": 0.010648012161254883,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601315.4799862,
+   "t_recv": 1796601315.4906342,
+   "task": {
+    "task_start": 1796601315.4885464,
+    "task_end": 1796601315.4885468,
+    "pid": 1478851
+   }
+  },
+  {
+   "t": 27.00956916809082,
+   "latency_s": 0.011088132858276367,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601318.4800797,
+   "t_recv": 1796601318.4911678,
+   "task": {
+    "task_start": 1796601318.4890263,
+    "task_end": 1796601318.4890268,
+    "pid": 1478961
+   }
+  },
+  {
+   "t": 30.00965905189514,
+   "latency_s": 0.010592937469482422,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601321.4801695,
+   "t_recv": 1796601321.4907625,
+   "task": {
+    "task_start": 1796601321.4886203,
+    "task_end": 1796601321.4886208,
+    "pid": 1478891
+   }
+  },
+  {
+   "t": 33.00974774360657,
+   "latency_s": 0.01055455207824707,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601324.4802582,
+   "t_recv": 1796601324.4908128,
+   "task": {
+    "task_start": 1796601324.4885306,
+    "task_end": 1796601324.488531,
+    "pid": 1478920
+   }
+  },
+  {
+   "t": 36.01250600814819,
+   "latency_s": 0.010099172592163086,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601327.4830165,
+   "t_recv": 1796601327.4931157,
+   "task": {
+    "task_start": 1796601327.4910133,
+    "task_end": 1796601327.491014,
+    "pid": 1478872
+   }
+  },
+  {
+   "t": 39.012595653533936,
+   "latency_s": 0.009992361068725586,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601330.4831061,
+   "t_recv": 1796601330.4930985,
+   "task": {
+    "task_start": 1796601330.491021,
+    "task_end": 1796601330.4910214,
+    "pid": 1478870
+   }
+  },
+  {
+   "t": 42.01268696784973,
+   "latency_s": 0.010648012161254883,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601333.4831975,
+   "t_recv": 1796601333.4938455,
+   "task": {
+    "task_start": 1796601333.4916215,
+    "task_end": 1796601333.4916222,
+    "pid": 1478954
+   }
+  },
+  {
+   "t": 45.01280426979065,
+   "latency_s": 0.011301517486572266,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601336.4833148,
+   "t_recv": 1796601336.4946163,
+   "task": {
+    "task_start": 1796601336.4924276,
+    "task_end": 1796601336.4924278,
+    "pid": 1479039
+   }
+  },
+  {
+   "t": 48.01571798324585,
+   "latency_s": 0.010320663452148438,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601339.4862285,
+   "t_recv": 1796601339.4965491,
+   "task": {
+    "task_start": 1796601339.4942093,
+    "task_end": 1796601339.4942095,
+    "pid": 1479014
+   }
+  },
+  {
+   "t": 51.01580834388733,
+   "latency_s": 0.010267019271850586,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601342.4863188,
+   "t_recv": 1796601342.4965858,
+   "task": {
+    "task_start": 1796601342.4945316,
+    "task_end": 1796601342.4945319,
+    "pid": 1478867
+   }
+  },
+  {
+   "t": 54.01589918136597,
+   "latency_s": 0.011238813400268555,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601345.4864097,
+   "t_recv": 1796601345.4976485,
+   "task": {
+    "task_start": 1796601345.4955015,
+    "task_end": 1796601345.495503,
+    "pid": 1478924
+   }
+  },
+  {
+   "t": 57.01598906517029,
+   "latency_s": 0.010821819305419922,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601348.4864995,
+   "t_recv": 1796601348.4973214,
+   "task": {
+    "task_start": 1796601348.4951203,
+    "task_end": 1796601348.495121,
+    "pid": 1478874
+   }
+  },
+  {
+   "t": 60.01891303062439,
+   "latency_s": 0.010219097137451172,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601351.4894235,
+   "t_recv": 1796601351.4996426,
+   "task": {
+    "task_start": 1796601351.4976177,
+    "task_end": 1796601351.4976182,
+    "pid": 1479024
+   }
+  },
+  {
+   "t": 63.01900553703308,
+   "latency_s": 0.01083993911743164,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601354.489516,
+   "t_recv": 1796601354.500356,
+   "task": {
+    "task_start": 1796601354.498192,
+    "task_end": 1796601354.4981925,
+    "pid": 1479037
+   }
+  },
+  {
+   "t": 66.01909446716309,
+   "latency_s": 0.009836435317993164,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601357.489605,
+   "t_recv": 1796601357.4994414,
+   "task": {
+    "task_start": 1796601357.4973092,
+    "task_end": 1796601357.4973097,
+    "pid": 1478868
+   }
+  },
+  {
+   "t": 69.01920437812805,
+   "latency_s": 0.010621070861816406,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601360.4897149,
+   "t_recv": 1796601360.500336,
+   "task": {
+    "task_start": 1796601360.4982479,
+    "task_end": 1796601360.4982483,
+    "pid": 1478888
+   }
+  },
+  {
+   "t": 72.02223587036133,
+   "latency_s": 0.009679555892944336,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601363.4927464,
+   "t_recv": 1796601363.502426,
+   "task": {
+    "task_start": 1796601363.5004508,
+    "task_end": 1796601363.5004513,
+    "pid": 1478992
+   }
+  },
+  {
+   "t": 75.02231979370117,
+   "latency_s": 0.011532068252563477,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601366.4928303,
+   "t_recv": 1796601366.5043623,
+   "task": {
+    "task_start": 1796601366.5022762,
+    "task_end": 1796601366.5022767,
+    "pid": 1478873
+   }
+  },
+  {
+   "t": 78.02240896224976,
+   "latency_s": 0.010551691055297852,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601369.4929194,
+   "t_recv": 1796601369.5034711,
+   "task": {
+    "task_start": 1796601369.5014038,
+    "task_end": 1796601369.5014045,
+    "pid": 1478957
+   }
+  },
+  {
+   "t": 81.02249526977539,
+   "latency_s": 0.01078176498413086,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601372.4930058,
+   "t_recv": 1796601372.5037875,
+   "task": {
+    "task_start": 1796601372.501495,
+    "task_end": 1796601372.5014956,
+    "pid": 1478886
+   }
+  },
+  {
+   "t": 84.0254602432251,
+   "latency_s": 0.010549306869506836,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601375.4959707,
+   "t_recv": 1796601375.50652,
+   "task": {
+    "task_start": 1796601375.5044818,
+    "task_end": 1796601375.5044823,
+    "pid": 1478883
+   }
+  },
+  {
+   "t": 87.02555274963379,
+   "latency_s": 0.01112675666809082,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601378.4960632,
+   "t_recv": 1796601378.50719,
+   "task": {
+    "task_start": 1796601378.5048463,
+    "task_end": 1796601378.5048468,
+    "pid": 1478914
+   }
+  },
+  {
+   "t": 90.02564096450806,
+   "latency_s": 0.010742902755737305,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601381.4961514,
+   "t_recv": 1796601381.5068944,
+   "task": {
+    "task_start": 1796601381.5045974,
+    "task_end": 1796601381.504598,
+    "pid": 1478959
+   }
+  },
+  {
+   "t": 93.0257339477539,
+   "latency_s": 0.011980533599853516,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601384.4962444,
+   "t_recv": 1796601384.508225,
+   "task": {
+    "task_start": 1796601384.5057817,
+    "task_end": 1796601384.5057826,
+    "pid": 1478951
+   }
+  },
+  {
+   "t": 96.0288758277893,
+   "latency_s": 0.010503530502319336,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601387.4993863,
+   "t_recv": 1796601387.5098898,
+   "task": {
+    "task_start": 1796601387.5076787,
+    "task_end": 1796601387.5076792,
+    "pid": 1478983
+   }
+  },
+  {
+   "t": 99.02898454666138,
+   "latency_s": 0.010847806930541992,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601390.499495,
+   "t_recv": 1796601390.5103428,
+   "task": {
+    "task_start": 1796601390.5080345,
+    "task_end": 1796601390.5080354,
+    "pid": 1478857
+   }
+  },
+  {
+   "t": 102.02909302711487,
+   "latency_s": 0.011280298233032227,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601393.4996035,
+   "t_recv": 1796601393.5108838,
+   "task": {
+    "task_start": 1796601393.5086074,
+    "task_end": 1796601393.5086083,
+    "pid": 1478892
+   }
+  },
+  {
+   "t": 105.02920007705688,
+   "latency_s": 0.011081933975219727,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601396.4997106,
+   "t_recv": 1796601396.5107925,
+   "task": {
+    "task_start": 1796601396.5084114,
+    "task_end": 1796601396.508412,
+    "pid": 1478854
+   }
+  },
+  {
+   "t": 108.03247785568237,
+   "latency_s": 0.010650873184204102,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601399.5029883,
+   "t_recv": 1796601399.5136392,
+   "task": {
+    "task_start": 1796601399.5115485,
+    "task_end": 1796601399.511549,
+    "pid": 1479035
+   }
+  },
+  {
+   "t": 111.0325767993927,
+   "latency_s": 0.01047205924987793,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601402.5030873,
+   "t_recv": 1796601402.5135593,
+   "task": {
+    "task_start": 1796601402.5115068,
+    "task_end": 1796601402.5115073,
+    "pid": 1478956
+   }
+  },
+  {
+   "t": 114.03269958496094,
+   "latency_s": 0.010801315307617188,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601405.50321,
+   "t_recv": 1796601405.5140114,
+   "task": {
+    "task_start": 1796601405.5118191,
+    "task_end": 1796601405.5118196,
+    "pid": 1478894
+   }
+  },
+  {
+   "t": 117.03284454345703,
+   "latency_s": 0.010599374771118164,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601408.503355,
+   "t_recv": 1796601408.5139544,
+   "task": {
+    "task_start": 1796601408.5118,
+    "task_end": 1796601408.5118005,
+    "pid": 1478893
+   }
+  },
+  {
+   "t": 120.03608250617981,
+   "latency_s": 0.01068425178527832,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601411.506593,
+   "t_recv": 1796601411.5172772,
+   "task": {
+    "task_start": 1796601411.5151324,
+    "task_end": 1796601411.5151331,
+    "pid": 1478960
+   }
+  },
+  {
+   "t": 123.03620147705078,
+   "latency_s": 0.010443925857543945,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601414.506712,
+   "t_recv": 1796601414.517156,
+   "task": {
+    "task_start": 1796601414.515125,
+    "task_end": 1796601414.5151258,
+    "pid": 1478856
+   }
+  },
+  {
+   "t": 126.0363085269928,
+   "latency_s": 0.010547876358032227,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601417.506819,
+   "t_recv": 1796601417.517367,
+   "task": {
+    "task_start": 1796601417.5152798,
+    "task_end": 1796601417.5152805,
+    "pid": 1478991
+   }
+  },
+  {
+   "t": 129.0364053249359,
+   "latency_s": 0.011089801788330078,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601420.5069158,
+   "t_recv": 1796601420.5180056,
+   "task": {
+    "task_start": 1796601420.5159538,
+    "task_end": 1796601420.5159543,
+    "pid": 1479016
+   }
+  },
+  {
+   "t": 132.0396797657013,
+   "latency_s": 0.010747909545898438,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601423.5101902,
+   "t_recv": 1796601423.5209382,
+   "task": {
+    "task_start": 1796601423.5187361,
+    "task_end": 1796601423.5187366,
+    "pid": 1479023
+   }
+  },
+  {
+   "t": 135.03979873657227,
+   "latency_s": 0.010654211044311523,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601426.5103092,
+   "t_recv": 1796601426.5209634,
+   "task": {
+    "task_start": 1796601426.5186942,
+    "task_end": 1796601426.5186944,
+    "pid": 1478869
+   }
+  },
+  {
+   "t": 138.0399067401886,
+   "latency_s": 0.00982356071472168,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601429.5104172,
+   "t_recv": 1796601429.5202408,
+   "task": {
+    "task_start": 1796601429.5181296,
+    "task_end": 1796601429.51813,
+    "pid": 1478994
+   }
+  },
+  {
+   "t": 141.0399923324585,
+   "latency_s": 0.010662317276000977,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601432.5105028,
+   "t_recv": 1796601432.5211651,
+   "task": {
+    "task_start": 1796601432.5189848,
+    "task_end": 1796601432.5189855,
+    "pid": 1478871
+   }
+  },
+  {
+   "t": 144.0434045791626,
+   "latency_s": 0.012140512466430664,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601435.513915,
+   "t_recv": 1796601435.5260556,
+   "task": {
+    "task_start": 1796601435.5236664,
+    "task_end": 1796601435.5236669,
+    "pid": 1479025
+   }
+  },
+  {
+   "t": 147.04350447654724,
+   "latency_s": 0.01175832748413086,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601438.514015,
+   "t_recv": 1796601438.5257733,
+   "task": {
+    "task_start": 1796601438.523614,
+    "task_end": 1796601438.5236144,
+    "pid": 1479036
+   }
+  },
+  {
+   "t": 150.0436131954193,
+   "latency_s": 0.013772010803222656,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601441.5141237,
+   "t_recv": 1796601441.5278957,
+   "task": {
+    "task_start": 1796601441.525503,
+    "task_end": 1796601441.5255036,
+    "pid": 1478858
+   }
+  },
+  {
+   "t": 153.04373598098755,
+   "latency_s": 0.010471343994140625,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601444.5142465,
+   "t_recv": 1796601444.5247178,
+   "task": {
+    "task_start": 1796601444.5223894,
+    "task_end": 1796601444.5223904,
+    "pid": 1478908
+   }
+  },
+  {
+   "t": 156.04714560508728,
+   "latency_s": 0.010283231735229492,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601447.517656,
+   "t_recv": 1796601447.5279393,
+   "task": {
+    "task_start": 1796601447.5259264,
+    "task_end": 1796601447.5259266,
+    "pid": 1478852
+   }
+  },
+  {
+   "t": 159.04723596572876,
+   "latency_s": 0.010821104049682617,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601450.5177464,
+   "t_recv": 1796601450.5285676,
+   "task": {
+    "task_start": 1796601450.5262163,
+    "task_end": 1796601450.5262167,
+    "pid": 1479038
+   }
+  },
+  {
+   "t": 162.0473449230194,
+   "latency_s": 0.010173559188842773,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601453.5178554,
+   "t_recv": 1796601453.528029,
+   "task": {
+    "task_start": 1796601453.5259764,
+    "task_end": 1796601453.525977,
+    "pid": 1478993
+   }
+  },
+  {
+   "t": 165.04744672775269,
+   "latency_s": 0.011026859283447266,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601456.5179572,
+   "t_recv": 1796601456.528984,
+   "task": {
+    "task_start": 1796601456.526719,
+    "task_end": 1796601456.5267196,
+    "pid": 1479018
+   }
+  },
+  {
+   "t": 168.05093789100647,
+   "latency_s": 0.010392189025878906,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601459.5214484,
+   "t_recv": 1796601459.5318406,
+   "task": {
+    "task_start": 1796601459.5296175,
+    "task_end": 1796601459.5296183,
+    "pid": 1478916
+   }
+  },
+  {
+   "t": 171.05105900764465,
+   "latency_s": 0.010549306869506836,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601462.5215695,
+   "t_recv": 1796601462.5321188,
+   "task": {
+    "task_start": 1796601462.5297382,
+    "task_end": 1796601462.5297387,
+    "pid": 1478852
+   }
+  },
+  {
+   "t": 174.0511646270752,
+   "latency_s": 0.011890411376953125,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601465.521675,
+   "t_recv": 1796601465.5335655,
+   "task": {
+    "task_start": 1796601465.5311723,
+    "task_end": 1796601465.5311728,
+    "pid": 1478883
+   }
+  },
+  {
+   "t": 177.05126643180847,
+   "latency_s": 0.011080503463745117,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601468.521777,
+   "t_recv": 1796601468.5328574,
+   "task": {
+    "task_start": 1796601468.530473,
+    "task_end": 1796601468.5304735,
+    "pid": 1478857
+   }
+  },
+  {
+   "t": 180.0562379360199,
+   "latency_s": 0.018718481063842773,
+   "arch": "na",
+   "error": null,
+   "t_send": 1796601471.5267484,
+   "t_recv": 1796601471.545467,
+   "task": {
+    "task_start": 1796601471.5418804,
+    "task_end": 1796601471.5418808,
+    "pid": 1478869
+   }
+  },
+  {
+   "t": 183.05635952949524,
+   "latency_s": 0.15395522117614746,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601474.52687,
+   "t_recv": 1796601474.6808252,
+   "task": {
+    "eval_start": 1796601474.5379055,
+    "setup_s": 0.0019261837005615234,
+    "extract_s": 1.2874603271484375e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.13363051414489746,
+    "cleanup_s": 0.0009305477142333984,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601474.5378957,
+    "task_end": 1796601474.6744354,
+    "pid": 1479038
+   }
+  },
+  {
+   "t": 186.05648183822632,
+   "latency_s": 0.1695704460144043,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601477.5269923,
+   "t_recv": 1796601477.6965628,
+   "task": {
+    "eval_start": 1796601477.539177,
+    "setup_s": 0.002072572708129883,
+    "extract_s": 1.3113021850585938e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.14813804626464844,
+    "cleanup_s": 0.0009949207305908203,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601477.539167,
+    "task_end": 1796601477.6904252,
+    "pid": 1478872
+   }
+  },
+  {
+   "t": 189.05662751197815,
+   "latency_s": 0.18107199668884277,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601480.527138,
+   "t_recv": 1796601480.70821,
+   "task": {
+    "eval_start": 1796601480.5392094,
+    "setup_s": 0.002312898635864258,
+    "extract_s": 2.7894973754882812e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.15913987159729004,
+    "cleanup_s": 0.0010149478912353516,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601480.53918,
+    "task_end": 1796601480.7017345,
+    "pid": 1478871
+   }
+  },
+  {
+   "t": 192.0605320930481,
+   "latency_s": 0.14562129974365234,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601483.5310426,
+   "t_recv": 1796601483.6766639,
+   "task": {
+    "eval_start": 1796601483.5412238,
+    "setup_s": 0.0018544197082519531,
+    "extract_s": 1.52587890625e-05,
+    "reload_s": 5.9604644775390625e-06,
+    "field_s": 0.12666654586791992,
+    "cleanup_s": 0.0009672641754150391,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601483.5412133,
+    "task_end": 1796601483.6707685,
+    "pid": 1479025
+   }
+  },
+  {
+   "t": 195.06068873405457,
+   "latency_s": 0.15668535232543945,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601486.5311992,
+   "t_recv": 1796601486.6878846,
+   "task": {
+    "eval_start": 1796601486.542252,
+    "setup_s": 0.0015211105346679688,
+    "extract_s": 1.33514404296875e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.1367642879486084,
+    "cleanup_s": 0.0009510517120361328,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601486.5422423,
+    "task_end": 1796601486.681536,
+    "pid": 1478858
+   }
+  },
+  {
+   "t": 198.060852766037,
+   "latency_s": 0.14699912071228027,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601489.5313632,
+   "t_recv": 1796601489.6783624,
+   "task": {
+    "eval_start": 1796601489.5420837,
+    "setup_s": 0.0019452571868896484,
+    "extract_s": 1.5497207641601562e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.12771201133728027,
+    "cleanup_s": 0.0008933544158935547,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601489.5420732,
+    "task_end": 1796601489.6726801,
+    "pid": 1478910
+   }
+  },
+  {
+   "t": 201.0609986782074,
+   "latency_s": 0.7137734889984131,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601492.5315092,
+   "t_recv": 1796601493.2452826,
+   "task": {
+    "eval_start": 1796601492.5427217,
+    "setup_s": 0.0016360282897949219,
+    "extract_s": 1.3113021850585938e-05,
+    "reload_s": 0.5698461532592773,
+    "field_s": 0.12497305870056152,
+    "cleanup_s": 0.0010178089141845703,
+    "cached": false,
+    "r10_mode": "sync",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601492.5427127,
+    "task_end": 1796601493.240247,
+    "pid": 1478907
+   }
+  },
+  {
+   "t": 204.0649836063385,
+   "latency_s": 0.15881609916687012,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601495.535494,
+   "t_recv": 1796601495.6943102,
+   "task": {
+    "eval_start": 1796601495.5452979,
+    "setup_s": 0.002689361572265625,
+    "extract_s": 1.4781951904296875e-05,
+    "reload_s": 2.6226043701171875e-06,
+    "field_s": 0.13991999626159668,
+    "cleanup_s": 0.0008723735809326172,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601495.5452862,
+    "task_end": 1796601495.6888237,
+    "pid": 1479038
+   }
+  },
+  {
+   "t": 207.06510972976685,
+   "latency_s": 0.14302372932434082,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601498.5356202,
+   "t_recv": 1796601498.678644,
+   "task": {
+    "eval_start": 1796601498.5469723,
+    "setup_s": 0.0016398429870605469,
+    "extract_s": 1.3589859008789062e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12360572814941406,
+    "cleanup_s": 0.0009419918060302734,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601498.5469615,
+    "task_end": 1796601498.6732113,
+    "pid": 1479018
+   }
+  },
+  {
+   "t": 210.06524205207825,
+   "latency_s": 0.1412220001220703,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601501.5357525,
+   "t_recv": 1796601501.6769745,
+   "task": {
+    "eval_start": 1796601501.5452626,
+    "setup_s": 0.0016129016876220703,
+    "extract_s": 3.123283386230469e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12435054779052734,
+    "cleanup_s": 0.0009047985076904297,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601501.545253,
+    "task_end": 1796601501.672191,
+    "pid": 1478994
+   }
+  },
+  {
+   "t": 213.06537413597107,
+   "latency_s": 0.16980481147766113,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601504.5358846,
+   "t_recv": 1796601504.7056894,
+   "task": {
+    "eval_start": 1796601504.555553,
+    "setup_s": 0.011924982070922852,
+    "extract_s": 3.409385681152344e-05,
+    "reload_s": 3.337860107421875e-06,
+    "field_s": 0.13176369667053223,
+    "cleanup_s": 0.0008914470672607422,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601504.5555348,
+    "task_end": 1796601504.7001953,
+    "pid": 1478988
+   }
+  },
+  {
+   "t": 216.06939816474915,
+   "latency_s": 0.15127897262573242,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601507.5399086,
+   "t_recv": 1796601507.6911876,
+   "task": {
+    "eval_start": 1796601507.5519965,
+    "setup_s": 0.0016222000122070312,
+    "extract_s": 1.3828277587890625e-05,
+    "reload_s": 2.86102294921875e-06,
+    "field_s": 0.13094735145568848,
+    "cleanup_s": 0.0010030269622802734,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601507.551986,
+    "task_end": 1796601507.6856182,
+    "pid": 1478886
+   }
+  },
+  {
+   "t": 219.06952571868896,
+   "latency_s": 0.1428978443145752,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601510.5400362,
+   "t_recv": 1796601510.682934,
+   "task": {
+    "eval_start": 1796601510.5521426,
+    "setup_s": 0.0014493465423583984,
+    "extract_s": 2.5033950805664062e-05,
+    "reload_s": 1.1920928955078125e-06,
+    "field_s": 0.12267780303955078,
+    "cleanup_s": 0.0010151863098144531,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601510.5521333,
+    "task_end": 1796601510.6773453,
+    "pid": 1478867
+   }
+  },
+  {
+   "t": 222.06965827941895,
+   "latency_s": 0.1434459686279297,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601513.5401688,
+   "t_recv": 1796601513.6836147,
+   "task": {
+    "eval_start": 1796601513.5504491,
+    "setup_s": 0.0018193721771240234,
+    "extract_s": 1.6927719116210938e-05,
+    "reload_s": 3.814697265625e-06,
+    "field_s": 0.12513446807861328,
+    "cleanup_s": 0.0009462833404541016,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601513.5504282,
+    "task_end": 1796601513.6784117,
+    "pid": 1478960
+   }
+  },
+  {
+   "t": 225.06980419158936,
+   "latency_s": 0.14227747917175293,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601516.5403147,
+   "t_recv": 1796601516.6825922,
+   "task": {
+    "eval_start": 1796601516.5519474,
+    "setup_s": 0.001825094223022461,
+    "extract_s": 1.1444091796875e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12267899513244629,
+    "cleanup_s": 0.0008695125579833984,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601516.5519361,
+    "task_end": 1796601516.67737,
+    "pid": 1478961
+   }
+  },
+  {
+   "t": 228.07363939285278,
+   "latency_s": 0.15316510200500488,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601519.5441499,
+   "t_recv": 1796601519.697315,
+   "task": {
+    "eval_start": 1796601519.5546525,
+    "setup_s": 0.002155303955078125,
+    "extract_s": 1.5974044799804688e-05,
+    "reload_s": 6.198883056640625e-06,
+    "field_s": 0.1342017650604248,
+    "cleanup_s": 0.0008804798126220703,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601519.5543833,
+    "task_end": 1796601519.6919446,
+    "pid": 1479036
+   }
+  },
+  {
+   "t": 231.07375144958496,
+   "latency_s": 0.15134263038635254,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601522.544262,
+   "t_recv": 1796601522.6956046,
+   "task": {
+    "eval_start": 1796601522.5555623,
+    "setup_s": 0.0016906261444091797,
+    "extract_s": 1.3828277587890625e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.13193225860595703,
+    "cleanup_s": 0.0010275840759277344,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601522.5555518,
+    "task_end": 1796601522.690261,
+    "pid": 1478893
+   }
+  },
+  {
+   "t": 234.0739300251007,
+   "latency_s": 0.14942145347595215,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601525.5444405,
+   "t_recv": 1796601525.693862,
+   "task": {
+    "eval_start": 1796601525.5566688,
+    "setup_s": 0.0016677379608154297,
+    "extract_s": 1.1205673217773438e-05,
+    "reload_s": 1.430511474609375e-06,
+    "field_s": 0.1291658878326416,
+    "cleanup_s": 0.0010609626770019531,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601525.5566566,
+    "task_end": 1796601525.6886237,
+    "pid": 1478892
+   }
+  },
+  {
+   "t": 237.0740659236908,
+   "latency_s": 0.14203739166259766,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601528.5445764,
+   "t_recv": 1796601528.6866138,
+   "task": {
+    "eval_start": 1796601528.5552342,
+    "setup_s": 0.001963376998901367,
+    "extract_s": 1.3113021850585938e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.12350893020629883,
+    "cleanup_s": 0.0008795261383056641,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601528.5552247,
+    "task_end": 1796601528.681642,
+    "pid": 1478851
+   }
+  },
+  {
+   "t": 240.07828974723816,
+   "latency_s": 0.14190363883972168,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601531.5488002,
+   "t_recv": 1796601531.6907039,
+   "task": {
+    "eval_start": 1796601531.5596824,
+    "setup_s": 0.0018897056579589844,
+    "extract_s": 2.2649765014648438e-05,
+    "reload_s": 5.4836273193359375e-06,
+    "field_s": 0.1233377456665039,
+    "cleanup_s": 0.0008723735809326172,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601531.559668,
+    "task_end": 1796601531.6858363,
+    "pid": 1478993
+   }
+  },
+  {
+   "t": 243.07841277122498,
+   "latency_s": 0.14216995239257812,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601534.5489233,
+   "t_recv": 1796601534.6910932,
+   "task": {
+    "eval_start": 1796601534.5610576,
+    "setup_s": 0.0018720626831054688,
+    "extract_s": 1.2874603271484375e-05,
+    "reload_s": 2.6226043701171875e-06,
+    "field_s": 0.12174820899963379,
+    "cleanup_s": 0.0009374618530273438,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601534.5610468,
+    "task_end": 1796601534.6856654,
+    "pid": 1478858
+   }
+  },
+  {
+   "t": 246.07854652404785,
+   "latency_s": 0.14257454872131348,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601537.549057,
+   "t_recv": 1796601537.6916316,
+   "task": {
+    "eval_start": 1796601537.5604126,
+    "setup_s": 0.001672506332397461,
+    "extract_s": 1.0728836059570312e-05,
+    "reload_s": 1.430511474609375e-06,
+    "field_s": 0.12346959114074707,
+    "cleanup_s": 0.0009109973907470703,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601537.5604033,
+    "task_end": 1796601537.6865094,
+    "pid": 1478910
+   }
+  },
+  {
+   "t": 249.07869577407837,
+   "latency_s": 0.14082694053649902,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601540.5492063,
+   "t_recv": 1796601540.6900332,
+   "task": {
+    "eval_start": 1796601540.5612586,
+    "setup_s": 0.0017943382263183594,
+    "extract_s": 1.239776611328125e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.12106728553771973,
+    "cleanup_s": 0.0008535385131835938,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601540.561249,
+    "task_end": 1796601540.68502,
+    "pid": 1478989
+   }
+  },
+  {
+   "t": 252.08377504348755,
+   "latency_s": 0.1416151523590088,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601543.5542855,
+   "t_recv": 1796601543.6959007,
+   "task": {
+    "eval_start": 1796601543.5646002,
+    "setup_s": 0.0016279220581054688,
+    "extract_s": 2.574920654296875e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12344479560852051,
+    "cleanup_s": 0.0009207725524902344,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601543.56459,
+    "task_end": 1796601543.6906483,
+    "pid": 1478852
+   }
+  },
+  {
+   "t": 255.08388829231262,
+   "latency_s": 0.14096522331237793,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601546.5543988,
+   "t_recv": 1796601546.695364,
+   "task": {
+    "eval_start": 1796601546.5653563,
+    "setup_s": 0.001615762710571289,
+    "extract_s": 1.1205673217773438e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.12172460556030273,
+    "cleanup_s": 0.00091552734375,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601546.5653467,
+    "task_end": 1796601546.689652,
+    "pid": 1479014
+   }
+  },
+  {
+   "t": 258.08401250839233,
+   "latency_s": 0.14397335052490234,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601549.554523,
+   "t_recv": 1796601549.6984963,
+   "task": {
+    "eval_start": 1796601549.5659926,
+    "setup_s": 0.0017659664154052734,
+    "extract_s": 1.4066696166992188e-05,
+    "reload_s": 2.86102294921875e-06,
+    "field_s": 0.12451791763305664,
+    "cleanup_s": 0.0009326934814453125,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601549.5659816,
+    "task_end": 1796601549.693254,
+    "pid": 1478855
+   }
+  },
+  {
+   "t": 261.0842161178589,
+   "latency_s": 0.14231371879577637,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601552.5547266,
+   "t_recv": 1796601552.6970403,
+   "task": {
+    "eval_start": 1796601552.5659356,
+    "setup_s": 0.0018160343170166016,
+    "extract_s": 1.2874603271484375e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.12311744689941406,
+    "cleanup_s": 0.0009629726409912109,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601552.5659254,
+    "task_end": 1796601552.6918797,
+    "pid": 1478962
+   }
+  },
+  {
+   "t": 264.0885570049286,
+   "latency_s": 0.14220261573791504,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601555.5590675,
+   "t_recv": 1796601555.70127,
+   "task": {
+    "eval_start": 1796601555.5710557,
+    "setup_s": 0.0018169879913330078,
+    "extract_s": 1.2874603271484375e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.12205219268798828,
+    "cleanup_s": 0.0009067058563232422,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601555.571046,
+    "task_end": 1796601555.6958792,
+    "pid": 1479035
+   }
+  },
+  {
+   "t": 267.08870005607605,
+   "latency_s": 0.13849639892578125,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601558.5592105,
+   "t_recv": 1796601558.697707,
+   "task": {
+    "eval_start": 1796601558.570718,
+    "setup_s": 0.0016977787017822266,
+    "extract_s": 1.1444091796875e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.1191866397857666,
+    "cleanup_s": 0.0009009838104248047,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601558.5707083,
+    "task_end": 1796601558.6925437,
+    "pid": 1478983
+   }
+  },
+  {
+   "t": 270.08883333206177,
+   "latency_s": 0.14351797103881836,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601561.5593438,
+   "t_recv": 1796601561.7028618,
+   "task": {
+    "eval_start": 1796601561.5701766,
+    "setup_s": 0.0018477439880371094,
+    "extract_s": 1.2159347534179688e-05,
+    "reload_s": 2.384185791015625e-06,
+    "field_s": 0.12485218048095703,
+    "cleanup_s": 0.0010173320770263672,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601561.5701666,
+    "task_end": 1796601561.6979518,
+    "pid": 1478883
+   }
+  },
+  {
+   "t": 273.08902740478516,
+   "latency_s": 0.1425457000732422,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601564.559538,
+   "t_recv": 1796601564.7020836,
+   "task": {
+    "eval_start": 1796601564.5708964,
+    "setup_s": 0.0018236637115478516,
+    "extract_s": 1.1682510375976562e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12306618690490723,
+    "cleanup_s": 0.0010309219360351562,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601564.5708857,
+    "task_end": 1796601564.6968644,
+    "pid": 1478957
+   }
+  },
+  {
+   "t": 276.09344029426575,
+   "latency_s": 0.14339017868041992,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601567.5639508,
+   "t_recv": 1796601567.707341,
+   "task": {
+    "eval_start": 1796601567.574552,
+    "setup_s": 0.0017139911651611328,
+    "extract_s": 1.1920928955078125e-05,
+    "reload_s": 1.430511474609375e-06,
+    "field_s": 0.12485742568969727,
+    "cleanup_s": 0.0010714530944824219,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601567.5745418,
+    "task_end": 1796601567.7022412,
+    "pid": 1478871
+   }
+  },
+  {
+   "t": 279.09356808662415,
+   "latency_s": 0.1423966884613037,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601570.5640786,
+   "t_recv": 1796601570.7064753,
+   "task": {
+    "eval_start": 1796601570.5755217,
+    "setup_s": 0.001795053482055664,
+    "extract_s": 1.1682510375976562e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.12282490730285645,
+    "cleanup_s": 0.0009686946868896484,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601570.5755117,
+    "task_end": 1796601570.7011616,
+    "pid": 1478986
+   }
+  },
+  {
+   "t": 282.09370040893555,
+   "latency_s": 0.15034008026123047,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601573.564211,
+   "t_recv": 1796601573.714551,
+   "task": {
+    "eval_start": 1796601573.5754697,
+    "setup_s": 0.0018455982208251953,
+    "extract_s": 1.1920928955078125e-05,
+    "reload_s": 2.86102294921875e-06,
+    "field_s": 0.1311962604522705,
+    "cleanup_s": 0.0010039806365966797,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601573.5754595,
+    "task_end": 1796601573.7095644,
+    "pid": 1478894
+   }
+  },
+  {
+   "t": 285.09382367134094,
+   "latency_s": 0.14710307121276855,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601576.5643342,
+   "t_recv": 1796601576.7114372,
+   "task": {
+    "eval_start": 1796601576.5776813,
+    "setup_s": 0.0019528865814208984,
+    "extract_s": 1.1682510375976562e-05,
+    "reload_s": 1.430511474609375e-06,
+    "field_s": 0.12500643730163574,
+    "cleanup_s": 0.0010683536529541016,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601576.5776703,
+    "task_end": 1796601576.7057533,
+    "pid": 1478869
+   }
+  },
+  {
+   "t": 288.0990355014801,
+   "latency_s": 0.14198660850524902,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601579.569546,
+   "t_recv": 1796601579.7115326,
+   "task": {
+    "eval_start": 1796601579.580463,
+    "setup_s": 0.0016417503356933594,
+    "extract_s": 1.0967254638671875e-05,
+    "reload_s": 1.1920928955078125e-06,
+    "field_s": 0.12318539619445801,
+    "cleanup_s": 0.000858306884765625,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601579.5804505,
+    "task_end": 1796601579.7061927,
+    "pid": 1479038
+   }
+  },
+  {
+   "t": 291.099160194397,
+   "latency_s": 0.14142441749572754,
+   "arch": "fno",
+   "error": null,
+   "t_send": 1796601582.5696707,
+   "t_recv": 1796601582.711095,
+   "task": {
+    "eval_start": 1796601582.5804245,
+    "setup_s": 0.0015079975128173828,
+    "extract_s": 2.4557113647460938e-05,
+    "reload_s": 1.9073486328125e-06,
+    "field_s": 0.1233978271484375,
+    "cleanup_s": 0.0009057521820068359,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/fno/0/results/fno.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601582.5804162,
+    "task_end": 1796601582.7062938,
+    "pid": 1478956
+   }
+  },
+  {
+   "t": 294.0992820262909,
+   "latency_s": 0.056700944900512695,
+   "arch": "pinn",
+   "error": null,
+   "t_send": 1796601585.5697925,
+   "t_recv": 1796601585.6264935,
+   "task": {
+    "eval_start": 1796601585.5822034,
+    "setup_s": 0.0014753341674804688,
+    "extract_s": 1.1682510375976562e-05,
+    "reload_s": 2.1457672119140625e-06,
+    "field_s": 0.03798961639404297,
+    "cleanup_s": 0.0007841587066650391,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/pinn/0/results/pinn.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601585.582192,
+    "task_end": 1796601585.6224875,
+    "pid": 1478892
+   }
+  },
+  {
+   "t": 297.0994083881378,
+   "latency_s": 0.05628061294555664,
+   "arch": "pinn",
+   "error": null,
+   "t_send": 1796601588.5699189,
+   "t_recv": 1796601588.6261995,
+   "task": {
+    "eval_start": 1796601588.5816395,
+    "setup_s": 0.001520395278930664,
+    "extract_s": 1.430511474609375e-05,
+    "reload_s": 1.430511474609375e-06,
+    "field_s": 0.03841853141784668,
+    "cleanup_s": 0.0007929801940917969,
+    "cached": true,
+    "r10_mode": "cached",
+    "r10_served": "/pscratch/sd/m/merzky/dt-pm8/xgf/playground-r12-r1-62777515/WindField/pinn/0/results/pinn.tar.gz",
+    "r10_fresh": true,
+    "task_start": 1796601588.5816295,
+    "task_end": 1796601588.6224105,
+    "pid": 1478959
+   }
+  }
+ ],
+ "states": [
+  {
+   "t": 7.3909759521484375e-06,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1
+   },
+   "last_error": null
+  },
+  {
+   "t": 12.003552198410034,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 4
+   },
+   "last_error": null
+  },
+  {
+   "t": 24.006794929504395,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 8
+   },
+   "last_error": null
+  },
+  {
+   "t": 36.00981664657593,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 12
+   },
+   "last_error": null
+  },
+  {
+   "t": 48.01287484169006,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 16
+   },
+   "last_error": null
+  },
+  {
+   "t": 60.01605582237244,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 20
+   },
+   "last_error": null
+  },
+  {
+   "t": 72.01928997039795,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 24
+   },
+   "last_error": null
+  },
+  {
+   "t": 84.02256226539612,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 28
+   },
+   "last_error": null
+  },
+  {
+   "t": 96.02581453323364,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 32
+   },
+   "last_error": null
+  },
+  {
+   "t": 108.02927279472351,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 36
+   },
+   "last_error": null
+  },
+  {
+   "t": 120.03293538093567,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 40
+   },
+   "last_error": null
+  },
+  {
+   "t": 132.03649425506592,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 44
+   },
+   "last_error": null
+  },
+  {
+   "t": 144.0400640964508,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 48
+   },
+   "last_error": null
+  },
+  {
+   "t": 156.04382824897766,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 52
+   },
+   "last_error": null
+  },
+  {
+   "t": 168.04751467704773,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 56
+   },
+   "last_error": null
+  },
+  {
+   "t": 180.05133724212646,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 60
+   },
+   "last_error": null
+  },
+  {
+   "t": 192.05672526359558,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 64
+   },
+   "last_error": null
+  },
+  {
+   "t": 204.06110048294067,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 68
+   },
+   "last_error": null
+  },
+  {
+   "t": 216.0654788017273,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 72
+   },
+   "last_error": null
+  },
+  {
+   "t": 228.06990432739258,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 76
+   },
+   "last_error": null
+  },
+  {
+   "t": 240.07417702674866,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 80
+   },
+   "last_error": null
+  },
+  {
+   "t": 252.07878851890564,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 84
+   },
+   "last_error": null
+  },
+  {
+   "t": 264.08432149887085,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 88
+   },
+   "last_error": null
+  },
+  {
+   "t": 276.08913469314575,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 92
+   },
+   "last_error": null
+  },
+  {
+   "t": 288.0939269065857,
+   "state": "running",
+   "calls": {
+    "add_input": 1,
+    "add_agent": 1,
+    "add_task": 1,
+    "add_investigator": 3,
+    "start": 1,
+    "get_inference": 96
+   },
+   "last_error": null
+  }
+ ],
+ "summary": {
+  "na": {
+   "n": 61,
+   "p50_ms": 10.650873184204102,
+   "min_ms": 9.643077850341797,
+   "max_ms": 18.718481063842773
+  },
+  "fno": {
+   "n": 37,
+   "p50_ms": 143.39017868041992,
+   "min_ms": 138.49639892578125,
+   "max_ms": 713.7734889984131
+  },
+  "pinn": {
+   "n": 2,
+   "p50_ms": 56.49077892303467,
+   "min_ms": 56.28061294555664,
+   "max_ms": 56.700944900512695
+  }
+ },
+ "first_seen_s": {
+  "na": 0.0031745433807373047,
+  "fno": 183.05635952949524,
+  "pinn": 294.0992820262909
+ }
+}
