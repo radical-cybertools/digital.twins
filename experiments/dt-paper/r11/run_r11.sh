@@ -145,6 +145,9 @@ SB
 
     cleanup() {
         trap - EXIT INT TERM
+        # first close the run's DT session on the broker: the dispatcher
+        # tears its pool down (no stray replacement pilots after an abort)
+        [ -s "$RUN/results.json" ] && timeout 60 "$PY" "$HERE/close_session.py" "$RUN/results.json"
         "$SELF" ep stop pool_login
         for f in "$RUN"/ep/*.slurmid; do
             [ -s "$f" ] && "$SAFE_PROC" job-add "$R11_TAG" "$(cat "$f")" 2>/dev/null

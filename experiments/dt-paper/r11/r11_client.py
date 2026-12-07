@@ -193,6 +193,7 @@ def main() -> int:
         dt = runtime.get_plugin(tsr.DT_HOST, "dt", config=session_config)
         sid = dt.sid
         res["sid"] = sid
+        save()   # the sid on disk at once: run_r11.sh closes the session on abort
         rec.event("session", sid=sid, s=time.time() - t0)
         twin = dt.create_twin()
         res["twin"] = twin
