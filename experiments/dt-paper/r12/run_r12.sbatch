@@ -28,7 +28,7 @@ E=$X/e6-use-cases
 R=$X/results/r12-windfield-two-phase; mkdir -p $R
 L=$W/orbit-logs
 D=stack-r12-$(date -u +%Y%m%d)
-J=$SLURM_JOB_ID
+J=${R12_JTAG:-$SLURM_JOB_ID}   # R12_JTAG: distinct tag per srun step in one allocation
 export PATH=$VE/bin:$ENV/bin:$PATH
 export TF_CPP_MIN_LOG_LEVEL=1 R8_FS=/pscratch R8_BACKEND=dragon_native
 NV=$(ls -d $ENV/lib/python3.12/site-packages/nvidia/*/lib | paste -sd:)
