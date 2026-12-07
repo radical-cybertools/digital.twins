@@ -106,6 +106,9 @@ def main() -> int:
     p.add_argument("--settle", type=float, default=120.0)
     p.add_argument("--tail", type=float, default=0.0, help="probing after the last cycle")
     p.add_argument("--up-timeout", type=float, default=1200.0, help="pilots up / replaced")
+    p.add_argument("--start-deadline", type=float, default=None,
+                   help="epoch by which the initial pilots must be ACTIVE (overrides "
+                        "--up-timeout for the start only; replacements keep --up-timeout)")
     p.add_argument("--out", required=True)
     args = p.parse_args()
 
@@ -196,7 +199,7 @@ def main() -> int:
         mon = pl.Monitor(pa, runtime, sid, twin, rec)
         mon.start()
         threads.append(mon)
-        deadline = time.time() + args.up_timeout
+        deadline = args.start_deadline or (time.time() + args.up_timeout)
         while time.time() < deadline and len(mon.active_pilots()) < args.pilots:
             time.sleep(1.0)
         live = mon.active_pilots()
