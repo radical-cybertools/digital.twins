@@ -35,6 +35,8 @@ export TLS=${TLS:-$W/r11-tls}
 export SAFE_PROC=${SAFE_PROC:-$HOME/dots/bin/safe-proc}
 export SAFE_RM=${SAFE_RM:-$HOME/dots/bin/safe-rm}
 export SAFE_PROC_STATE=${SAFE_PROC_STATE:-$W/r11-safe-proc}
+# pinned before HOME moves into the run dir (safe-rm reads its registry from HOME)
+export SAFE_RM_REGISTRY=${SAFE_RM_REGISTRY:-$HOME/.cache/safe-rm/registry.json}
 export PILOT_QOS=${PILOT_QOS:-regular} PILOT_ACCOUNT=${PILOT_ACCOUNT:-m5290_g}
 export PREWARM_N=${PREWARM_N:-128}
 
