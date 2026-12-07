@@ -1,0 +1,43 @@
+From 85fefaec3023a5ad39040a90bec2f03da6e12f9f Mon Sep 17 00:00:00 2001
+From: Andre Merzky <andre@merzky.net>
+Date: Mon, 7 Dec 2026 04:38:53 +0100
+Subject: [PATCH] r11 (local, not pushed): task directories survive a rerun
+ (requeue after endpoint loss)
+
+register_task with exist_ok=False (training, simulation, davis) failed
+with FileExistsError when the task dispatcher requeued a task of a lost
+endpoint: the first attempt had already created the directory.  Move the
+earlier attempt aside to <task_dir>.attempt-<n> and start fresh, so
+attempts never mix and the rerun succeeds; inference directories
+(exist_ok=True) are unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_019pcAHiQLyDh1mTv8Xvvd6v
+---
+ utils_architecture.py | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/utils_architecture.py b/utils_architecture.py
+index 4922a22..d71d19b 100644
+--- a/utils_architecture.py
++++ b/utils_architecture.py
+@@ -63,6 +63,16 @@ def register_task(
+     env["FULL_TASK_NAME"] = fpath
+ 
+     task_dir = env["PLAYGROUND_DIR"] + fpath
++    if not exist_ok and os.path.isdir(task_dir):
++        # R11 (local patch): a task that is run again -- the task dispatcher
++        # requeues the tasks of a lost endpoint -- finds the directory of its
++        # earlier attempt.  Keep that attempt's (possibly partial) output
++        # under <task_dir>.attempt-<n> and start this one in a fresh
++        # directory, so the attempts never mix and the rerun cannot fail.
++        n = 1
++        while os.path.exists(f"{task_dir}.attempt-{n}"):
++            n += 1
++        os.rename(task_dir, f"{task_dir}.attempt-{n}")
+     os.makedirs(task_dir, exist_ok=exist_ok)
+     os.makedirs(task_dir + "/results", exist_ok=exist_ok)
+     os.makedirs(task_dir + "/logs", exist_ok=exist_ok)
+-- 
+2.53.0
+
