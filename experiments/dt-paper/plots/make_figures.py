@@ -1061,6 +1061,41 @@ def fig_longrun(fig):
     ax2.set_xlim(0.3, len(xs) + 0.7)
 
 
+def fig_poolkill(fig):
+    """Pool failover on Perlmutter, adopt layout (pool-pm, synthetic twin at
+    2 Hz): latency of every answer through three losses of one of the two
+    pool endpoints, with loss and declared-lost markers."""
+    d = SRC.load("pool-pm/adopt-2hz-pilots-pm-62560682.json.gz")[0]
+    inp = d["raw"]["inputs"]
+    pts = sorted((inp[str(a["seq"])], a["t_recv"] - inp[str(a["seq"])])
+                 for a in d["raw"]["answers"] if str(a["seq"]) in inp)
+    t0 = d["cycles"][0]["t_kill"] - 60
+    pts = [(t - t0, v) for t, v in pts if t >= t0]
+    ax = fig.subplots()
+    ax.grid(axis="y", color="#e5e5e5", linewidth=0.6)
+    ax.scatter([p[0] for p in pts], [p[1] for p in pts], s=2.5, color=DT_A,
+               zorder=3, linewidths=0)
+    for c in d["cycles"]:
+        ax.axvline(c["t_kill"] - t0, color=DT_B, ls=":", lw=1.0)
+        ax.axvline(c["t_kill"] + c["lost_s"] - t0, color=BASE, ls="--", lw=0.8)
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(LogLocator(base=10, subs=(1,)))
+    ax.yaxis.set_major_formatter(FuncFormatter(
+        lambda v, _: f"{v:g} s" if v >= 1 else f"{v * 1000:g} ms"))
+    ax.set_ylim(0.05, 40)
+    ax.set_xlim(0, max(p[0] for p in pts) + 5)
+    ax.set_xlabel("time [s]")
+    ax.set_ylabel("answer time")
+    ax.legend(handles=[
+        Line2D([], [], color=DT_A, marker="o", linestyle="none", markersize=2,
+               label="answer"),
+        Line2D([], [], color=DT_B, linestyle=":", linewidth=1.0,
+               label="endpoint lost"),
+        Line2D([], [], color=BASE, linestyle="--", linewidth=0.8,
+               label="loss declared"),
+    ], frameon=False, fontsize=5.5, ncol=3, loc="upper right")
+
+
 # WindField's operating point, from the paper's tab:windfield-op (xGFabric
 # fix/pinn-eval: tasks/common/config.sh, service/sensor_publisher.py;
 # results/r8/r8-e/r8e-table-stack-r8-20261114.md): (conservative, generous)
@@ -1244,7 +1279,8 @@ FIGURES = {
     "sites": (fig_sites, 1.9, "col"),
     "twins": (fig_twins, 2.2, "wide"),
     "timescales": (fig_timescales, 3.7, "col"),
-    "longrun": (fig_longrun, 2.4, "col"),
+    "longrun": (fig_longrun, 2.15, "col"),
+    "poolkill": (fig_poolkill, 1.2, "col"),
     "headroom": (fig_headroom, 2.3, "wide"),
     "drift": (fig_drift, 1.6, "col"),
 }
