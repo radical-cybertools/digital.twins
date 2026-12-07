@@ -1,0 +1,152 @@
+{
+  "from_utc": "2026-12-02T00:00:14.778Z",
+  "to_utc": "2026-12-02T23:59:15.010Z",
+  "events": {
+    "endpoint_killed": 1,
+    "learning_resumed": 1,
+    "loss_detected": 1,
+    "probe": 2880,
+    "reattach": 24,
+    "stats": 96
+  },
+  "probes": {
+    "inf": {
+      "n": 1440,
+      "ok": 1440,
+      "availability": 1.0,
+      "rtt_ms": {
+        "n": 1440,
+        "p50": 13.054132461547852,
+        "p90": 14.813423156738281,
+        "p99": 18.367767333984375,
+        "max": 41.36466979980469
+      },
+      "errors": []
+    },
+    "lrn": {
+      "n": 1440,
+      "ok": 1440,
+      "availability": 1.0,
+      "rtt_ms": {
+        "n": 1440,
+        "p50": 11.125445365905762,
+        "p90": 13.324975967407227,
+        "p99": 16.381025314331055,
+        "max": 34.56425666809082
+      },
+      "errors": []
+    }
+  },
+  "outages": [],
+  "epochs": [
+    1
+  ],
+  "reattach": {
+    "n": 24,
+    "ok": 24,
+    "attach_s": {
+      "n": 24,
+      "p50": 0.028853535652160645,
+      "p90": 0.031084299087524414,
+      "p99": 0.07502031326293945,
+      "max": 0.07502031326293945
+    }
+  },
+  "loss": {
+    "kills": 1,
+    "detected": 1,
+    "not_detected": 0,
+    "detect_s": {
+      "n": 1,
+      "p50": 10.08620572090149,
+      "p90": 10.08620572090149,
+      "p99": 10.08620572090149,
+      "max": 10.08620572090149
+    },
+    "resume_s": {
+      "n": 1,
+      "p50": 2.3040568828582764,
+      "p90": 2.3040568828582764,
+      "p99": 2.3040568828582764,
+      "max": 2.3040568828582764
+    },
+    "cycle_failures": 0
+  },
+  "resources": {
+    "broker": {
+      "rss_kb": {
+        "first": 187432,
+        "last": 187600,
+        "max": 187600
+      },
+      "threads": {
+        "first": 122,
+        "last": 122,
+        "max": 122
+      },
+      "fds": {
+        "first": 72,
+        "last": 72,
+        "max": 72
+      }
+    },
+    "inference": {
+      "rss_kb": {
+        "first": 323880,
+        "last": 324396,
+        "max": 324396
+      },
+      "threads": {
+        "first": 79,
+        "last": 80,
+        "max": 82
+      },
+      "fds": {
+        "first": 21,
+        "last": 21,
+        "max": 22
+      }
+    },
+    "learning": {
+      "rss_kb": {
+        "first": 220456,
+        "last": 220236,
+        "max": 220456
+      },
+      "threads": {
+        "first": 70,
+        "last": 70,
+        "max": 72
+      },
+      "fds": {
+        "first": 20,
+        "last": 20,
+        "max": 21
+      }
+    },
+    "driver": {
+      "rss_kb": {
+        "first": 110364,
+        "last": 110368,
+        "max": 110368
+      },
+      "threads": {
+        "first": 74,
+        "last": 74,
+        "max": 74
+      },
+      "fds": {
+        "first": 29,
+        "last": 29,
+        "max": 29
+      }
+    }
+  },
+  "notable": {
+    "driver_start": [],
+    "session_a_created": [],
+    "session_a_lost": [],
+    "client_rebuild": [],
+    "client_rebuild_failed": []
+  }
+}

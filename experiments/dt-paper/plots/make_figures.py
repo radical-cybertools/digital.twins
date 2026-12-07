@@ -1002,11 +1002,19 @@ def fig_timescales(fig):
 
 
 def fig_longrun(fig):
-    """The 21-day run (2026-11-10 to 11-30, DT service on a host outside
-    NERSC): daily p50 / p99 of the two probed twins, the daily
-    learning-endpoint loss (reported after, learning resumed after), and
-    the hourly reattaches."""
-    days = [f"e5-long/run-20261110/summary-202611{d:02d}.json" for d in range(10, 31)]
+    """The long run (from 2026-11-10, DT service on a host outside NERSC;
+    every committed daily summary): daily p50 / p99 of the two probed twins,
+    the daily learning-endpoint loss (reported after, learning resumed
+    after), and the hourly reattaches."""
+    import datetime
+    day0 = datetime.date(2026, 11, 10)
+    days = []
+    for i in range(60):
+        d = day0 + datetime.timedelta(days=i)
+        rel = f"e5-long/run-20261110/summary-{d:%Y%m%d}.json"
+        if not os.path.exists(os.path.join(RES, rel)):
+            break
+        days.append(rel)
     sums = [SRC.load(d)[0] for d in days]
     xs = list(range(1, len(sums) + 1))
     ax1, ax2 = fig.subplots(2, 1, sharex=True,
@@ -1047,8 +1055,9 @@ def fig_longrun(fig):
     ax2.set_ylabel("loss [s]")
     ax2.legend(frameon=False, fontsize=5.5, ncol=2, loc="center right",
                bbox_to_anchor=(1.0, 0.55), handlelength=1.0, columnspacing=1.0)
-    ticks = [1, 6, 11, 16, 21]
-    ax2.set_xticks(ticks, [f"Nov {9 + t}" for t in ticks])
+    ticks = list(range(1, len(xs) + 1, 7))
+    ax2.set_xticks(ticks, [f"{day0 + datetime.timedelta(days=t - 1):%b %-d}"
+                           for t in ticks])
     ax2.set_xlim(0.3, len(xs) + 0.7)
 
 
