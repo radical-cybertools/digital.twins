@@ -1052,7 +1052,7 @@ def fig_longrun(fig):
                  linestyle="none", marker=mark, markersize=2.5, color=color,
                  label=label)
     ax2.set_ylim(0, 13)
-    ax2.set_ylabel("loss [s]")
+    ax2.set_ylabel("time [s]")
     ax2.legend(frameon=False, fontsize=5.5, ncol=2, loc="center right",
                bbox_to_anchor=(1.0, 0.55), handlelength=1.0, columnspacing=1.0)
     ticks = list(range(1, len(xs) + 1, 7))
