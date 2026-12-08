@@ -109,6 +109,8 @@ def main() -> int:
     p.add_argument("--start-deadline", type=float, default=None,
                    help="epoch by which the initial pilots must be ACTIVE (overrides "
                         "--up-timeout for the start only; replacements keep --up-timeout)")
+    p.add_argument("--wait-full", action="store_true",
+                   help="before a cycle, wait for a pilot lost otherwise to be replaced")
     p.add_argument("--out", required=True)
     args = p.parse_args()
 
@@ -145,7 +147,12 @@ def main() -> int:
             "session_config": session_config, "args": vars(args),
             "env": {k: os.environ.get(k) for k in ("R10_PREWARM", "R10_PREWARM_N",
                                                    "R10_PREWARM_HOLD", "R8_WARM_MODEL",
-                                                   "DT_STREAM_BACKEND")},
+                                                   "DT_STREAM_BACKEND", "R12_TWO_PHASE",
+                                                   "R12_WORKERS", "R12_PARALLEL",
+                                                   "R12_TIMEOUT", "WARM_JOIN",
+                                                   "WARM_JOIN_N", "WARM_JOIN_WORKERS",
+                                                   "WARM_JOIN_EVERY", "PILOT_ENV",
+                                                   "RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW")},
         },
         "probes": [], "states": [], "cycles": [],
     }
@@ -266,6 +273,15 @@ def main() -> int:
 
         for k in range(args.cycles):
             live = mon.active_pilots()
+            if len(live) < 2 and args.wait_full:
+                # a pilot lost otherwise (walltime, preemption): wait for its
+                # replacement instead of ending the run
+                rec.event("cycle_wait_full", cycle=k, live=len(live))
+                deadline = time.time() + args.up_timeout
+                while time.time() < deadline and len(mon.active_pilots()) < args.pilots:
+                    time.sleep(1.0)
+                time.sleep(args.settle if len(mon.active_pilots()) >= 2 else 0.0)
+                live = mon.active_pilots()
             if len(live) < 2:
                 raise RuntimeError(f"cycle {k}: only {len(live)} live pilot(s)")
             ep, job = live[0]["child_endpoint_name"], live[0].get("psij_job_id")

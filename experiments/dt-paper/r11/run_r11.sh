@@ -10,6 +10,8 @@
 #   sbatch -A m5290 -q regular -C cpu -N 1 -t 02:00:00 r11/run_r11.sh [r11_client.py args]
 #   run_r11.sh ep kill-job NAME JOB        called by r11_client.py (scancel a pilot)
 #
+# PILOT_ENV: extra 'K=V K=V' exported on the pilots (L1: R12_TWO_PHASE=1).
+#
 # Needs in $RUN/tls (copied from radical.3:dt-r11/run/tls/ by scp before the
 # job; never through the channel): broker_cert.pem, broker.token.
 #
@@ -82,7 +84,7 @@ if [ "${1:-}" = _inner ]; then
     shift
     N0=$(hostname -s)
     export RADICAL_ORBIT_BROKER_URL=$BROKER
-    export PYTHONPATH=$ORBIT/src:$STACK/rhapsody/src:$STACK/digital.twins/src:$STACK/radical.asyncflow/src:$STACK/ROSE:$XGF_DIR
+    export PYTHONPATH=$ORBIT/src:$STACK/rhapsody/src:${DT_SRC:-$STACK/digital.twins/src}:$STACK/radical.asyncflow/src:$STACK/ROSE:$XGF_DIR
     export PYTHONPATH=$PYTHONPATH:$STACK/digital.twins/experiments/dt-paper/e5-persistence/pool
     export DT_STREAM_BACKEND=orbit
     touch "$RUN/stamp"
@@ -122,6 +124,7 @@ export RADICAL_ORBIT_RHAPSODY_BACKEND=dragon_native RADICAL_ORBIT_RHAPSODY_NOTIF
 export DT_STREAM_BACKEND=orbit TF_FORCE_GPU_ALLOW_GROWTH=true TF_CPP_MIN_LOG_LEVEL=1
 export XGF_DIR=$XGF_DIR XGF_WORKSPACE=$PG PLAYGROUND_DIR=$PG R8_TIMING_DIR=$TD R8_WARM_MODEL=1 R8_FS=/pscratch
 export R10_PREWARM=1 R10_REF_DIR=$R10_REF_DIR
+export ${PILOT_ENV:-R11_NO_EXTRA_ENV=1}
 export RADICAL_ORBIT_LOG_FILE=$RUN/logs/pilot-\$name.log
 cd $XGF_DIR
 ulimit -Sn \$(ulimit -Hn)
