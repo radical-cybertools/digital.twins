@@ -110,7 +110,10 @@ def main() -> int:
                    help="epoch by which the initial pilots must be ACTIVE (overrides "
                         "--up-timeout for the start only; replacements keep --up-timeout)")
     p.add_argument("--wait-full", action="store_true",
-                   help="before a cycle, wait for a pilot lost otherwise to be replaced")
+                   help="before each cycle, wait until the pool is full "
+                        "(pilots lost otherwise, e.g. walltime)")
+    p.add_argument("--full-stable", type=float, default=60.0,
+                   help="with --wait-full: seconds the pool must have been full first")
     p.add_argument("--out", required=True)
     args = p.parse_args()
 
@@ -278,15 +281,30 @@ def main() -> int:
 
         for k in range(args.cycles):
             live = mon.active_pilots()
-            if len(live) < 2 and args.wait_full:
-                # a pilot lost otherwise (walltime, preemption): wait for its
-                # replacement instead of ending the run
-                rec.event("cycle_wait_full", cycle=k, live=len(live))
-                deadline = time.time() + args.up_timeout
-                while time.time() < deadline and len(mon.active_pilots()) < args.pilots:
+            if args.wait_full:
+                # pilots also end otherwise (walltime, preemption): before a
+                # kill, wait until the pool has been full for --full-stable s,
+                # however often a pilot drops meanwhile (bounded by
+                # 2 x --up-timeout)
+                t_w = time.time()
+                deadline = t_w + 2 * args.up_timeout
+                full_since, drops, was_full = None, 0, len(live) >= args.pilots
+                while time.time() < deadline:
+                    full = len(mon.active_pilots()) >= args.pilots
+                    if full and full_since is None:
+                        full_since = time.time()
+                    elif not full:
+                        drops += was_full
+                        full_since = None
+                    was_full = full
+                    if full_since is not None and \
+                            time.time() - full_since >= args.full_stable:
+                        break
                     time.sleep(1.0)
-                time.sleep(args.settle if len(mon.active_pilots()) >= 2 else 0.0)
                 live = mon.active_pilots()
+                if time.time() - t_w > args.full_stable + 5:
+                    rec.event("cycle_wait_full", cycle=k, live=len(live),
+                              waited_s=time.time() - t_w, drops=drops)
             if len(live) < 2:
                 raise RuntimeError(f"cycle {k}: only {len(live)} live pilot(s)")
             ep, job = live[0]["child_endpoint_name"], live[0].get("psij_job_id")
