@@ -34,12 +34,34 @@ def boot(xs, q, n=2000, seed=1):
 
 
 def intervals(res):
-    hist = (res.get("pool_final") or {}).get("pilot_history") or []
+    """ACTIVE intervals per pilot: the final pilot history, else the
+    monitor's pilot events; an endpoint's first 'lost'/'absent' after it
+    was active ends a pilot whose end the monitor missed."""
     end = max(p["t_recv"] for p in res["probes"]) if res["probes"] else 0
+    pil = {p["pid"]: dict(p) for p in
+           (res.get("pool_final") or {}).get("pilot_history") or []}
+    ev = res.get("events") or []
+    for e in ev:
+        if e.get("kind") == "pilot":
+            d = pil.setdefault(e["pid"], {"pid": e["pid"]})
+            for k in ("active_at", "finished_at", "submitted_at", "state", "endpoint", "job"):
+                if e.get(k) is not None:
+                    d[k] = e[k]
+            if e.get("endpoint"):
+                d.setdefault("child_endpoint_name", e["endpoint"])
     iv = []
-    for p in hist:
-        if p.get("active_at"):
-            iv.append((p["active_at"], p.get("finished_at") or end, p))
+    for p in pil.values():
+        a = p.get("active_at")
+        if not a:
+            continue
+        b = p.get("finished_at")
+        if not b:
+            ep = p.get("child_endpoint_name")
+            lost = [e["t"] for e in ev if e.get("kind") == "liveness"
+                    and e.get("endpoint") == ep and e["t"] > a
+                    and e.get("liveness") in ("lost", "absent")]
+            b = min(lost) if lost else end
+        iv.append((a, b, p))
     return sorted(iv, key=lambda x: x[0])
 
 
