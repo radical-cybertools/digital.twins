@@ -25,5 +25,5 @@ export WARM_JOIN_WORKERS=${WARM_JOIN_WORKERS:-60} WARM_JOIN_EVERY=${WARM_JOIN_EV
 export RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0
 # digitaltwin from this checkout (the two-phase loader runtime)
 export DT_SRC=${DT_SRC:-$(cd "$L1/../../.." && pwd)/src}
-export PILOT_ENV="R12_TWO_PHASE=1 RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0"
+export PILOT_ENV="R12_TWO_PHASE=1 RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0 XGF_GPU_SPREAD=${XGF_GPU_SPREAD:-4} R10_KEEP=${R10_KEEP:-2}"
 exec sbatch "${sb[@]}" "$HERE/run_r11.sh" "$@"
