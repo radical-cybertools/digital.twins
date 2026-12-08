@@ -16,6 +16,8 @@ export RADICAL_ORBIT_LOG_FILE=$R/logs/broker.log RADICAL_ORBIT_BROKER_URL=https:
 export RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0
 export PYTHONPATH=$R/src/orbit/src:$R/src/dt/src:$R/src/xgf
 export DT_STREAM_BACKEND=orbit
+# the agent's r8_timing events (publish, activate) land here
+export R8_TIMING_DIR=$R/timing; mkdir -p $R8_TIMING_DIR
 ulimit -Sn $(ulimit -Hn)
 cd $R/src/xgf
 exec $V/bin/python $V/bin/radical-orbit-broker.py --host 0.0.0.0 --port 8013 \
