@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import random
+import time
 
 
 def pct(xs, q):
@@ -31,6 +32,28 @@ def boot(xs, q, n=2000, seed=1):
     rnd = random.Random(seed)
     vals = sorted(pct([rnd.choice(xs) for _ in xs], q) for _ in range(n))
     return vals[int(0.025 * n)], vals[int(0.975 * n) - 1]
+
+
+def broker_intervals(fn, offset):
+    """ACTIVE intervals from the broker log: 'pilot X registered' to
+    'pilot X -> FAILED|DONE' (log times are local, UTC + offset s)."""
+    import calendar
+    import re
+    pat = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) .*pilot (p\.[0-9a-f]+) "
+                     r"(registered|→ (FAILED|DONE))")
+    start, iv, last = {}, [], 0
+    for line in open(fn, errors="replace"):
+        m = pat.match(line)
+        if not m:
+            continue
+        t = calendar.timegm(time.strptime(m.group(1), "%Y-%m-%d %H:%M:%S")) - offset
+        last = max(last, t)
+        if m.group(3) == "registered":
+            start[m.group(2)] = t
+        elif m.group(2) in start:
+            iv.append((start.pop(m.group(2)), t, {"pid": m.group(2), "end": m.group(4)}))
+    iv += [(a, float("inf"), {"pid": p, "end": None}) for p, a in start.items()]
+    return sorted(iv, key=lambda x: x[0])
 
 
 def intervals(res):
@@ -82,15 +105,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("results", nargs="+")
     ap.add_argument("--csv")
+    ap.add_argument("--broker-log", action="append", default=[],
+                    help="pilot intervals from this broker log (one per results file, same order)")
+    ap.add_argument("--log-offset", type=float, default=3600.0,
+                    help="broker log local time minus UTC, s (radical.3: 3600)")
     ap.add_argument("--skip", type=float, default=None,
                     help="ignore probes before this many s after twin start "
                          "(default: until the first model answer)")
     a = ap.parse_args()
     phase_lat, seg_stats, join_lat = {}, {}, {}
     rows, errors = [], 0
-    for fn in a.results:
+    for i, fn in enumerate(a.results):
         res = json.load(open(fn))
-        iv = intervals(res)
+        iv = broker_intervals(a.broker_log[i], a.log_offset) \
+            if i < len(a.broker_log) else intervals(res)
         probes = sorted(res["probes"], key=lambda p: p["t_send"])
         first = next((p["t_recv"] for p in probes
                       if p["arch"] in ("fno", "pinn", "pcr")), None)
