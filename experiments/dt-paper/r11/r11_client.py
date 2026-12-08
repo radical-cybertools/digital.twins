@@ -121,7 +121,12 @@ def main() -> int:
 
     from digitaltwin.components import NULL_DTYPE, TypedData
 
-    config = dict(os.environ)
+    # the twin's config travels with every task record: no secrets in it
+    # (the broker token was stored thousands of times in L1's smoke), and
+    # none of the shell's bulk
+    config = {k: v for k, v in os.environ.items()
+              if not any(x in k.upper() for x in ("TOKEN", "SECRET", "PASSW", "_KEY"))
+              and not k.startswith(("BASH_FUNC_", "LS_COLORS"))}
     playground = config["PLAYGROUND_DIR"]
 
     # pool_loss's pool declaration and monitor, with this run's arguments
