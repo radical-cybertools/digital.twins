@@ -112,6 +112,8 @@ def main() -> int:
     p.add_argument("--wait-full", action="store_true",
                    help="before each cycle, wait until the pool is full "
                         "(pilots lost otherwise, e.g. walltime)")
+    p.add_argument("--max-requeues", type=int, default=None,
+                   help="the pool strategy's max_requeues (dispatcher default 1)")
     p.add_argument("--full-stable", type=float, default=60.0,
                    help="with --wait-full: seconds the pool must have been full first")
     p.add_argument("--out", required=True)
@@ -141,6 +143,11 @@ def main() -> int:
     session_config = {"engines": {"inference": {"pool": args.pool},
                                   "learning": {"pool": args.pool}},
                       "pools": [pl.pool_config(pa)]}
+    if args.max_requeues is not None:
+        # the conservative strategy fails a task lost more than once (default
+        # 1); with a loss every few minutes a long task can be lost twice
+        session_config["pools"][0].setdefault("strategy_config", {})[
+            "max_requeues"] = args.max_requeues
 
     res = {
         "provenance": {
