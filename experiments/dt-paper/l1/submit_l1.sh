@@ -1,6 +1,6 @@
 #!/bin/bash
 # L1: the real WindField twin on a pool of two A100 pilots, broker outside
-# NERSC (radical.3:8013), several pilot losses, warm join.  R11's service
+# NERSC (radical.3:8010), several pilot losses, warm join.  R11's service
 # job (r11/run_r11.sh, r11/r11_client.py) with:
 #   - R12 two-phase model activation (loader) on the pool,
 #   - xGFabric's warm join (exp/warm-join): a joining pilot's workers are
@@ -16,8 +16,13 @@ L1=$(cd "$(dirname "$0")" && pwd)
 export HERE=${HERE:-$(cd "$L1/../r11" && pwd)}
 sb=(); while [ $# -gt 0 ] && [ "$1" != -- ]; do sb+=("$1"); shift; done
 [ "${1:-}" = -- ] && shift
+<<<<<<< Updated upstream
 export BROKER=${BROKER:-https://95.217.193.116:8013}
 export OUT=${OUT:-$(cd "$L1/.." && pwd)/results/l1-warm-join}
+=======
+export BROKER=${BROKER:-https://95.217.193.116:8010}
+export OUT=${OUT:-$HERE/../results/l1-warm-join}
+>>>>>>> Stashed changes
 export R12_TWO_PHASE=1 R12_WORKERS=${R12_WORKERS:-128} R12_PARALLEL=${R12_PARALLEL:-8}
 export R12_TIMEOUT=${R12_TIMEOUT:-45}
 export WARM_JOIN=${WARM_JOIN:-1} WARM_JOIN_N=${WARM_JOIN_N:-128}

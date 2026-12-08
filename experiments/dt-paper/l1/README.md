@@ -17,5 +17,5 @@ Perlmutter), run for hours with several pilot losses, plus:
 - RADICAL_ORBIT_RHAPSODY_NOTIFY_WINDOW=0 on broker, pilots and client.
 
 Run: broker `safe-proc run l1-broker -- bash ~/dt-l1/run/broker.sh` on
-radical.3 (`r3/broker.sh`, port 8013), then on Perlmutter
+radical.3 (`r3/broker.sh`, port 8010), then on Perlmutter
 `l1/submit_l1.sh <sbatch args> -- <r11_client args>`.
