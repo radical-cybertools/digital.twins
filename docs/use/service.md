@@ -162,7 +162,7 @@ Limits:
   unreachable `learning` endpoint does).
 - The dashboard draws lanes for `inference` and `learning` only; tasks on
   other engines do not appear there.
-- Client and service must run the same `radical.doppelganger` version (0.1.0
+- Client and service must run the same `radical.doppelganger` version (0.1.1
   introduced `engine=`).  The check needs installed packages: run from a
   source tree, both sides report `unknown` and the check passes.
 

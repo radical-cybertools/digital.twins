@@ -32,7 +32,7 @@ Every graph verb is one `twin_call`:
 {"verb":    "add_task",
  "payload": "<base64 cloudpickle of {'args': [...], 'kwargs': {...}}>",
  "client":  {"python": "3.12", "cloudpickle": "3.1.1",
-             "radical.doppelganger": "0.1.0"}}
+             "radical.doppelganger": "0.1.1"}}
 ```
 
 - `verb` is one of `add_task`, `add_investigator`, `add_agent`,
