@@ -25,6 +25,7 @@ endpoint hosting works the same way.  The plugin owns
 """
 
 import asyncio
+import inspect
 import json
 import logging
 import os
@@ -163,19 +164,26 @@ class PluginDT(Plugin):
 
     # -- session policy -----------------------------------------------------
 
-    def _normalize_session_policy(self, data: dict) -> tuple:
+    async def _normalize_session_policy(self, data: dict) -> tuple:
         """Force `persistent`.
 
         Twins run for days and clients attach opportunistically; a session
         that expires under an absent client would take its twins with it.
         Teardown is explicit only (`unregister_session`).
+
+        ORBIT 0.8 made the base method a coroutine; 0.7's is a plain
+        method.  Both are supported.
         """
 
         forced = dict(data or {})
         forced["lifetime"] = "persistent"
         forced.pop("ttl", None)
 
-        return super()._normalize_session_policy(forced)
+        policy = super()._normalize_session_policy(forced)
+        if inspect.isawaitable(policy):
+            policy = await policy
+
+        return policy
 
     def _check_owner(self, sid: str, owner: Optional[str]) -> None:
         """The sid is a bearer capability: any holder may reattach.
@@ -268,11 +276,13 @@ class PluginDT(Plugin):
             )
 
         owner = self._request_owner(request)
-        sid, lifetime, ttl = self._normalize_session_policy(data)
+        sid, lifetime, ttl = await self._normalize_session_policy(data)
 
+        # no policy-conflict check on reattach: the policy is forced to
+        # `persistent` above, so a reattach can never conflict (and ORBIT
+        # 0.8 dropped the base check)
         if sid is not None and sid in self._sessions:
             self._check_owner(sid, owner)
-            self._check_policy_conflict(sid, lifetime, ttl)
             self._touch(sid)
             log.info("[dt] reattached session %s", sid)
             return {"sid": sid, "reattached": True}
