@@ -112,7 +112,7 @@ class PluginDT(Plugin):
     plugin_name = "dt"
     session_class = DTSession
     client_class = DTClient
-    version = "0.1.0"
+    version = "0.1.1"
 
     ui_config = {
         "icon": "🪞",
